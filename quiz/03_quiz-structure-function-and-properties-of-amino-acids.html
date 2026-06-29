@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiz A — Amino Acids</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;--code-bg:#0c0c0f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;--yellow:#f4d03f;
+  --purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;--red:#f87171;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--green-dim:rgba(74,222,128,0.10);
+  --sky-dim:rgba(93,184,242,0.10);--purple-dim:rgba(192,132,252,0.10);
+  --yellow-dim:rgba(244,208,63,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.doc-wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;}
+
+/* ── Header ── */
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.badge-diff{color:var(--red);background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+/* ── Body ── */
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:14px;}
+
+/* ── Progress ── */
+.qz-progress-wrap{display:flex;align-items:center;gap:12px;}
+.qz-progress-text{font-family:var(--mono);font-size:11px;color:var(--text-muted);flex-shrink:0;min-width:160px;}
+.qz-progress-bar{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.qz-progress-fill{height:100%;background:var(--orange);border-radius:2px;transition:width 0.3s;}
+
+/* ── Section label ── */
+.section-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:6px 0 2px;}
+
+/* ── Question card ── */
+.q-card{background:var(--bg-section);border:1px solid var(--border);border-radius:12px;padding:20px 22px;display:none;flex-direction:column;gap:14px;}
+.q-card.active{display:flex;}
+.q-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;}
+.q-stem{font-size:14px;color:var(--text-primary);line-height:1.7;}
+.q-section-tag{font-family:var(--mono);font-size:9px;color:var(--text-muted);margin-top:2px;}
+
+/* ── MC options ── */
+.q-options{display:flex;flex-direction:column;gap:8px;}
+.q-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elevated);cursor:pointer;transition:border-color 0.15s,background 0.15s;}
+.q-opt:hover{border-color:var(--border-hi);background:rgba(255,255,255,0.03);}
+.q-opt.selected{border-color:rgba(244,118,42,0.5);background:rgba(244,118,42,0.07);}
+.q-opt.correct{border-color:rgba(74,222,128,0.5);background:rgba(74,222,128,0.07);}
+.q-opt.wrong{border-color:rgba(248,113,113,0.5);background:rgba(248,113,113,0.07);}
+.opt-letter{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text-muted);flex-shrink:0;padding-top:1px;}
+.opt-text{font-size:13px;color:var(--text-secondary);line-height:1.6;}
+.q-opt.selected .opt-letter{color:var(--orange);}
+.q-opt.selected .opt-text{color:var(--text-primary);}
+
+/* ── TOF options ── */
+.tof-row{display:flex;gap:10px;}
+.tof-btn{flex:1;height:46px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elevated);font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text-muted);}
+.tof-btn:hover{border-color:var(--border-hi);color:var(--text-primary);}
+.tof-btn.selected-t{border-color:rgba(74,222,128,0.5);background:rgba(74,222,128,0.08);color:var(--green);}
+.tof-btn.selected-f{border-color:rgba(248,113,113,0.5);background:rgba(248,113,113,0.08);color:var(--red);}
+.tof-btn.correct{border-color:rgba(74,222,128,0.6);background:rgba(74,222,128,0.12);color:var(--green);}
+.tof-btn.wrong{border-color:rgba(248,113,113,0.6);background:rgba(248,113,113,0.12);color:var(--red);}
+
+/* ── Connect ── */
+.connect-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.connect-col-label{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+.connect-items{display:flex;flex-direction:column;gap:6px;}
+.connect-item{padding:9px 12px;border-radius:7px;border:1px solid var(--border);background:var(--bg-elevated);font-size:12px;line-height:1.5;}
+.connect-item-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--cyan);margin-bottom:3px;}
+.connect-select{width:100%;margin-top:6px;background:var(--bg-base);border:1px solid var(--border);border-radius:5px;color:var(--text-primary);font-family:var(--mono);font-size:11px;padding:4px 7px;cursor:pointer;}
+.connect-select:focus{outline:none;border-color:rgba(244,118,42,0.4);}
+.connect-select.correct-sel{border-color:rgba(74,222,128,0.5);color:var(--green);}
+.connect-select.wrong-sel{border-color:rgba(248,113,113,0.5);color:var(--red);}
+
+/* ── Nav buttons ── */
+.q-nav{display:flex;gap:8px;margin-top:4px;}
+.q-nav-btn{flex:1;height:40px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text-secondary);font-family:var(--mono);font-size:11px;cursor:pointer;transition:background 0.15s;}
+.q-nav-btn:hover{background:rgba(255,255,255,0.07);}
+.q-nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* ── Submit ── */
+.submit-wrap{display:flex;flex-direction:column;gap:8px;}
+.submit-btn{width:100%;height:50px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;transition:background 0.15s;letter-spacing:0.05em;}
+.submit-btn:hover{background:rgba(244,118,42,0.18);}
+.submit-hint{font-family:var(--mono);font-size:10px;color:var(--text-muted);text-align:center;}
+
+/* ── Answer key ── */
+.answer-key{display:none;flex-direction:column;gap:8px;}
+.key-section-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;padding:6px 0 2px;border-top:1px solid var(--border);margin-top:4px;}
+.key-item{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border);}
+.key-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text-muted);flex-shrink:0;min-width:28px;}
+.key-ans{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--green);flex-shrink:0;}
+.key-stem{font-size:12px;color:var(--text-secondary);line-height:1.5;}
+
+/* ── Results ── */
+.results-panel{display:none;flex-direction:column;gap:12px;}
+.results-score-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;}
+.results-pct{font-family:var(--mono);font-size:48px;font-weight:700;letter-spacing:-0.03em;line-height:1;}
+.results-label{font-size:12px;color:var(--text-muted);font-family:var(--mono);margin-top:6px;letter-spacing:0.05em;}
+.results-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.rb-item{background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
+.rb-val{font-family:var(--mono);font-size:18px;font-weight:600;}
+.rb-lbl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;}
+
+/* ── Imperial evaluator ── */
+.imperial-panel{background:var(--bg-surface);border:1px solid rgba(244,118,42,0.2);border-radius:12px;overflow:hidden;}
+.imperial-hdr{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.imperial-hdr-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;}
+.imperial-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;}
+.imperial-section h1{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:8px;}
+.imperial-section p{font-size:12px;color:var(--text-secondary);line-height:1.75;margin-bottom:6px;}
+.imperial-section ul{list-style:none;display:flex;flex-direction:column;gap:5px;padding-left:2px;}
+.imperial-section ul li{font-size:12px;color:var(--text-secondary);line-height:1.6;display:flex;gap:7px;}
+.imperial-section ul li::before{content:'›';color:var(--orange);font-weight:700;font-size:13px;flex-shrink:0;}
+.imperial-band{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 12px;border-radius:4px;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;}
+.band-triumph{color:var(--green);background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);}
+.band-failure{color:var(--amber);background:rgba(244,185,66,0.08);border:1px solid rgba(244,185,66,0.25);}
+.band-catastrophe{color:var(--red);background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);}
+.territory-row{display:flex;flex-direction:column;gap:5px;}
+.territory-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-secondary);}
+.territory-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+
+/* ── Footer ── */
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px;}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-recall{color:var(--cyan);border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}.btn-recall:hover{background:rgba(78,205,196,0.15)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:14px;padding-right:14px}
+  .doc-footer{padding:12px 14px}
+  .connect-wrap{grid-template-columns:1fr}
+  .results-breakdown{grid-template-columns:1fr 1fr}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+  .tof-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Quiz A</span>
+    <span class="badge badge-mod">Module 1 — Amino Acids</span>
+    <span class="badge badge-diff">Hard</span>
+  </div>
+  <div class="doc-title">Quiz A — Amino Acids</div>
+  <div class="doc-subtitle">50 items · MC 20, TOF 20, Connect 10 · Hard · explain off · key at bottom</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">50</div><div class="stat-lbl">Items</div></div>
+    <div class="stat-item"><div class="stat-val">20</div><div class="stat-lbl">Multiple Choice</div></div>
+    <div class="stat-item"><div class="stat-val">20</div><div class="stat-lbl">True / False</div></div>
+    <div class="stat-item"><div class="stat-val">10</div><div class="stat-lbl">Connect</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <!-- Progress -->
+  <div class="qz-progress-wrap">
+    <span class="qz-progress-text" id="qz-progress-text">Question 1 of 50 · 0 answered</span>
+    <div class="qz-progress-bar"><div class="qz-progress-fill" id="qz-progress-fill" style="width:2%"></div></div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PART I — MULTIPLE CHOICE (1–20)
+  ══════════════════════════════════ -->
+  <div class="section-label">Part I — Multiple Choice (Questions 1–20)</div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q-1">
+    <div><div class="q-num">Question 1 of 50 · MC</div>
+    <div class="q-stem">Which of the following groups attached to the α-carbon is responsible for giving each amino acid its unique chemical identity?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(1,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Amino group (–NH₂)</span></div>
+      <div class="q-opt" onclick="selectMC(1,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Carboxyl group (–COOH)</span></div>
+      <div class="q-opt" onclick="selectMC(1,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Side chain R group</span></div>
+      <div class="q-opt" onclick="selectMC(1,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Hydrogen atom</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(0)" disabled>← Prev</button><button class="q-nav-btn" onclick="goQ(2)">Next →</button></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q-2">
+    <div><div class="q-num">Question 2 of 50 · MC</div>
+    <div class="q-stem">Why is glycine the only achiral amino acid among the standard 20?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(2,'A',this)"><span class="opt-letter">A</span><span class="opt-text">It lacks a carboxyl group</span></div>
+      <div class="q-opt" onclick="selectMC(2,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Its R group is a hydrogen atom, making two substituents on the α-carbon identical</span></div>
+      <div class="q-opt" onclick="selectMC(2,'C',this)"><span class="opt-letter">C</span><span class="opt-text">It has a sulfhydryl group instead of an amino group</span></div>
+      <div class="q-opt" onclick="selectMC(2,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Its α-carbon is bonded to only three groups</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(1)">← Prev</button><button class="q-nav-btn" onclick="goQ(3)">Next →</button></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q-3">
+    <div><div class="q-num">Question 3 of 50 · MC</div>
+    <div class="q-stem">In a Fischer projection, an amino acid has its amino group on the left side. This indicates it is:</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(3,'A',this)"><span class="opt-letter">A</span><span class="opt-text">D-form</span></div>
+      <div class="q-opt" onclick="selectMC(3,'B',this)"><span class="opt-letter">B</span><span class="opt-text">L-form</span></div>
+      <div class="q-opt" onclick="selectMC(3,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Zwitterionic form</span></div>
+      <div class="q-opt" onclick="selectMC(3,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Achiral form</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(2)">← Prev</button><button class="q-nav-btn" onclick="goQ(4)">Next →</button></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q-4">
+    <div><div class="q-num">Question 4 of 50 · MC</div>
+    <div class="q-stem">Proline's unique rigidity in polypeptide chains is due to which structural feature?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(4,'A',this)"><span class="opt-letter">A</span><span class="opt-text">A disulfide bond between its R group and the α-carbon</span></div>
+      <div class="q-opt" onclick="selectMC(4,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Its R group forms a ring with the α-amino nitrogen, creating a secondary imino group</span></div>
+      <div class="q-opt" onclick="selectMC(4,'C',this)"><span class="opt-letter">C</span><span class="opt-text">An extra carboxyl group on its side chain</span></div>
+      <div class="q-opt" onclick="selectMC(4,'D',this)"><span class="opt-letter">D</span><span class="opt-text">An amide group that cross-links with adjacent residues</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(3)">← Prev</button><button class="q-nav-btn" onclick="goQ(5)">Next →</button></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q-5">
+    <div><div class="q-num">Question 5 of 50 · MC</div>
+    <div class="q-stem">The oxidation of two cysteine residues produces which compound, and through what type of bond?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(5,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Cystine, via a disulfide (–S–S–) bond</span></div>
+      <div class="q-opt" onclick="selectMC(5,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Methionine, via a thioether bond</span></div>
+      <div class="q-opt" onclick="selectMC(5,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Cystine, via a peptide bond</span></div>
+      <div class="q-opt" onclick="selectMC(5,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Homocysteine, via a hydrogen bond</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(4)">← Prev</button><button class="q-nav-btn" onclick="goQ(6)">Next →</button></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q-6">
+    <div><div class="q-num">Question 6 of 50 · MC</div>
+    <div class="q-stem">Tryptophan is more polar than phenylalanine primarily because of which structural feature in its R group?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(6,'A',this)"><span class="opt-letter">A</span><span class="opt-text">A hydroxyl group on its benzene ring</span></div>
+      <div class="q-opt" onclick="selectMC(6,'B',this)"><span class="opt-letter">B</span><span class="opt-text">A sulfhydryl group attached to the indole ring</span></div>
+      <div class="q-opt" onclick="selectMC(6,'C',this)"><span class="opt-letter">C</span><span class="opt-text">A nitrogen atom within the indole ring</span></div>
+      <div class="q-opt" onclick="selectMC(6,'D',this)"><span class="opt-letter">D</span><span class="opt-text">A second carboxyl group on the side chain</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(5)">← Prev</button><button class="q-nav-btn" onclick="goQ(7)">Next →</button></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q-7">
+    <div><div class="q-num">Question 7 of 50 · MC</div>
+    <div class="q-stem">Which amino acid is the immediate biosynthetic precursor to serotonin?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(7,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Phenylalanine</span></div>
+      <div class="q-opt" onclick="selectMC(7,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Tyrosine</span></div>
+      <div class="q-opt" onclick="selectMC(7,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Tryptophan</span></div>
+      <div class="q-opt" onclick="selectMC(7,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Histidine</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(6)">← Prev</button><button class="q-nav-btn" onclick="goQ(8)">Next →</button></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q-8">
+    <div><div class="q-num">Question 8 of 50 · MC</div>
+    <div class="q-stem">Histidine is uniquely important in enzyme catalysis compared to other basic amino acids because:</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(8,'A',this)"><span class="opt-letter">A</span><span class="opt-text">It has the highest pKa of all amino acids</span></div>
+      <div class="q-opt" onclick="selectMC(8,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Its imidazole group has a pKa near physiological pH, allowing proton donor/acceptor toggling</span></div>
+      <div class="q-opt" onclick="selectMC(8,'C',this)"><span class="opt-letter">C</span><span class="opt-text">It carries a guanidino group that is always positively charged</span></div>
+      <div class="q-opt" onclick="selectMC(8,'D',this)"><span class="opt-letter">D</span><span class="opt-text">It forms disulfide bonds that stabilize enzyme active sites</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(7)">← Prev</button><button class="q-nav-btn" onclick="goQ(9)">Next →</button></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q-9">
+    <div><div class="q-num">Question 9 of 50 · MC</div>
+    <div class="q-stem">At pH 7.0, aspartate and glutamate carry a net negative charge because:</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(9,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Their amino groups are deprotonated at neutral pH</span></div>
+      <div class="q-opt" onclick="selectMC(9,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Their R groups contain a second carboxyl group with a low pKa, remaining as –COO⁻ at pH 7</span></div>
+      <div class="q-opt" onclick="selectMC(9,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Their sulfhydryl groups oxidize at neutral pH</span></div>
+      <div class="q-opt" onclick="selectMC(9,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Their R groups contain imidazole groups that lose a proton at pH 7</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(8)">← Prev</button><button class="q-nav-btn" onclick="goQ(10)">Next →</button></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q-10">
+    <div><div class="q-num">Question 10 of 50 · MC</div>
+    <div class="q-stem">An amino acid dissolved in water at neutral pH exists predominantly as which ionic species?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(10,'A',this)"><span class="opt-letter">A</span><span class="opt-text">A fully protonated cation with net charge +1</span></div>
+      <div class="q-opt" onclick="selectMC(10,'B',this)"><span class="opt-letter">B</span><span class="opt-text">A fully deprotonated anion with net charge −1</span></div>
+      <div class="q-opt" onclick="selectMC(10,'C',this)"><span class="opt-letter">C</span><span class="opt-text">A zwitterion with both –NH₃⁺ and –COO⁻ and a net charge of zero</span></div>
+      <div class="q-opt" onclick="selectMC(10,'D',this)"><span class="opt-letter">D</span><span class="opt-text">An uncharged neutral molecule with –NH₂ and –COOH</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(9)">← Prev</button><button class="q-nav-btn" onclick="goQ(11)">Next →</button></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" id="q-11">
+    <div><div class="q-num">Question 11 of 50 · MC</div>
+    <div class="q-stem">Lysine has pKa(COOH)=2.18, pKa(NH₃⁺)=8.95, pKa(R)=10.53. What is its isoelectric point (pI)?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(11,'A',this)"><span class="opt-letter">A</span><span class="opt-text">5.57</span></div>
+      <div class="q-opt" onclick="selectMC(11,'B',this)"><span class="opt-letter">B</span><span class="opt-text">9.74</span></div>
+      <div class="q-opt" onclick="selectMC(11,'C',this)"><span class="opt-letter">C</span><span class="opt-text">7.24</span></div>
+      <div class="q-opt" onclick="selectMC(11,'D',this)"><span class="opt-letter">D</span><span class="opt-text">6.49</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(10)">← Prev</button><button class="q-nav-btn" onclick="goQ(12)">Next →</button></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" id="q-12">
+    <div><div class="q-num">Question 12 of 50 · MC</div>
+    <div class="q-stem">When calculating pI for aspartate (an acidic amino acid), which pKa values are used?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(12,'A',this)"><span class="opt-letter">A</span><span class="opt-text">The two highest pKa values</span></div>
+      <div class="q-opt" onclick="selectMC(12,'B',this)"><span class="opt-letter">B</span><span class="opt-text">All three pKa values averaged together</span></div>
+      <div class="q-opt" onclick="selectMC(12,'C',this)"><span class="opt-letter">C</span><span class="opt-text">The two lowest pKa values</span></div>
+      <div class="q-opt" onclick="selectMC(12,'D',this)"><span class="opt-letter">D</span><span class="opt-text">The pKa of the R group only</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(11)">← Prev</button><button class="q-nav-btn" onclick="goQ(13)">Next →</button></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" id="q-13">
+    <div><div class="q-num">Question 13 of 50 · MC</div>
+    <div class="q-stem">A peptide bond is formed through which type of reaction, and what small molecule is released?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(13,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Hydrolysis; CO₂ is released</span></div>
+      <div class="q-opt" onclick="selectMC(13,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Dehydration synthesis; H₂O is released</span></div>
+      <div class="q-opt" onclick="selectMC(13,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Oxidation; O₂ is consumed</span></div>
+      <div class="q-opt" onclick="selectMC(13,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Reduction; NADH is produced</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(12)">← Prev</button><button class="q-nav-btn" onclick="goQ(14)">Next →</button></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" id="q-14">
+    <div><div class="q-num">Question 14 of 50 · MC</div>
+    <div class="q-stem">Resonance stabilization of the peptide bond results in which two structural consequences?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(14,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Increased flexibility and longer bond length</span></div>
+      <div class="q-opt" onclick="selectMC(14,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Partial double bond character and planarity of the peptide unit</span></div>
+      <div class="q-opt" onclick="selectMC(14,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Full double bond character and tetrahedral geometry</span></div>
+      <div class="q-opt" onclick="selectMC(14,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Negative charge on nitrogen and positive charge on carbon</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(13)">← Prev</button><button class="q-nav-btn" onclick="goQ(15)">Next →</button></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" id="q-15">
+    <div><div class="q-num">Question 15 of 50 · MC</div>
+    <div class="q-stem">By convention, peptide sequences are written in which direction, and what group defines the starting end?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(15,'A',this)"><span class="opt-letter">A</span><span class="opt-text">C-terminus to N-terminus; starts with free –COO⁻</span></div>
+      <div class="q-opt" onclick="selectMC(15,'B',this)"><span class="opt-letter">B</span><span class="opt-text">N-terminus to C-terminus; starts with free –NH₃⁺</span></div>
+      <div class="q-opt" onclick="selectMC(15,'C',this)"><span class="opt-letter">C</span><span class="opt-text">N-terminus to C-terminus; starts with free –COO⁻</span></div>
+      <div class="q-opt" onclick="selectMC(15,'D',this)"><span class="opt-letter">D</span><span class="opt-text">C-terminus to N-terminus; starts with free –NH₃⁺</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(14)">← Prev</button><button class="q-nav-btn" onclick="goQ(16)">Next →</button></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" id="q-16">
+    <div><div class="q-num">Question 16 of 50 · MC</div>
+    <div class="q-stem">Which pair of amino acids serves as biosynthetic precursors to the catecholamines dopamine, norepinephrine, and epinephrine?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(16,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Tryptophan and histidine</span></div>
+      <div class="q-opt" onclick="selectMC(16,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Phenylalanine and tyrosine</span></div>
+      <div class="q-opt" onclick="selectMC(16,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Serine and cysteine</span></div>
+      <div class="q-opt" onclick="selectMC(16,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Lysine and arginine</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(15)">← Prev</button><button class="q-nav-btn" onclick="goQ(17)">Next →</button></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" id="q-17">
+    <div><div class="q-num">Question 17 of 50 · MC</div>
+    <div class="q-stem">Vasopressin and oxytocin are both nonapeptides. What is the key structural difference between them?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(17,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Vasopressin has Leu at position 8; oxytocin has Arg at position 8</span></div>
+      <div class="q-opt" onclick="selectMC(17,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Vasopressin has Arg at position 8; oxytocin has Leu at position 8</span></div>
+      <div class="q-opt" onclick="selectMC(17,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Vasopressin lacks the Cys–Cys disulfide ring that oxytocin contains</span></div>
+      <div class="q-opt" onclick="selectMC(17,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Oxytocin has 10 amino acids while vasopressin has 9</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(16)">← Prev</button><button class="q-nav-btn" onclick="goQ(18)">Next →</button></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" id="q-18">
+    <div><div class="q-num">Question 18 of 50 · MC</div>
+    <div class="q-stem">Which of the following amino acids is classified as an uncommon amino acid derived from tyrosine via iodination?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(18,'A',this)"><span class="opt-letter">A</span><span class="opt-text">Hydroxyproline</span></div>
+      <div class="q-opt" onclick="selectMC(18,'B',this)"><span class="opt-letter">B</span><span class="opt-text">Hydroxylysine</span></div>
+      <div class="q-opt" onclick="selectMC(18,'C',this)"><span class="opt-letter">C</span><span class="opt-text">Thyroxine</span></div>
+      <div class="q-opt" onclick="selectMC(18,'D',this)"><span class="opt-letter">D</span><span class="opt-text">Serotonin</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(17)">← Prev</button><button class="q-nav-btn" onclick="goQ(19)">Next →</button></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" id="q-19">
+    <div><div class="q-num">Question 19 of 50 · MC</div>
+    <div class="q-stem">Which mnemonic correctly identifies the 10 essential amino acids?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(19,'A',this)"><span class="opt-letter">A</span><span class="opt-text">W H T M I L K F V R</span></div>
+      <div class="q-opt" onclick="selectMC(19,'B',this)"><span class="opt-letter">B</span><span class="opt-text">G A V L I P M S T C</span></div>
+      <div class="q-opt" onclick="selectMC(19,'C',this)"><span class="opt-letter">C</span><span class="opt-text">D E K R H N Q S T Y</span></div>
+      <div class="q-opt" onclick="selectMC(19,'D',this)"><span class="opt-letter">D</span><span class="opt-text">F Y W H K R D E G A</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(18)">← Prev</button><button class="q-nav-btn" onclick="goQ(20)">Next →</button></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" id="q-20">
+    <div><div class="q-num">Question 20 of 50 · MC</div>
+    <div class="q-stem">A strong base (NaOH) is added to a solution of an amino acid (non-ionizable R group), raising the pH to 14. The resulting species has which net charge?</div></div>
+    <div class="q-options">
+      <div class="q-opt" onclick="selectMC(20,'A',this)"><span class="opt-letter">A</span><span class="opt-text">+2</span></div>
+      <div class="q-opt" onclick="selectMC(20,'B',this)"><span class="opt-letter">B</span><span class="opt-text">0 (zwitterion)</span></div>
+      <div class="q-opt" onclick="selectMC(20,'C',this)"><span class="opt-letter">C</span><span class="opt-text">−1</span></div>
+      <div class="q-opt" onclick="selectMC(20,'D',this)"><span class="opt-letter">D</span><span class="opt-text">+1</span></div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(19)">← Prev</button><button class="q-nav-btn" onclick="goQ(21)">Next →</button></div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PART II — TRUE OR FALSE (21–40)
+  ══════════════════════════════════ -->
+  <div class="section-label">Part II — True or False (Questions 21–40)</div>
+
+  <!-- TOF helper macro — each one rendered individually -->
+  <!-- Q21 -->
+  <div class="q-card" id="q-21">
+    <div><div class="q-num">Question 21 of 50 · TOF</div>
+    <div class="q-stem">All amino acids except glycine have at least one chiral center at the α-carbon.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-21-T" onclick="selectTOF(21,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-21-F" onclick="selectTOF(21,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(20)">← Prev</button><button class="q-nav-btn" onclick="goQ(22)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-22">
+    <div><div class="q-num">Question 22 of 50 · TOF</div>
+    <div class="q-stem">D-amino acids are found in human proteins and serve structural roles throughout the body.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-22-T" onclick="selectTOF(22,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-22-F" onclick="selectTOF(22,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(21)">← Prev</button><button class="q-nav-btn" onclick="goQ(23)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-23">
+    <div><div class="q-num">Question 23 of 50 · TOF</div>
+    <div class="q-stem">Nonpolar aliphatic amino acids stabilize protein structure by clustering together through hydrophobic interactions.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-23-T" onclick="selectTOF(23,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-23-F" onclick="selectTOF(23,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(22)">← Prev</button><button class="q-nav-btn" onclick="goQ(24)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-24">
+    <div><div class="q-num">Question 24 of 50 · TOF</div>
+    <div class="q-stem">The polarity of serine is contributed by its amide group.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-24-T" onclick="selectTOF(24,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-24-F" onclick="selectTOF(24,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(23)">← Prev</button><button class="q-nav-btn" onclick="goQ(25)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-25">
+    <div><div class="q-num">Question 25 of 50 · TOF</div>
+    <div class="q-stem">Cysteine's sulfhydryl group can be oxidized to form a disulfide bond, and this reaction is reversed by reduction.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-25-T" onclick="selectTOF(25,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-25-F" onclick="selectTOF(25,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(24)">← Prev</button><button class="q-nav-btn" onclick="goQ(26)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-26">
+    <div><div class="q-num">Question 26 of 50 · TOF</div>
+    <div class="q-stem">Phenylalanine is more polar than both tyrosine and tryptophan because it has a simpler aromatic ring.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-26-T" onclick="selectTOF(26,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-26-F" onclick="selectTOF(26,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(25)">← Prev</button><button class="q-nav-btn" onclick="goQ(27)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-27">
+    <div><div class="q-num">Question 27 of 50 · TOF</div>
+    <div class="q-stem">Histidine is the only common amino acid with an ionizable side chain having a pKa near neutral pH.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-27-T" onclick="selectTOF(27,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-27-F" onclick="selectTOF(27,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(26)">← Prev</button><button class="q-nav-btn" onclick="goQ(28)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-28">
+    <div><div class="q-num">Question 28 of 50 · TOF</div>
+    <div class="q-stem">At neutral pH, the carboxyl group of an amino acid is protonated (–COOH) while the amino group is deprotonated (–NH₂).</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-28-T" onclick="selectTOF(28,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-28-F" onclick="selectTOF(28,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(27)">← Prev</button><button class="q-nav-btn" onclick="goQ(29)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-29">
+    <div><div class="q-num">Question 29 of 50 · TOF</div>
+    <div class="q-stem">The isoelectric point (pI) is the pH at which an amino acid has zero net charge.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-29-T" onclick="selectTOF(29,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-29-F" onclick="selectTOF(29,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(28)">← Prev</button><button class="q-nav-btn" onclick="goQ(30)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-30">
+    <div><div class="q-num">Question 30 of 50 · TOF</div>
+    <div class="q-stem">For a basic amino acid such as arginine, the pI is calculated using the two lowest pKa values.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-30-T" onclick="selectTOF(30,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-30-F" onclick="selectTOF(30,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(29)">← Prev</button><button class="q-nav-btn" onclick="goQ(31)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-31">
+    <div><div class="q-num">Question 31 of 50 · TOF</div>
+    <div class="q-stem">The peptide bond is formed between the α-carboxyl group of one amino acid and the α-amino group of the next.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-31-T" onclick="selectTOF(31,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-31-F" onclick="selectTOF(31,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(30)">← Prev</button><button class="q-nav-btn" onclick="goQ(32)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-32">
+    <div><div class="q-num">Question 32 of 50 · TOF</div>
+    <div class="q-stem">Resonance stabilization gives the peptide bond partial double bond character, making it longer and weaker than a typical C–N single bond.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-32-T" onclick="selectTOF(32,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-32-F" onclick="selectTOF(32,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(31)">← Prev</button><button class="q-nav-btn" onclick="goQ(33)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-33">
+    <div><div class="q-num">Question 33 of 50 · TOF</div>
+    <div class="q-stem">The N-terminal residue of a peptide chain retains a free –COO⁻ group.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-33-T" onclick="selectTOF(33,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-33-F" onclick="selectTOF(33,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(32)">← Prev</button><button class="q-nav-btn" onclick="goQ(34)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-34">
+    <div><div class="q-num">Question 34 of 50 · TOF</div>
+    <div class="q-stem">Vasopressin functions as an antidiuretic hormone (ADH) that promotes water retention in the kidneys.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-34-T" onclick="selectTOF(34,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-34-F" onclick="selectTOF(34,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(33)">← Prev</button><button class="q-nav-btn" onclick="goQ(35)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-35">
+    <div><div class="q-num">Question 35 of 50 · TOF</div>
+    <div class="q-stem">Oxytocin and vasopressin differ at two separate positions in their amino acid sequences.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-35-T" onclick="selectTOF(35,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-35-F" onclick="selectTOF(35,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(34)">← Prev</button><button class="q-nav-btn" onclick="goQ(36)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-36">
+    <div><div class="q-num">Question 36 of 50 · TOF</div>
+    <div class="q-stem">Hydroxyproline is an uncommon amino acid formed from proline by hydroxylation.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-36-T" onclick="selectTOF(36,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-36-F" onclick="selectTOF(36,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(35)">← Prev</button><button class="q-nav-btn" onclick="goQ(37)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-37">
+    <div><div class="q-num">Question 37 of 50 · TOF</div>
+    <div class="q-stem">Arginine and histidine are classified as semi-essential amino acids because the body can synthesize them under some conditions.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-37-T" onclick="selectTOF(37,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-37-F" onclick="selectTOF(37,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(36)">← Prev</button><button class="q-nav-btn" onclick="goQ(38)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-38">
+    <div><div class="q-num">Question 38 of 50 · TOF</div>
+    <div class="q-stem">At low pH (approximately 0), an amino acid with a non-ionizable R group carries a net positive charge because all ionizable groups are protonated.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-38-T" onclick="selectTOF(38,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-38-F" onclick="selectTOF(38,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(37)">← Prev</button><button class="q-nav-btn" onclick="goQ(39)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-39">
+    <div><div class="q-num">Question 39 of 50 · TOF</div>
+    <div class="q-stem">The planarity of the peptide bond means that rotation is completely restricted around all bonds in the peptide backbone.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-39-T" onclick="selectTOF(39,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-39-F" onclick="selectTOF(39,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(38)">← Prev</button><button class="q-nav-btn" onclick="goQ(40)">Next →</button></div>
+  </div>
+
+  <div class="q-card" id="q-40">
+    <div><div class="q-num">Question 40 of 50 · TOF</div>
+    <div class="q-stem">A polypeptide is defined as a short polymer of exactly two amino acids joined by one peptide bond.</div></div>
+    <div class="tof-row">
+      <button class="tof-btn" id="tof-40-T" onclick="selectTOF(40,'T',this)">TRUE</button>
+      <button class="tof-btn" id="tof-40-F" onclick="selectTOF(40,'F',this)">FALSE</button>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(39)">← Prev</button><button class="q-nav-btn" onclick="goQ(41)">Next →</button></div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PART III — CONNECT (41–50)
+  ══════════════════════════════════ -->
+  <div class="section-label">Part III — Connect / Matching (Questions 41–50)</div>
+
+  <!-- Q41-50: Connect block — match each item in Column A to the correct answer -->
+  <div class="q-card" id="q-41">
+    <div><div class="q-num">Questions 41–50 · Connect</div>
+    <div class="q-stem">Match each item in Column A to its correct description or category in Column B. Select one answer per row.</div></div>
+    <div class="connect-wrap">
+      <div>
+        <div class="connect-col-label">Column A — Term / Concept</div>
+        <div class="connect-items">
+          <div class="connect-item">
+            <div class="connect-item-label">41</div>
+            Glycine
+            <select class="connect-select" id="con-41" onchange="selectConnect(41,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">42</div>
+            Proline
+            <select class="connect-select" id="con-42" onchange="selectConnect(42,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">43</div>
+            Cysteine
+            <select class="connect-select" id="con-43" onchange="selectConnect(43,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">44</div>
+            Tryptophan
+            <select class="connect-select" id="con-44" onchange="selectConnect(44,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">45</div>
+            Histidine
+            <select class="connect-select" id="con-45" onchange="selectConnect(45,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">46</div>
+            Arginine
+            <select class="connect-select" id="con-46" onchange="selectConnect(46,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">47</div>
+            Tyrosine
+            <select class="connect-select" id="con-47" onchange="selectConnect(47,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">48</div>
+            Aspartate
+            <select class="connect-select" id="con-48" onchange="selectConnect(48,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">49</div>
+            Vasopressin
+            <select class="connect-select" id="con-49" onchange="selectConnect(49,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+          <div class="connect-item">
+            <div class="connect-item-label">50</div>
+            Dehydration Synthesis
+            <select class="connect-select" id="con-50" onchange="selectConnect(50,this)">
+              <option value="">— select —</option>
+              <option value="A">A. Only achiral standard amino acid; R group is H</option>
+              <option value="B">B. Antidiuretic hormone; Arg at position 8</option>
+              <option value="C">C. Rigid imino group; reduces backbone flexibility</option>
+              <option value="D">D. Forms –S–S– bond via oxidation with another of its kind</option>
+              <option value="E">E. Precursor to serotonin via oxidation and decarboxylation</option>
+              <option value="F">F. pKa of R group near neutral pH; acts as proton donor/acceptor</option>
+              <option value="G">G. Has guanidino group; most basic standard amino acid</option>
+              <option value="H">H. Precursor to thyroxine via iodination</option>
+              <option value="I">I. Acidic AA; second –COO⁻ in R group; pI = 2.77</option>
+              <option value="J">J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="q-nav"><button class="q-nav-btn" onclick="goQ(40)">← Prev</button><button class="q-nav-btn" disabled>Last Section</button></div>
+  </div>
+
+  <!-- ══ SUBMIT ══ -->
+  <div class="submit-wrap" id="submit-wrap">
+    <button class="submit-btn" onclick="submitQuiz()">Submit Quiz →</button>
+    <div class="submit-hint" id="submit-hint">Answer all 50 items before submitting.</div>
+  </div>
+
+  <!-- ══ RESULTS ══ -->
+  <div class="results-panel" id="results-panel">
+    <div class="results-score-card" id="score-card">
+      <div class="results-pct" id="results-pct" style="color:var(--orange)">—%</div>
+      <div class="results-label" id="results-label">COMPUTING...</div>
+    </div>
+    <div class="results-breakdown" id="results-breakdown"></div>
+    <div class="imperial-panel" id="imperial-panel">
+      <div class="imperial-hdr">
+        <span style="font-size:16px;">⚔️</span>
+        <span class="imperial-hdr-label">Imperial Campaign Evaluation</span>
+      </div>
+      <div class="imperial-body" id="imperial-body"></div>
+    </div>
+  </div>
+
+  <!-- ══ ANSWER KEY ══ -->
+  <div class="answer-key" id="answer-key">
+    <div class="key-section-label">Answer Key — Part I: Multiple Choice (1–20)</div>
+    <div id="key-mc"></div>
+    <div class="key-section-label">Answer Key — Part II: True or False (21–40)</div>
+    <div id="key-tof"></div>
+    <div class="key-section-label">Answer Key — Part III: Connect (41–50)</div>
+    <div id="key-connect"></div>
+  </div>
+
+</div><!-- doc-body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="footer-left">Synaptix · Quiz A · Amino Acids · 50 items · Hard</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-recall" onclick="sendPrompt('/recall mixed(10) hard')">
+      <span class="footer-dot" style="background:var(--cyan)"></span>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="sendPrompt('/export -md')">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div><!-- doc-wrap -->
+
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+
+/* ── Answer Keys ── */
+var MC_KEY   = {1:'C',2:'B',3:'B',4:'B',5:'A',6:'C',7:'C',8:'B',9:'B',10:'C',11:'B',12:'C',13:'B',14:'B',15:'B',16:'B',17:'B',18:'C',19:'A',20:'C'};
+var TOF_KEY  = {21:'T',22:'F',23:'T',24:'F',25:'T',26:'F',27:'T',28:'F',29:'T',30:'F',31:'T',32:'F',33:'F',34:'T',35:'F',36:'T',37:'T',38:'T',39:'F',40:'F'};
+var CON_KEY  = {41:'A',42:'C',43:'D',44:'E',45:'F',46:'G',47:'H',48:'I',49:'B',50:'J'};
+
+/* ── State ── */
+var answers = {};
+var currentQ = 1;
+var submitted = false;
+var totalQ = 50;
+
+/* ── Navigation ── */
+function goQ(n){
+  document.querySelectorAll('.q-card').forEach(function(c){c.classList.remove('active');});
+  var target = document.getElementById('q-'+n);
+  if(target){ target.classList.add('active'); currentQ=n; }
+  updateProgress();
+}
+
+function updateProgress(){
+  var answered = Object.keys(answers).length;
+  var pct = Math.max(Math.round((answered/totalQ)*100),2);
+  document.getElementById('qz-progress-fill').style.width = pct+'%';
+  document.getElementById('qz-progress-text').textContent = 'Question '+currentQ+' of '+totalQ+' · '+answered+' answered';
+  var hint = document.getElementById('submit-hint');
+  if(hint) hint.textContent = answered === totalQ ? 'All items answered — ready to submit.' : 'Answer all 50 items before submitting. ('+answered+'/50 done)';
+}
+
+/* ── MC ── */
+function selectMC(qn,choice,el){
+  if(submitted) return;
+  answers[qn] = choice;
+  var card = document.getElementById('q-'+qn);
+  card.querySelectorAll('.q-opt').forEach(function(o){o.classList.remove('selected');});
+  el.classList.add('selected');
+  updateProgress();
+}
+
+/* ── TOF ── */
+function selectTOF(qn,val,el){
+  if(submitted) return;
+  answers['t'+qn] = val;
+  var btnT = document.getElementById('tof-'+qn+'-T');
+  var btnF = document.getElementById('tof-'+qn+'-F');
+  btnT.className='tof-btn'; btnF.className='tof-btn';
+  if(val==='T') btnT.classList.add('selected-t');
+  else btnF.classList.add('selected-f');
+  updateProgress();
+}
+
+/* ── Connect ── */
+function selectConnect(qn,sel){
+  if(submitted){sel.value=answers['c'+qn]||'';return;}
+  answers['c'+qn] = sel.value;
+  updateProgress();
+}
+
+/* ── Submit ── */
+function submitQuiz(){
+  if(submitted) return;
+  submitted = true;
+  var score=0;
+
+  // Score MC
+  for(var q=1;q<=20;q++){
+    if(answers[q] && answers[q]===MC_KEY[q]) score++;
+  }
+  // Score TOF
+  for(var q=21;q<=40;q++){
+    if(answers['t'+q] && answers['t'+q]===TOF_KEY[q]) score++;
+  }
+  // Score Connect
+  for(var q=41;q<=50;q++){
+    if(answers['c'+q] && answers['c'+q]===CON_KEY[q]) score++;
+  }
+
+  var pct = Math.round((score/totalQ)*100);
+
+  // Highlight MC
+  for(var q=1;q<=20;q++){
+    var card = document.getElementById('q-'+q);
+    if(!card) continue;
+    var opts = card.querySelectorAll('.q-opt');
+    opts.forEach(function(o,i){
+      var letter = ['A','B','C','D'][i];
+      o.classList.remove('selected');
+      if(letter===MC_KEY[q]) o.classList.add('correct');
+      else if(answers[q]===letter) o.classList.add('wrong');
+    });
+  }
+
+  // Highlight TOF
+  for(var q=21;q<=40;q++){
+    var btnT=document.getElementById('tof-'+q+'-T');
+    var btnF=document.getElementById('tof-'+q+'-F');
+    if(!btnT||!btnF) continue;
+    btnT.className='tof-btn'; btnF.className='tof-btn';
+    var userAns = answers['t'+q];
+    var correctAns = TOF_KEY[q];
+    if(correctAns==='T'){ btnT.classList.add('correct'); if(userAns==='F') btnF.classList.add('wrong'); }
+    else { btnF.classList.add('correct'); if(userAns==='T') btnT.classList.add('wrong'); }
+  }
+
+  // Highlight Connect
+  for(var q=41;q<=50;q++){
+    var sel=document.getElementById('con-'+q);
+    if(!sel) continue;
+    sel.className='connect-select';
+    if(answers['c'+q]===CON_KEY[q]) sel.classList.add('correct-sel');
+    else sel.classList.add('wrong-sel');
+  }
+
+  // Section scores
+  var mcScore=0,tofScore=0,conScore=0;
+  for(var q=1;q<=20;q++) if(answers[q]===MC_KEY[q]) mcScore++;
+  for(var q=21;q<=40;q++) if(answers['t'+q]===TOF_KEY[q]) tofScore++;
+  for(var q=41;q<=50;q++) if(answers['c'+q]===CON_KEY[q]) conScore++;
+
+  var mcPct=Math.round(mcScore/20*100), tofPct=Math.round(tofScore/20*100), conPct=Math.round(conScore/10*100);
+
+  // Show results
+  document.getElementById('submit-wrap').style.display='none';
+  var rp = document.getElementById('results-panel');
+  rp.style.display='flex';
+
+  var pctEl = document.getElementById('results-pct');
+  pctEl.textContent = pct+'%';
+  pctEl.style.color = pct>=90?'var(--green)':pct>=75?'var(--amber)':'var(--red)';
+
+  var bandLabel = pct>=90?'IMPERIAL TRIUMPH':pct>=75?'FAILURE OF EXPECTATION':'CATASTROPHIC FAILURE';
+  var bandClass = pct>=90?'band-triumph':pct>=75?'band-failure':'band-catastrophe';
+  document.getElementById('results-label').innerHTML = '<span class="imperial-band '+bandClass+'">'+bandLabel+'</span>';
+
+  document.getElementById('results-breakdown').innerHTML =
+    '<div class="rb-item"><div class="rb-val" style="color:var(--cyan)">'+score+'/'+totalQ+'</div><div class="rb-lbl">Correct</div></div>'+
+    '<div class="rb-item"><div class="rb-val" style="color:'+(mcPct>=75?'var(--green)':'var(--red)')+'">'+mcPct+'%</div><div class="rb-lbl">MC (20)</div></div>'+
+    '<div class="rb-item"><div class="rb-val" style="color:'+(tofPct>=75?'var(--green)':'var(--red)')+'">'+tofPct+'%</div><div class="rb-lbl">TOF (20)</div></div>'+
+    '<div class="rb-item"><div class="rb-val" style="color:'+(conPct>=75?'var(--green)':'var(--red)')+'">'+conPct+'%</div><div class="rb-lbl">Connect (10)</div></div>'+
+    '<div class="rb-item"><div class="rb-val" style="color:var(--text-muted)">'+(totalQ-score)+'</div><div class="rb-lbl">Missed</div></div>'+
+    '<div class="rb-item"><div class="rb-val" style="color:var(--orange)">Hard</div><div class="rb-lbl">Difficulty</div></div>';
+
+  renderImperial(pct, mcPct, tofPct, conPct, score);
+  renderAnswerKey();
+
+  goQ(1);
+  window.setTimeout(function(){
+    document.getElementById('results-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  },200);
+}
+
+/* ── Imperial Evaluator (FILE-P) ── */
+function renderImperial(pct, mcPct, tofPct, conPct, score){
+  var body = document.getElementById('imperial-body');
+  var secured=[], contested=[], enemy=[];
+  if(mcPct>=85) secured.push('Part I — Multiple Choice ('+mcPct+'%)');
+  else if(mcPct>=70) contested.push('Part I — Multiple Choice ('+mcPct+'%)');
+  else enemy.push('Part I — Multiple Choice ('+mcPct+'%)');
+  if(tofPct>=85) secured.push('Part II — True or False ('+tofPct+'%)');
+  else if(tofPct>=70) contested.push('Part II — True or False ('+tofPct+'%)');
+  else enemy.push('Part II — True or False ('+tofPct+'%)');
+  if(conPct>=85) secured.push('Part III — Connect ('+conPct+'%)');
+  else if(conPct>=70) contested.push('Part III — Connect ('+conPct+'%)');
+  else enemy.push('Part III — Connect ('+conPct+'%)');
+
+  var chronicle='', report='', ops='', decree='';
+
+  if(pct>=90){
+    chronicle='<p>The campaign has concluded. The banners of the Empire now fly over every objective within the theater of Amino Acids. Supreme Allied Headquarters has reviewed the intelligence. The review was brief — brevity was appropriate. History does not require lengthy commentary when glory is self-evident.</p><p>Lord High Commander Denard has demonstrated command-level mastery. The Imperial War Council shall record this engagement in the Hall of Victories. Future cadets will study this campaign not as an example of what can be achieved, but as evidence of what is expected.</p>';
+    decree='<p>By decree of the Imperial War Council, Lord High Commander Denard is hereby awarded the <strong>Grand Cross of Biochemical Supremacy</strong>. A promotion review has been opened. The Empire celebrates.</p>';
+    ops='<ul>'+(enemy.length?enemy.map(function(s){return '<li>Reinforce remaining contested territory: '+s+'</li>';}).join(''):'<li>All territories secured. Maintain readiness for the next module.</li>')+'<li>Advance to the next campaign — Protein Structure awaits conquest.</li></ul>';
+  } else if(pct>=75){
+    chronicle='<p>The campaign has technically concluded in the Empire\'s favor. The enemy has retreated. Supreme Allied Headquarters has acknowledged the outcome. The acknowledgment was formal. It was not enthusiastic.</p><p>Lord High Commander Denard scored '+pct+'% on a Hard assessment of Amino Acids. The campaign succeeded. The standard for success at this rank is excellence. The standard was not met. The War Council notes the gap between achievement and expectation with the particular silence that precedes a difficult conversation.</p>';
+    decree='<p>Promotion proceedings have been <strong>indefinitely postponed</strong>. The Imperial Court expects a follow-up campaign. The follow-up campaign is expected to be different from this one.</p>';
+    ops='<ul>'+(enemy.length?enemy.map(function(s){return '<li>Priority recapture required: '+s+' — this territory fell to the enemy.</li>';}).join(''):'')+(contested.length?contested.map(function(s){return '<li>Contested and unstable: '+s+' — requires reinforcement before advancement.</li>';}).join(''):'')+'<li>Re-engage the reviewer on flagged sections before running Quiz B.</li></ul>';
+  } else {
+    chronicle='<p>The campaign has failed. Supreme Allied Headquarters does not use softer language because none is available. Lord High Commander Denard entered the theater of Amino Acids with '+totalQ+' objectives and secured '+score+' of them. The enemy controls the remainder.</p><p>The Court-Martial Board has been convened. The proceedings are expected to be well-attended. The Imperial archives will record this campaign under the heading: <em>Preventable Losses in the Province of Biochemistry.</em> It is an uncomfortable heading. It is nonetheless accurate.</p>';
+    decree='<p>All promotions are <strong>frozen</strong>. All titles remain under review. The <strong>Demotion to Temporary Custodian of Unreviewed Notes</strong> is under active consideration. The Empire demands a comprehensive remediation campaign before any further advancement is authorized.</p>';
+    ops='<ul>'+(enemy.map(function(s){return '<li>Immediate recapture required — this territory was lost: '+s+'</li>';}).join(''))+'<li>Return to the Compact Reviewer and Tree Reviewer before any reassessment.</li><li>Complete the Recall Cards session in full before attempting Quiz B.</li></ul>';
+  }
+
+  var securedHTML = secured.length?secured.map(function(s){return '<div class="territory-item"><div class="territory-dot" style="background:var(--green)"></div><span>'+s+'</span></div>';}).join(''):'<div class="territory-item"><div class="territory-dot" style="background:var(--red)"></div><span>No territories fully secured.</span></div>';
+  var contestedHTML = contested.length?contested.map(function(s){return '<div class="territory-item"><div class="territory-dot" style="background:var(--amber)"></div><span>'+s+'</span></div>';}).join(''):'<div class="territory-item" style="color:var(--text-muted)"><div class="territory-dot" style="background:var(--text-muted)"></div><span>None.</span></div>';
+  var enemyHTML = enemy.length?enemy.map(function(s){return '<div class="territory-item"><div class="territory-dot" style="background:var(--red)"></div><span>'+s+'</span></div>';}).join(''):'<div class="territory-item" style="color:var(--text-muted)"><div class="territory-dot" style="background:var(--text-muted)"></div><span>None lost.</span></div>';
+
+  body.innerHTML=
+    '<div class="imperial-section"><h1>🏆 Campaign Chronicle</h1>'+chronicle+'</div>'+
+    '<div class="imperial-section"><h1>🗺️ Allied Intelligence Report</h1>'+
+    '<p style="font-size:11px;color:var(--text-muted);font-family:var(--mono);margin-bottom:10px;">SCORE: '+pct+'% · '+score+'/'+totalQ+' CORRECT · DIFFICULTY: HARD</p>'+
+    '<div class="territory-row"><p style="font-size:11px;color:var(--green);font-family:var(--mono);font-weight:600;margin-bottom:5px;">SECURED TERRITORIES (≥85%)</p>'+securedHTML+'</div>'+
+    '<div class="territory-row" style="margin-top:10px;"><p style="font-size:11px;color:var(--amber);font-family:var(--mono);font-weight:600;margin-bottom:5px;">CONTESTED TERRITORIES (70–84%)</p>'+contestedHTML+'</div>'+
+    '<div class="territory-row" style="margin-top:10px;"><p style="font-size:11px;color:var(--red);font-family:var(--mono);font-weight:600;margin-bottom:5px;">ENEMY-CONTROLLED TERRITORIES (&lt;70%)</p>'+enemyHTML+'</div>'+
+    '</div>'+
+    '<div class="imperial-section"><h1>⚔️ Recommended Operations</h1>'+ops+'</div>'+
+    '<div class="imperial-section"><h1>📜 War Council Decree</h1>'+decree+'</div>';
+}
+
+/* ── Answer Key ── */
+var MC_STEMS = {
+  1:'Which group attached to the α-carbon gives each amino acid its unique chemical identity?',
+  2:'Why is glycine the only achiral amino acid?',
+  3:'Amino group on the left in Fischer projection = ?',
+  4:'Proline\'s unique rigidity is due to which structural feature?',
+  5:'Oxidation of two cysteines produces which compound and bond?',
+  6:'Tryptophan is more polar than phenylalanine due to which feature?',
+  7:'Immediate biosynthetic precursor to serotonin?',
+  8:'Why is histidine uniquely important in enzyme catalysis?',
+  9:'Why do Asp and Glu carry net negative charge at pH 7.0?',
+  10:'Amino acid at neutral pH exists predominantly as which species?',
+  11:'pI of lysine (pKa: 2.18, 8.95, 10.53)?',
+  12:'For aspartate pI, which pKa values are used?',
+  13:'Peptide bond is formed through which reaction, releasing which molecule?',
+  14:'Two structural consequences of peptide bond resonance?',
+  15:'Peptide chains written in which direction, with which group first?',
+  16:'Precursors to dopamine, norepinephrine, and epinephrine?',
+  17:'Key structural difference between vasopressin and oxytocin?',
+  18:'Uncommon amino acid derived from tyrosine via iodination?',
+  19:'Mnemonic for 10 essential amino acids?',
+  20:'Amino acid at pH 14 has which net charge?'
+};
+var TOF_STEMS = {
+  21:'All amino acids except glycine have at least one chiral center.',
+  22:'D-amino acids are found in human proteins.',
+  23:'Nonpolar aliphatic AAs stabilize proteins via hydrophobic interactions.',
+  24:'Polarity of serine is from its amide group.',
+  25:'Cysteine –SH oxidized to –S–S–; reversed by reduction.',
+  26:'Phenylalanine is more polar than tyrosine and tryptophan.',
+  27:'Histidine is the only common AA with ionizable R near neutral pH.',
+  28:'At neutral pH, –COOH is protonated and –NH₂ is deprotonated.',
+  29:'pI is the pH at which an amino acid has zero net charge.',
+  30:'For basic amino acid (arginine), pI uses two lowest pKa values.',
+  31:'Peptide bond: α-COOH of one AA + α-NH₂ of next.',
+  32:'Resonance makes peptide bond longer and weaker.',
+  33:'N-terminal residue retains a free –COO⁻.',
+  34:'Vasopressin is ADH and promotes water retention in kidneys.',
+  35:'Oxytocin and vasopressin differ at two positions in their sequences.',
+  36:'Hydroxyproline is formed from proline by hydroxylation.',
+  37:'Arg and His are semi-essential amino acids.',
+  38:'At pH ~0, amino acid (non-ionizable R) carries net positive charge.',
+  39:'Planarity of peptide bond restricts rotation around ALL backbone bonds.',
+  40:'A polypeptide is defined as two AAs joined by one peptide bond.'
+};
+var CON_ITEMS = {
+  41:'Glycine',42:'Proline',43:'Cysteine',44:'Tryptophan',45:'Histidine',
+  46:'Arginine',47:'Tyrosine',48:'Aspartate',49:'Vasopressin',50:'Dehydration Synthesis'
+};
+var CON_ANSWERS_TEXT = {
+  'A':'A. Only achiral standard amino acid; R group is H',
+  'B':'B. Antidiuretic hormone; Arg at position 8',
+  'C':'C. Rigid imino group; reduces backbone flexibility',
+  'D':'D. Forms –S–S– bond via oxidation with another of its kind',
+  'E':'E. Precursor to serotonin via oxidation and decarboxylation',
+  'F':'F. pKa of R group near neutral pH; acts as proton donor/acceptor',
+  'G':'G. Has guanidino group; most basic standard amino acid',
+  'H':'H. Precursor to thyroxine via iodination',
+  'I':'I. Acidic AA; second –COO⁻ in R group; pI = 2.77',
+  'J':'J. Peptide bond forms here: α-COOH + α-NH₂ → –CO–NH– + H₂O'
+};
+
+function renderAnswerKey(){
+  var mcDiv=document.getElementById('key-mc');
+  var mcHtml='';
+  for(var q=1;q<=20;q++){
+    var correct=MC_KEY[q];
+    var userCorrect=(answers[q]===correct);
+    var color=userCorrect?'var(--green)':'var(--red)';
+    mcHtml+='<div class="key-item"><span class="key-num">'+q+'.</span><span class="key-ans" style="color:'+color+'">'+correct+'</span><span class="key-stem">'+MC_STEMS[q]+'</span></div>';
+  }
+  mcDiv.innerHTML=mcHtml;
+
+  var tofDiv=document.getElementById('key-tof');
+  var tofHtml='';
+  for(var q=21;q<=40;q++){
+    var correct=TOF_KEY[q];
+    var userCorrect=(answers['t'+q]===correct);
+    var color=userCorrect?'var(--green)':'var(--red)';
+    tofHtml+='<div class="key-item"><span class="key-num">'+q+'.</span><span class="key-ans" style="color:'+color+'">'+correct+'</span><span class="key-stem">'+TOF_STEMS[q]+'</span></div>';
+  }
+  tofDiv.innerHTML=tofHtml;
+
+  var conDiv=document.getElementById('key-connect');
+  var conHtml='';
+  for(var q=41;q<=50;q++){
+    var correct=CON_KEY[q];
+    var userCorrect=(answers['c'+q]===correct);
+    var color=userCorrect?'var(--green)':'var(--red)';
+    conHtml+='<div class="key-item"><span class="key-num">'+q+'.</span><span class="key-ans" style="color:'+color+'">'+correct+'</span><span class="key-stem">'+CON_ITEMS[q]+' → '+CON_ANSWERS_TEXT[correct]+'</span></div>';
+  }
+  conDiv.innerHTML=conHtml;
+
+  document.getElementById('answer-key').style.display='flex';
+}
+
+/* ── Init ── */
+window.onload=function(){
+  goQ(1);
+};
+</script>
+</body>
+</html>

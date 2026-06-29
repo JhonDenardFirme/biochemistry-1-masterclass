@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Module 1 — The 3D Structure of Protein · BIOCHEMISTRY 1</title>
+<style>
+/* synaptix-runtime v1.0 — do not edit inline — update via runtime-asset.md */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-base:    #0e0e11;
+  --bg-surface: #16161a;
+  --bg-elevated:#1c1c21;
+  --bg-section: #1a1a1f;
+  --code-bg:    #0c0c0f;
+  --border:    rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.12);
+  --orange: #f4762a;
+  --salmon: #f08080;
+  --cyan:   #4ecdc4;
+  --green:  #4ade80;
+  --yellow: #f4d03f;
+  --purple: #c084fc;
+  --sky:    #5db8f2;
+  --amber:  #f4b942;
+  --red:    #f87171;
+  --orange-dim:  rgba(244,118,42,0.10);
+  --orange-glow: rgba(244,118,42,0.05);
+  --cyan-dim:    rgba(78,205,196,0.10);
+  --salmon-dim:  rgba(240,128,128,0.10);
+  --yellow-dim:  rgba(244,208,63,0.10);
+  --green-dim:   rgba(74,222,128,0.10);
+  --purple-dim:  rgba(192,132,252,0.10);
+  --sky-dim:     rgba(93,184,242,0.10);
+  --text-primary:   #e8e8ee;
+  --text-secondary: #8b8b9a;
+  --text-muted:     #4a4a5a;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+
+.b-orange{color:var(--orange);font-weight:600}
+.b-salmon{color:var(--salmon);font-weight:600}
+.b-cyan  {color:var(--cyan);  font-weight:600}
+.b-green {color:var(--green); font-weight:600}
+.b-yellow{color:var(--yellow);font-weight:600}
+
+.kw-orange{font-family:var(--mono);font-size:12px;color:var(--orange);background:var(--orange-dim);border:1px solid rgba(244,118,42,0.2);border-radius:3px;padding:1px 5px;}
+.kw-cyan{font-family:var(--mono);font-size:12px;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);border-radius:3px;padding:1px 5px;}
+.box-salmon{font-size:13px;color:var(--salmon);background:var(--salmon-dim);border:1px solid rgba(240,128,128,0.2);border-radius:3px;padding:1px 6px;}
+.box-yellow{font-size:13px;color:var(--yellow);background:var(--yellow-dim);border:1px solid rgba(244,208,63,0.2);border-radius:3px;padding:1px 6px;}
+.box-green{font-size:13px;color:var(--green);background:var(--green-dim);border:1px solid rgba(74,222,128,0.2);border-radius:3px;padding:1px 6px;}
+.def{font-style:italic;color:var(--text-secondary)}
+
+.doc-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;}
+
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod {color:var(--sky);   background:var(--sky-dim);   border-color:rgba(93,184,242,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+
+.module-label{display:flex;align-items:center;gap:10px}
+.module-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;}
+.module-rule{flex:1;height:1px;background:linear-gradient(to right,rgba(244,118,42,0.25),transparent);}
+.module-title{font-size:17px;font-weight:600;margin-bottom:10px}
+
+.overview{background:var(--bg-surface);border-top:2px solid var(--sky);border-radius:0 0 8px 8px;padding:14px 18px;}
+.overview-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sky);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.overview-item{background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:8px 10px;display:flex;align-items:flex-start;gap:8px;}
+.ov-letter{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2);border-radius:3px;padding:2px 5px;flex-shrink:0;}
+.ov-title{font-size:12px;font-weight:500;color:var(--text-primary)}
+.ov-desc{font-size:11px;color:var(--text-secondary);margin-top:2px}
+.overview-divider{height:1px;background:var(--border);margin:10px 0}
+.meta-row{display:flex;gap:20px;flex-wrap:wrap}
+.meta-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted)}
+.meta-val{font-size:12px;color:var(--text-secondary);margin-top:2px}
+
+.intro{background:var(--bg-surface);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;padding:14px 18px;}
+.intro-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--purple);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.intro p{font-size:13px;color:var(--text-secondary);line-height:1.8}
+.intro p+p{margin-top:8px}
+
+.section-card{background:var(--bg-section);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color 0.15s;}
+.section-card:hover{border-color:var(--border-hi)}
+.section-hdr{padding:12px 17px 10px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;}
+.section-letter{font-family:var(--mono);font-size:12px;font-weight:600;width:25px;height:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-size:13px;font-weight:500;flex:1}
+.ghost-glyph{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:58px;font-weight:700;color:rgba(255,255,255,0.025);pointer-events:none;user-select:none;line-height:1;}
+.section-body{padding:15px 17px;display:flex;flex-direction:column;gap:13px}
+
+.subsection{display:flex;flex-direction:column;gap:8px}
+.subsection+.subsection{padding-top:13px;border-top:1px solid var(--border)}
+.sub-hdr{display:flex;align-items:center;gap:8px}
+.sub-num{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);padding:2px 6px;border-radius:4px;}
+.sub-title{font-size:13px;font-weight:500}
+.sub-body{display:flex;flex-direction:column;gap:8px}
+.sub-body p{font-size:13px;color:var(--text-secondary);line-height:1.8}
+
+.keypoints{background:var(--orange-glow);border:1px solid rgba(244,118,42,0.12);border-left:3px solid var(--orange);border-radius:0 6px 6px 0;padding:10px 14px;}
+.kp-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:7px;}
+.kp-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.kp-list li{font-size:12px;color:var(--text-secondary);line-height:1.6;display:flex;gap:7px}
+.kp-list li::before{content:'›';color:var(--orange);font-weight:700;font-size:14px;flex-shrink:0}
+
+.data-table{width:100%;border-collapse:collapse;font-size:12px;}
+.data-table th{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;}
+.data-table td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-secondary);vertical-align:top;}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,0.02)}
+
+.summary-block{background:var(--bg-surface);border:1px solid var(--border);border-bottom:2px solid var(--orange);border-radius:8px 8px 0 0;padding:14px 18px;}
+.summary-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.summary-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.summary-list li{font-size:13px;color:var(--text-secondary);line-height:1.7;display:flex;gap:7px;}
+.summary-list li::before{content:'›';color:var(--orange);font-weight:700;font-size:14px;flex-shrink:0}
+
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz  {color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-recall{color:var(--cyan);  border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover  {background:rgba(244,118,42,0.18)}
+.btn-recall:hover{background:rgba(78,205,196,0.15)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:16px;padding-right:16px}
+  .doc-footer{padding:12px 16px}
+  .overview-grid{grid-template-columns:1fr}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Compact Reviewer</span>
+    <span class="badge badge-mod">Module 1 of 2</span>
+    <span class="badge badge-mod">BIOCHEMISTRY 1</span>
+  </div>
+  <div class="doc-title">The 3D Structure of Protein</div>
+  <div class="doc-subtitle">BIOCHEMISTRY 1 · LEC 4 · Synaptix v2.2</div>
+  <div class="stat-row">
+    <div><div class="stat-val">6</div><div class="stat-lbl">Sections</div></div>
+    <div><div class="stat-val">4</div><div class="stat-lbl">Structure Levels</div></div>
+    <div><div class="stat-val">3</div><div class="stat-lbl">Protein Examples</div></div>
+    <div><div class="stat-val">Compact · Mid</div><div class="stat-lbl">Type · Verbosity</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <!-- MODULE LABEL -->
+  <div class="module-label">
+    <span class="module-num">Module 1</span>
+    <div class="module-rule"></div>
+  </div>
+  <div class="module-title">The 3D Structure of Protein</div>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-label">Module Overview</div>
+    <div class="overview-grid">
+      <div class="overview-item"><span class="ov-letter">A</span><div><div class="ov-title">Levels of Protein Structure</div><div class="ov-desc">Four hierarchical levels: primary through quaternary.</div></div></div>
+      <div class="overview-item"><span class="ov-letter">B</span><div><div class="ov-title">Secondary Structure</div><div class="ov-desc">α-helix, β-sheet, Ramachandran plot, supersecondary motifs.</div></div></div>
+      <div class="overview-item"><span class="ov-letter">C</span><div><div class="ov-title">Tertiary Structure</div><div class="ov-desc">R-group interactions that produce 3D shape.</div></div></div>
+      <div class="overview-item"><span class="ov-letter">D</span><div><div class="ov-title">Quaternary Structure</div><div class="ov-desc">Multi-subunit assembly; hydrophobic interactions.</div></div></div>
+      <div class="overview-item"><span class="ov-letter">E</span><div><div class="ov-title">Fibrous vs. Globular Proteins</div><div class="ov-desc">Shape-based classification and functional contrasts.</div></div></div>
+      <div class="overview-item"><span class="ov-letter">F</span><div><div class="ov-title">Collagen, Myoglobin, Hemoglobin</div><div class="ov-desc">Structural case studies for each protein class.</div></div></div>
+    </div>
+    <div class="overview-divider"></div>
+    <div class="meta-row">
+      <div><div class="meta-lbl">Prerequisites</div><div class="meta-val">Amino acid structure · peptide bonds · R-group chemistry</div></div>
+      <div><div class="meta-lbl">Leads To</div><div class="meta-val">Enzyme function · protein folding diseases · hemoglobin disorders</div></div>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+  <div class="intro">
+    <div class="intro-label">Module Introduction</div>
+    <p>Proteins are not flat sequences — they fold into precise three-dimensional shapes, and that shape is inseparable from their function. A misfolded protein is often a non-functional or even toxic one. This module traces how the linear sequence of amino acids (primary structure) gives rise to increasingly complex levels of organization, culminating in the full 3D architecture that allows proteins like hemoglobin to transport oxygen and collagen to hold tissues together.</p>
+    <p>Understanding protein structure means understanding four nested levels of organization, the forces that stabilize each level, and how those principles play out in three biologically critical proteins: collagen, myoglobin, and hemoglobin. These examples are not incidental — they appear frequently in exams and serve as conceptual anchors for everything else in this module.</p>
+  </div>
+
+  <!-- SECTION A: LEVELS OF PROTEIN STRUCTURE -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2)">A</div>
+      <div class="section-title">Levels of Protein Structure</div>
+      <div class="ghost-glyph">A</div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">A1</span><span class="sub-title">The Four Levels — Overview</span></div>
+        <div class="sub-body">
+          <p>Proteins are described at four hierarchical levels. Each level builds on the previous one and is stabilized by different types of interactions.</p>
+          <table class="data-table">
+            <thead><tr><th>Level</th><th>Definition</th><th>Stabilizing Force</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b-orange">Primary</span></td><td>Order of covalently linked amino acids (N-terminal → C-terminal)</td><td>Peptide bonds (covalent)</td></tr>
+              <tr><td><span class="b-cyan">Secondary</span></td><td>Hydrogen-bonded arrangement of the polypeptide backbone</td><td>Hydrogen bonds</td></tr>
+              <tr><td><span class="b-green">Tertiary</span></td><td>Overall 3D shape from side-chain (R-group) interactions</td><td>Multiple — see Section C</td></tr>
+              <tr><td><span class="b-yellow">Quaternary</span></td><td>Organization of two or more peptide chains in multimeric proteins</td><td>Mainly hydrophobic interactions</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Primary structure <span class="b-orange">ultimately defines</span> all higher levels of structure.</li>
+            <li>Sequence is always written N-terminus → C-terminus (left to right).</li>
+            <li>Secondary structure involves the <span class="b-cyan">backbone</span>; tertiary involves the <span class="b-green">side chains (R-groups)</span>.</li>
+            <li>Quaternary only exists in proteins with <span class="b-yellow">two or more polypeptide chains</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION B: SECONDARY STRUCTURE -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2)">B</div>
+      <div class="section-title">Secondary Structure</div>
+      <div class="ghost-glyph">B</div>
+    </div>
+    <div class="section-body">
+
+      <!-- B1: Alpha helix -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">B1</span><span class="sub-title">The α-Helix</span></div>
+        <div class="sub-body">
+          <p>The <span class="b-orange">α-helix</span> is a coiled-spring secondary structure formed by a single polypeptide chain. The backbone winds tightly around an imaginary axis, with <span class="b-cyan">R-groups protruding outward</span>. All naturally occurring α-helices are <span class="b-orange">right-handed</span>.</p>
+          <p>Stabilization comes from <span class="b-green">hydrogen bonds</span> between the <span class="kw-cyan">N–H</span> of one peptide bond and the <span class="kw-cyan">C=O</span> of the amino acid four residues earlier (on the N-terminal side). Each turn spans <span class="b-yellow">3.6 amino acid residues</span> and rises <span class="b-yellow">5.4 Å</span> (the helical pitch).</p>
+          <p>Example calculation: 36 amino acids ÷ 3.6 residues/turn = <span class="b-orange">10 turns</span>.</p>
+          <p><span class="b-green">α-Helix Formers:</span> <span class="kw-orange">M H A L V F E W</span> — these residues accommodate the geometry of the helix. <span class="b-orange">Alanine (A)</span> is considered the most stable helix former.</p>
+          <p><span class="b-salmon">α-Helix Breakers:</span> <span class="box-salmon">P</span> (proline) and <span class="box-salmon">G</span> (glycine). Proline lacks a free N–H for hydrogen bonding and introduces a rigid kink. Glycine is too small and flexible, making the helix unable to hold its shape.</p>
+          <p>Long stretches of like-charged residues (all acidic or all basic) <span class="b-salmon">disrupt helix formation</span> due to electrostatic repulsion. To stabilize helix charge: <span class="b-cyan">basic AA are positioned at the C-terminal end</span>; <span class="b-cyan">acidic AA at the N-terminal end</span>.</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>All α-helices are <span class="b-orange">right-handed</span>; stabilized by backbone H-bonds (N–H ··· C=O).</li>
+            <li>3.6 residues/turn · 5.4 Å pitch. R-groups point outward.</li>
+            <li>Formers: <span class="b-green">M H A L V F E W</span> · Breakers: <span class="b-salmon">P and G</span>.</li>
+            <li>Blocks of same-charge residues prevent helix formation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- B2: Beta sheet -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">B2</span><span class="sub-title">The β-Pleated Sheet</span></div>
+        <div class="sub-body">
+          <p>The <span class="b-orange">β-pleated sheet (β-sheet)</span> is a secondary structure where the backbone extends into a <span class="b-cyan">zigzag conformation</span> rather than a coil. Adjacent extended strands align side-by-side, linked by <span class="b-green">hydrogen bonds between backbone N–H and C=O groups</span> of neighboring strands.</p>
+          <p>Two orientations exist:</p>
+          <table class="data-table">
+            <thead><tr><th>Type</th><th>Strand Direction</th><th>Stability</th><th>H-bond Alignment</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b-green">Antiparallel</span></td><td>Adjacent strands run in opposite directions (N→C, C→N)</td><td><span class="box-green">More stable</span></td><td>More linear, stronger H-bonds</td></tr>
+              <tr><td><span class="b-salmon">Parallel</span></td><td>Adjacent strands run in the same direction (N→C, N→C)</td><td><span class="box-salmon">Less stable</span></td><td>Slightly distorted H-bonds; breaks more easily</td></tr>
+            </tbody>
+          </table>
+          <p>Both α-helix and β-sheet are stabilized by <span class="b-orange">backbone hydrogen bonds</span>. The key distinction: helix = intrastrand (within one chain), sheet = interstrand (between adjacent strands).</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>β-Sheet: zigzag backbone; H-bonds form <span class="b-cyan">between strands</span>.</li>
+            <li><span class="b-green">Antiparallel</span> is more stable than <span class="b-salmon">parallel</span> due to better H-bond alignment.</li>
+            <li>Both secondary structures are stabilized by <span class="b-orange">hydrogen bonding of the backbone</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- B3: Ramachandran -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">B3</span><span class="sub-title">Ramachandran Plot</span></div>
+        <div class="sub-body">
+          <p>The <span class="b-orange">Ramachandran plot</span> maps the allowed conformations of a polypeptide by plotting two backbone dihedral angles: <span class="kw-cyan">φ (phi)</span> — rotation between the α-carbon and the nitrogen — and <span class="kw-cyan">ψ (psi)</span> — rotation between the α-carbon and the carbonyl carbon.</p>
+          <p>The peptide bond itself has <span class="b-salmon">restricted rotation</span> due to its partial double-bond character (resonance). This constraint limits which φ/ψ combinations are sterically allowed, producing clustered regions on the plot that correspond to α-helix, antiparallel β-sheet, parallel β-sheet, and collagen triple helix conformations.</p>
+          <p>Peptide bonds form via a <span class="b-cyan">dehydration synthesis reaction</span> (condensation), releasing H₂O.</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>φ = Cα–N bond rotation · ψ = Cα–C bond rotation.</li>
+            <li>The plot predicts which secondary structures are sterically favorable.</li>
+            <li>Peptide bond has <span class="b-salmon">partial double-bond character</span> → restricted rotation around C–N.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- B4: Supersecondary -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">B4</span><span class="sub-title">Supersecondary Structures (Motifs)</span></div>
+        <div class="sub-body">
+          <p><span class="b-orange">Supersecondary structures</span> (also called <span class="kw-orange">motifs</span>) are recurring combinations of α-helices, β-sheets, and loops that appear in many different proteins. They form when the polypeptide chain folds back on itself.</p>
+          <table class="data-table">
+            <thead><tr><th>Motif</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><span class="kw-cyan">βαβ</span></td><td>β-strand → α-helix → β-strand; a common connector motif (β-α-β loop)</td></tr>
+              <tr><td><span class="kw-cyan">α-α corner</span></td><td>Two α-helices connected at an angle by a loop</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Motifs are <span class="b-orange">recurring structural patterns</span> found across unrelated proteins.</li>
+            <li>They are not full domains — they are substructures within domains.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION C: TERTIARY STRUCTURE -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--purple);background:var(--purple-dim);border:1px solid rgba(192,132,252,0.2)">C</div>
+      <div class="section-title">Tertiary Structure</div>
+      <div class="ghost-glyph">C</div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">C1</span><span class="sub-title">Stabilizing Forces of Tertiary Structure</span></div>
+        <div class="sub-body">
+          <p>Tertiary structure is the <span class="b-orange">overall 3D shape</span> of a single polypeptide, arising from interactions between amino acid side chains (R-groups) that may be far apart in the primary sequence.</p>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Interaction</th><th>Nature</th><th>Involved Groups</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><span class="b-orange">Covalent disulfide bonds</span></td><td>Covalent (strongest)</td><td>Two cysteine residues (–SH + –SH → –S–S–)</td></tr>
+              <tr><td>2</td><td><span class="b-cyan">Salt bridges</span></td><td>Electrostatic attraction</td><td>Oppositely charged R-groups (acidic + basic AA)</td></tr>
+              <tr><td>3</td><td><span class="b-green">Hydrogen bonds</span></td><td>Non-covalent</td><td>Carbonyl and amino groups of R-groups</td></tr>
+              <tr><td>4</td><td><span class="b-yellow">Hydrophobic attractions</span></td><td>Non-covalent</td><td>Nonpolar R-groups clustering away from water</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Tertiary = <span class="b-orange">R-group interactions</span>; secondary = backbone interactions.</li>
+            <li>Disulfide bonds are the <span class="b-orange">only covalent</span> stabilizing force in tertiary structure.</li>
+            <li>Example pairs: Val+Ala → <span class="b-yellow">hydrophobic</span>; Arg+Asp → <span class="b-cyan">salt bridge</span>; Gln+Tyr → <span class="b-green">H-bond</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION D: QUATERNARY STRUCTURE -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--orange);background:var(--orange-dim);border:1px solid rgba(244,118,42,0.2)">D</div>
+      <div class="section-title">Quaternary Structure</div>
+      <div class="ghost-glyph">D</div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">D1</span><span class="sub-title">Definition and Characteristics</span></div>
+        <div class="sub-body">
+          <p><span class="b-orange">Quaternary structure</span> exists only in proteins with <span class="b-cyan">two or more independent polypeptide chains (subunits)</span>. The subunits are held together <span class="b-yellow">mainly by hydrophobic interactions</span>, though hydrogen bonds and electrostatic forces also contribute.</p>
+          <p>Notable examples: <span class="kw-orange">Collagen</span> (3 polypeptide chains, α-helical) · <span class="kw-orange">Hemoglobin</span> (4 subunits: α₂β₂).</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Only exists in <span class="b-orange">multimeric proteins</span> (2+ polypeptide chains).</li>
+            <li>Primary stabilizing force: <span class="b-yellow">hydrophobic interactions</span> between subunits.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION E: FIBROUS VS GLOBULAR -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2)">E</div>
+      <div class="section-title">Fibrous vs. Globular Proteins</div>
+      <div class="ghost-glyph">E</div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">E1</span><span class="sub-title">Shape-Based Classification</span></div>
+        <div class="sub-body">
+          <table class="data-table">
+            <thead><tr><th>Property</th><th>Globular</th><th>Fibrous</th></tr></thead>
+            <tbody>
+              <tr><td>Shape</td><td>Compact, spherical/globular</td><td>Elongated, linear</td></tr>
+              <tr><td>Solubility</td><td><span class="box-green">Soluble</span> in water (or lipid bilayers)</td><td><span class="box-salmon">Insoluble</span> in water (or lipid bilayers)</td></tr>
+              <tr><td>Side chains</td><td>Hydrophobic interior; polar exterior (→ water-soluble)</td><td>Polar and nonpolar both exposed</td></tr>
+              <tr><td>2° Structure</td><td>Complex mix: α-helix, β-sheet, loops</td><td>Simple; one type only</td></tr>
+              <tr><td>4° Structure</td><td>Non-covalent forces (hydrogen bonds, hydrophobic)</td><td>Covalent bonds</td></tr>
+              <tr><td>Function</td><td>Enzymes, transport, hormones, immune function</td><td>Structural (tendons, bone, hair, skin, muscle)</td></tr>
+              <tr><td>Examples</td><td>Insulin, Myoglobin, Hemoglobin</td><td>Collagen, Elastin, Myosin, Fibrin, Keratin</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Globular: <span class="b-green">soluble, complex secondary structure, metabolic/transport functions</span>.</li>
+            <li>Fibrous: <span class="b-salmon">insoluble, simple secondary structure, structural functions</span>.</li>
+            <li>Globular proteins have <span class="b-cyan">hydrophobic core</span> and <span class="b-cyan">hydrophilic surface</span> (hydrophobic effect).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION F: COLLAGEN MYOGLOBIN HEMOGLOBIN -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <div class="section-letter" style="color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2)">F</div>
+      <div class="section-title">Collagen, Myoglobin, and Hemoglobin</div>
+      <div class="ghost-glyph">F</div>
+    </div>
+    <div class="section-body">
+
+      <!-- F1: Collagen -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">F1</span><span class="sub-title">Collagen</span></div>
+        <div class="sub-body">
+          <p><span class="b-orange">Collagen</span> is the <span class="b-cyan">most abundant protein in vertebrates</span> and a key component of bone and connective tissue. It is a <span class="b-orange">fibrous protein</span>.</p>
+          <p>Its repeating amino acid sequence is <span class="kw-orange">Gly–X–Y</span>, where X is often <span class="b-cyan">proline (Pro)</span> and Y is often <span class="b-cyan">4-hydroxyproline (4-Hyp)</span>. Three polypeptide chains wrap around each other in a ropelike triple helix called <span class="kw-orange">tropocollagen</span>.</p>
+          <p>Dimensions: <span class="b-yellow">300 nm (3000 Å) long</span> · <span class="b-yellow">1.5 nm (15 Å) in diameter</span>.</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Most abundant vertebrate protein; fibrous; found in bone and connective tissue.</li>
+            <li>Repeating unit: <span class="b-orange">Gly–X–Y</span> (X = Pro; Y = 4-Hyp).</li>
+            <li>Triple helix structure = <span class="b-cyan">tropocollagen</span> (3 intertwined polypeptides).</li>
+            <li>Quaternary level: 3 individual α-helical polypeptide chains.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- F2: Myoglobin -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">F2</span><span class="sub-title">Myoglobin</span></div>
+        <div class="sub-body">
+          <p><span class="b-orange">Myoglobin</span> is a <span class="b-cyan">monomeric globular protein</span> (1 polypeptide chain) found in muscle. It stores oxygen and releases it during periods of oxygen deprivation. It is the <span class="b-green">first protein whose complete tertiary structure was solved</span> by X-ray crystallography.</p>
+          <p>Structure: <span class="b-yellow">eight α-helical regions (A to H)</span> and <span class="b-salmon">no β-pleated sheet</span>. Polar residues face the exterior (water-soluble); nonpolar residues occupy the interior.</p>
+          <p>The <span class="kw-orange">heme group</span> sits in a hydrophobic pocket, held by hydrophobic attractions between the <span class="b-cyan">porphyrin ring</span> and nonpolar side chains. The porphyrin consists of <span class="b-yellow">four five-membered pyrrole rings</span> linked by methine (–CH=) bridges into a <span class="b-orange">square planar structure</span> with a central <span class="b-cyan">Fe(II) ion</span>.</p>
+          <p>Two special histidine residues flank the heme: <span class="kw-cyan">Histidine F8 (Proximal His)</span> — chemically bonded to Fe via a coordination bond, anchoring heme to the protein. <span class="kw-cyan">Histidine E7 (Distal His)</span> — not directly bound to Fe; stabilizes oxygen binding by H-bonding at the binding site and sterically prevents large molecules from entering.</p>
+          <p>Myoglobin binds <span class="b-orange">one oxygen molecule</span> (one heme group). However, <span class="b-salmon">CO binds free heme with 25,000× greater affinity than O₂</span>, making it a potent competitive inhibitor even at small concentrations.</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Monomeric globular protein; O₂ storage in muscle; solved by X-ray crystallography.</li>
+            <li><span class="b-yellow">8 α-helices (A–H)</span>; no β-sheet; polar outside, nonpolar inside.</li>
+            <li>Heme group: porphyrin (4 pyrrole rings) + Fe(II). Binds <span class="b-orange">one O₂</span>.</li>
+            <li>Proximal His F8 coordinates Fe; Distal His E7 stabilizes O₂ binding site.</li>
+            <li><span class="b-salmon">CO has 25,000× higher affinity</span> for free heme than O₂ — competitive inhibitor.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- F3: Hemoglobin -->
+      <div class="subsection">
+        <div class="sub-hdr"><span class="sub-num">F3</span><span class="sub-title">Hemoglobin</span></div>
+        <div class="sub-body">
+          <p><span class="b-orange">Hemoglobin</span> is a <span class="b-cyan">tetrameric globular protein</span> (α₂β₂) found in erythrocytes (red blood cells). It transports O₂ to tissues and returns CO₂ and protons to the lungs. The β-subunits closely resemble myoglobin in structure.</p>
+          <p>Hemoglobin can bind <span class="b-orange">up to 4 oxygen molecules</span> (one per heme group, one per subunit). Unlike myoglobin, it exhibits <span class="b-green">cooperative binding</span>: binding one O₂ increases the affinity of the remaining subunits for O₂ by causing conformational changes that shift other heme groups into a more receptive state.</p>
+          <p>Hemoglobin is an <span class="kw-orange">allosteric protein</span> — binding of a small molecule (O₂) alters the overall conformation. Two conformational states exist:</p>
+          <table class="data-table">
+            <thead><tr><th>State</th><th>O₂ Affinity</th><th>Default Condition</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b-green">Relaxed State (R)</span></td><td>High — O₂ binds readily</td><td>When O₂ concentration is high (lungs)</td></tr>
+              <tr><td><span class="b-salmon">Tense State (T)</span></td><td>Low — O₂ binds poorly</td><td>When O₂ is absent (tissues)</td></tr>
+            </tbody>
+          </table>
+          <p>The O₂ dissociation curve for hemoglobin is <span class="b-cyan">sigmoidal (S-shaped)</span>, reflecting cooperative binding. Myoglobin's curve is <span class="b-yellow">hyperbolic</span> — it has only one binding site, so no cooperativity occurs. Hemoglobin accommodates 4× more O₂ than myoglobin relative to saturation.</p>
+        </div>
+        <div class="keypoints">
+          <div class="kp-label">Key Points</div>
+          <ul class="kp-list">
+            <li>Tetrameric (α₂β₂); found in erythrocytes; transports O₂ to tissues, returns CO₂ to lungs.</li>
+            <li>Binds <span class="b-orange">4 O₂ molecules</span>; exhibits <span class="b-green">cooperative binding</span>.</li>
+            <li>Allosteric protein: <span class="b-green">R-state</span> (high O₂ affinity, oxygenated) vs. <span class="b-salmon">T-state</span> (low affinity, deoxygenated).</li>
+            <li>O₂ curve is <span class="b-cyan">sigmoidal</span> (Hb) vs. <span class="b-yellow">hyperbolic</span> (Mb) — cooperativity is the difference.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODULE SUMMARY -->
+  <div class="summary-block">
+    <div class="summary-label">Module Summary</div>
+    <ul class="summary-list">
+      <li>Protein structure is organized into four levels — primary (sequence), secondary (backbone H-bonds), tertiary (R-group interactions), and quaternary (multi-chain assembly) — each building on the last.</li>
+      <li>The two major secondary structures are the <span class="b-orange">α-helix</span> (right-handed, 3.6 residues/turn, broken by P and G) and the <span class="b-cyan">β-sheet</span> (antiparallel is more stable than parallel), both held by backbone hydrogen bonds.</li>
+      <li>Tertiary structure is stabilized by four forces: <span class="b-orange">disulfide bonds</span> (covalent), <span class="b-cyan">salt bridges</span>, <span class="b-green">H-bonds</span>, and <span class="b-yellow">hydrophobic attractions</span>; only exists for R-group interactions.</li>
+      <li><span class="b-green">Globular proteins</span> (soluble, complex 2° structure, metabolic function) differ fundamentally from <span class="b-salmon">fibrous proteins</span> (insoluble, simple 2° structure, structural function).</li>
+      <li>Collagen (Gly–X–Y triple helix), Myoglobin (8 α-helices, 1 heme, 1 O₂), and Hemoglobin (α₂β₂ tetramer, 4 hemes, cooperative O₂ binding, R/T allosteric states) are the three essential protein case studies.</li>
+    </ul>
+  </div>
+
+</div><!-- end doc-body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="footer-left">BIOCHEMISTRY 1 · Module 1 · Synaptix v2.2 · compact · mid</div>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz"   onclick="quizQuick()">
+      <div class="footer-dot" style="background:var(--orange)"></div>Quick Quiz
+    </button>
+    <button class="footer-btn btn-recall" onclick="recallQuick()">
+      <div class="footer-dot" style="background:var(--cyan)"></div>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="exportMd()">
+      <div class="footer-dot" style="background:var(--salmon)"></div>Export MD
+    </button>
+  </div>
+</div>
+
+</div><!-- end doc-wrap -->
+
+<script>
+/* synaptix-runtime v1.0 — shared interaction layer */
+function sendPrompt(text){
+  if(window.parent && window.parent.postMessage){
+    window.parent.postMessage({type:'user_message',message:text},'*');
+  }
+}
+function quizQuick()  { sendPrompt('/quiz mc(10) hard'); }
+function recallQuick(){ sendPrompt('/recall term(10) hard'); }
+function exportMd()   { sendPrompt('/export -md'); }
+</script>
+</body>
+</html>

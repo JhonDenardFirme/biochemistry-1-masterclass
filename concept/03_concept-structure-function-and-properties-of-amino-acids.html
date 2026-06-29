@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Synaptix — Amino Acids · Tree Reviewer</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;--code-bg:#0c0c0f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;--yellow:#f4d03f;
+  --purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);--salmon-dim:rgba(240,128,128,0.10);--sky-dim:rgba(93,184,242,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.doc-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;}
+/* Header */
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+/* Body */
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+.module-label{display:flex;align-items:center;gap:10px}
+.module-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;}
+.module-rule{flex:1;height:1px;background:linear-gradient(to right,rgba(244,118,42,0.25),transparent);}
+.module-title{font-size:17px;font-weight:600;margin-bottom:10px}
+/* Tree block */
+.tree-block{
+  background:var(--code-bg);border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:16px 20px;
+  font-family:var(--mono);font-size:12px;line-height:1.75;
+  overflow-x:auto;white-space:pre;
+}
+.tm{color:var(--orange);font-weight:600}
+.ts{color:var(--sky);font-weight:500}
+.tb{color:var(--text-secondary)}
+.tl{color:var(--cyan)}
+.tc{color:var(--text-muted)}
+.tg{color:var(--green)}
+.ty{color:var(--yellow)}
+.tp{color:var(--purple)}
+/* Footer */
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}.btn-quiz:hover{background:rgba(244,118,42,0.18)}
+.btn-recall{color:var(--cyan);border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}.btn-recall:hover{background:rgba(78,205,196,0.15)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}.btn-export:hover{background:rgba(240,128,128,0.15)}
+@media(max-width:600px){.doc-header,.doc-body{padding-left:16px;padding-right:16px}.doc-footer{padding:12px 16px}.footer-btn{width:100px;height:52px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Tree · Structure</span>
+    <span class="badge badge-mod">1 Module</span>
+  </div>
+  <div class="doc-title">Amino Acids</div>
+  <div class="doc-subtitle">Structure, Function and Properties · Biochemistry · Tree Reviewer</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">5</div><div class="stat-lbl">Sections</div></div>
+    <div class="stat-item"><div class="stat-val">18</div><div class="stat-lbl">Subsections</div></div>
+    <div class="stat-item"><div class="stat-val">Tree</div><div class="stat-lbl">Reviewer Type</div></div>
+  </div>
+</div>
+
+<div class="doc-body">
+  <div class="module-label">
+    <span class="module-num">Module 1</span>
+    <div class="module-rule"></div>
+  </div>
+  <div class="module-title">Amino Acids — Structure, Function, and Properties</div>
+
+  <div class="tree-block"><span class="tm">MODULE 1 — Amino Acids: Structure, Function, and Properties</span>
+<span class="tc">│</span>
+<span class="ts">├── A. Structure &amp; Stereochemistry</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A1. General Amino Acid Structure</span>
+<span class="tl">│   │   ├── Central atom: α-carbon (alpha carbon)</span>
+<span class="tl">│   │   ├── 4 groups bonded to α-carbon:</span>
+<span class="tl">│   │   │   ├── Amino group  — –NH₂ / –NH₃⁺</span>
+<span class="tl">│   │   │   ├── Carboxyl group — –COOH / –COO⁻</span>
+<span class="tl">│   │   │   ├── Hydrogen atom</span>
+<span class="tl">│   │   │   └── R group (side chain) — gives identity to the amino acid</span>
+<span class="tl">│   │   ├── Amino acids are generally polar (due to amino + carboxyl groups)</span>
+<span class="tl">│   │   └── R group connected to both α-carbon and amino group in proline (unique)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── A2. Stereochemistry — L and D Forms</span>
+<span class="tl">│       ├── All amino acids EXCEPT glycine are chiral (have a stereocenter at α-C)</span>
+<span class="tl">│       ├── Glycine exception: R group = H → no stereocenter → achiral</span>
+<span class="tl">│       ├── Two isomeric forms: L-form and D-form</span>
+<span class="tl">│       ├── Fischer projection convention:</span>
+<span class="tl">│       │   ├── Carboxyl group at TOP</span>
+<span class="tl">│       │   ├── Vertical bonds → behind plane</span>
+<span class="tl">│       │   ├── Horizontal bonds → in front of plane</span>
+<span class="tl">│       │   ├── Amino group on LEFT → L-form</span>
+<span class="tl">│       │   └── Amino group on RIGHT → D-form</span>
+<span class="tl">│       ├── Only L-amino acids manufactured in cells + incorporated into proteins</span>
+<span class="tl">│       └── D-amino acids found in bacterial cell walls (NOT in bacterial proteins)</span>
+<span class="tc">│</span>
+<span class="ts">├── B. Classification by R Group (20 Common Amino Acids)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B1. Nonpolar, Aliphatic R Groups  [hydrophobic]</span>
+<span class="tl">│   │   ├── Composed mostly of hydrocarbons</span>
+<span class="tl">│   │   ├── Interaction via hydrophobic interactions — cluster inside proteins</span>
+<span class="tl">│   │   ├── Members (7):</span>
+<span class="tl">│   │   │   ├── Glycine    — Gly, G  [R = H; no hydrophobic contribution]</span>
+<span class="tl">│   │   │   ├── Alanine    — Ala, A</span>
+<span class="tl">│   │   │   ├── Proline    — Pro, P  [imino group; R loops to α-amino → rigid]</span>
+<span class="tl">│   │   │   ├── Valine     — Val, V</span>
+<span class="tl">│   │   │   ├── Leucine    — Leu, L</span>
+<span class="tl">│   │   │   ├── Isoleucine — Ile, I</span>
+<span class="tl">│   │   │   └── Methionine — Met, M  [sulfur in aliphatic chain]</span>
+<span class="tl">│   │   ├── Alanine, Valine, Leucine, Isoleucine → stabilize protein via hydrophobic interaction</span>
+<span class="tl">│   │   └── Proline → secondary (imino) group → rigid conformation → reduces backbone flexibility</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B2. Polar, Uncharged R Groups  [hydrophilic]</span>
+<span class="tl">│   │   ├── More water-soluble than nonpolar; contain polar functional groups</span>
+<span class="tl">│   │   ├── Members (5):</span>
+<span class="tl">│   │   │   ├── Serine     — Ser, S  [polarity from hydroxyl –OH]</span>
+<span class="tl">│   │   │   ├── Threonine  — Thr, T  [polarity from hydroxyl –OH]</span>
+<span class="tl">│   │   │   ├── Cysteine   — Cys, C  [polarity from sulfhydryl –SH]</span>
+<span class="tl">│   │   │   ├── Glutamine  — Gln, Q  [polarity from amide –CONH₂]</span>
+<span class="tl">│   │   │   └── Asparagine — Asn, N  [polarity from amide –CONH₂]</span>
+<span class="tl">│   │   └── Cysteine special property:</span>
+<span class="tl">│   │       ├── –SH (sulfhydryl) easily oxidized → –S–S– (disulfide bond)</span>
+<span class="tl">│   │       ├── 2 Cysteine → Cystine (via oxidation)</span>
+<span class="tl">│   │       └── Reverse: Cystine → 2 Cysteine (via reduction)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B3. Aromatic R Groups</span>
+<span class="tl">│   │   ├── Members (3):</span>
+<span class="tl">│   │   │   ├── Phenylalanine — Phe, F  [benzyl ring; least polar]</span>
+<span class="tl">│   │   │   ├── Tyrosine      — Tyr, Y  [benzyl + –OH; more polar]</span>
+<span class="tl">│   │   │   └── Tryptophan    — Trp, W  [indole ring + N; more polar]</span>
+<span class="tl">│   │   ├── Tyrosine + Tryptophan significantly more polar than Phenylalanine</span>
+<span class="tl">│   │   │   ├── Tyrosine: hydroxyl group on ring</span>
+<span class="tl">│   │   │   └── Tryptophan: nitrogen in indole ring</span>
+<span class="tl">│   │   └── Neurotransmitter precursor roles:</span>
+<span class="tl">│   │       ├── Tryptophan → (oxidation) → 5-Hydroxytryptophan → (decarboxylation) → Serotonin</span>
+<span class="tl">│   │       └── Phenylalanine → Tyrosine → L-DOPA → Dopamine → Norepinephrine → Epinephrine</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B4. Positively Charged (Basic) R Groups</span>
+<span class="tl">│   │   ├── All contain amine functional groups with ionizable groups</span>
+<span class="tl">│   │   ├── At neutral pH → protonated form → net positive charge</span>
+<span class="tl">│   │   ├── Members (3):</span>
+<span class="tl">│   │   │   ├── Lysine    — Lys, K  [second primary amino at ε-position]</span>
+<span class="tl">│   │   │   ├── Arginine  — Arg, R  [positively charged guanidino group]</span>
+<span class="tl">│   │   │   └── Histidine — His, H  [imidazole group]</span>
+<span class="tl">│   │   └── Histidine: ONLY common amino acid with ionizable side chain pKa near neutrality</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B5. Negatively Charged (Acidic) R Groups</span>
+<span class="tl">│   │   ├── Contain ionizable carboxyl functional group in R</span>
+<span class="tl">│   │   ├── Low pKa → deprotonated (–COO⁻) at pH 7 → net negative charge</span>
+<span class="tl">│   │   └── Members (2):</span>
+<span class="tl">│   │       ├── Aspartate — Asp, D  [second –COOH in R]</span>
+<span class="tl">│   │       └── Glutamate — Glu, E  [second –COOH in R; longer chain]</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── B6. Essential, Non-Essential, and Uncommon Amino Acids</span>
+<span class="tl">│       ├── Non-polar AAs: hydrophobic</span>
+<span class="tl">│       ├── Polar AAs: hydrophilic (form H-bonds with water)</span>
+<span class="tl">│       ├── Essential amino acids (cannot be synthesized by body — must get from diet):</span>
+<span class="tl">│       │   ├── 10 essential: Trp, His, Thr, Met, Ile, Leu, Lys, Phe, Val, Arg</span>
+<span class="tl">│       │   ├── Mnemonic: W H T M I L K F V R</span>
+<span class="tl">│       │   └── His (H) and Arg (R) are semi-essential — synthesizable under some conditions</span>
+<span class="tl">│       └── Uncommon amino acids = derivatives of common AAs:</span>
+<span class="tl">│           ├── Proline  → hydroxylation → Hydroxyproline</span>
+<span class="tl">│           ├── Lysine   → hydroxylation → Hydroxylysine</span>
+<span class="tl">│           └── Tyrosine → iodination   → Thyroxine</span>
+<span class="tc">│</span>
+<span class="ts">├── C. Acid-Base Behavior</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C1. Ionization and the Zwitterion</span>
+<span class="tl">│   │   ├── Amino and carboxyl groups are ionizable at certain pH</span>
+<span class="tl">│   │   ├── Zwitterion: electrically neutral; equal + and – charges; net charge = 0</span>
+<span class="tl">│   │   │   ├── –NH₃⁺  (amino group protonated → positive)</span>
+<span class="tl">│   │   │   └── –COO⁻  (carboxyl group deprotonated → negative)</span>
+<span class="tl">│   │   ├── pH rules (non-ionizable R group):</span>
+<span class="tl">│   │   │   ├── Low pH (acidic, ~0)  → all groups protonated → net (+) cation</span>
+<span class="tl">│   │   │   ├── Neutral pH (~7)     → zwitterion form → net charge = 0</span>
+<span class="tl">│   │   │   └── High pH (basic, ~14) → all groups deprotonated → net (–) anion</span>
+<span class="tl">│   │   ├── pH &gt; pKa → deprotonated   |   pH &lt; pKa → protonated</span>
+<span class="tl">│   │   └── Henderson-Hasselbalch equation estimates ratio of protonated/deprotonated forms</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── C2. Isoelectric Point (pI)</span>
+<span class="tl">│       ├── Definition: pH at which amino acid has zero net charge</span>
+<span class="tl">│       ├── Formula: pI = (pK₁ + pK₂) / 2</span>
+<span class="tl">│       ├── pKa selection rule:</span>
+<span class="tl">│       │   ├── Acidic amino acids (Asp, Glu) → use TWO LOWEST pKa values</span>
+<span class="tl">│       │   └── Basic amino acids (Lys, Arg, His) → use TWO HIGHEST pKa values</span>
+<span class="tl">│       ├── Lysine example:</span>
+<span class="tl">│       │   ├── pKa(COOH) = 2.18 · pKa(NH₃⁺) = 8.95 · pKa(R) = 10.53</span>
+<span class="tl">│       │   └── pI = (8.95 + 10.53) / 2 = 9.74  [basic AA → two highest]</span>
+<span class="tl">│       ├── Tripeptide pI example (Asp–Gly–Glu):</span>
+<span class="tl">│       │   ├── Ionizable groups: N-terminus (pKa 9.82), Asp R (pKa 3.86), Glu R (pKa 4.25), C-terminus (pKa 2.19)</span>
+<span class="tl">│       │   └── pI = (2.19 + 3.86) / 2 = 3.025  [acidic peptide → two lowest]</span>
+<span class="tl">│       └── pI reference values:</span>
+<span class="tl">│           ├── Nonpolar/polar AAs  → pI ≈ 5.07 – 6.48</span>
+<span class="tl">│           ├── Acidic AAs          → pI: Asp 2.77 · Glu 3.22</span>
+<span class="tl">│           └── Basic AAs           → pI: His 7.59 · Lys 9.74 · Arg 10.76</span>
+<span class="tc">│</span>
+<span class="ts">├── D. Peptide Bonds</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── D1. Bond Formation (Dehydration Synthesis)</span>
+<span class="tl">│   │   ├── α-carboxyl group of AA₁ + α-amino group of AA₂ → peptide bond + H₂O</span>
+<span class="tl">│   │   ├── Reaction type: dehydration synthesis (condensation)</span>
+<span class="tl">│   │   ├── Reverse: hydrolysis</span>
+<span class="tl">│   │   └── Each AA unit in a chain after bonding = residue</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── D2. Resonance Stabilization</span>
+<span class="tl">│   │   ├── Peptide bond undergoes resonance (C=O ↔ C–N delocalization)</span>
+<span class="tl">│   │   ├── Consequence 1: Partial double bond character</span>
+<span class="tl">│   │   │   └── Bond shorter + stronger than a typical C–N single bond</span>
+<span class="tl">│   │   ├── Consequence 2: Planarity</span>
+<span class="tl">│   │   │   ├── 6 atoms locked in one plane: Cα–C(=O)–N(H)–Cα</span>
+<span class="tl">│   │   │   └── Rotation around C–N bond is restricted</span>
+<span class="tl">│   │   └── Rotatable bonds: φ (phi) around N–Cα  ·  ψ (psi) around Cα–C</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── D3. Peptide Classification by Chain Length</span>
+<span class="tl">│   │   ├── Dipeptide  — 2 amino acids joined by 1 peptide bond</span>
+<span class="tl">│   │   ├── Tripeptide — 3 amino acids joined by 2 peptide bonds</span>
+<span class="tl">│   │   └── Polypeptide — many amino acids joined by multiple peptide bonds (macromolecule)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── D4. Chain Conventions and Terminus Nomenclature</span>
+<span class="tl">│       ├── Written left → right: N-terminus to C-terminus</span>
+<span class="tl">│       ├── N-terminal residue: free –NH₃⁺ group (left end)</span>
+<span class="tl">│       ├── C-terminal residue: free –COO⁻ group (right end)</span>
+<span class="tl">│       ├── Also called: N-terminus and C-terminus respectively</span>
+<span class="tl">│       └── Amino acid sequences expressed in 1-letter or 3-letter codes (N→C)</span>
+<span class="tc">│</span>
+<span class="ts">└── E. Biologically Active Peptides</span>
+<span class="tc">    │</span>
+<span class="tb">    └── E1. Vasopressin and Oxytocin</span>
+<span class="tl">        ├── Both are nonapeptides (9 amino acids)</span>
+<span class="tl">        ├── Both contain a disulfide bond between Cys-1 and Cys-6</span>
+<span class="tl">        ├── Differ at position 8 (key functional difference):</span>
+<span class="tl">        │   ├── Vasopressin: position 8 = Arg  →  Antidiuretic hormone (ADH)</span>
+<span class="tl">        │   │   └── Function: promotes water retention in kidneys</span>
+<span class="tl">        │   └── Oxytocin: position 8 = Leu  →  Hormone</span>
+<span class="tl">        │       └── Function: stimulates uterine contractions + milk secretion (mammary glands)</span>
+<span class="tl">        └── Principle: one amino acid substitution → entirely different biological function</span></div>
+
+</div>
+
+<div class="doc-footer">
+  <span class="footer-left">Synaptix · Module 1 · Tree · Structure</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz" onclick="quizQuick()">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-recall" onclick="recallQuick()">
+      <span class="footer-dot" style="background:var(--cyan)"></span>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="exportMd()">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div>
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage){window.parent.postMessage({type:'user_message',message:t},'*');}}
+function quizQuick(){sendPrompt('/quiz mc(10) hard');}
+function recallQuick(){sendPrompt('/recall term(10) hard');}
+function exportMd(){sendPrompt('/export -md');}
+</script>
+</body>
+</html>

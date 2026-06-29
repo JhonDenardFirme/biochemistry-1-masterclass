@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Synaptix — Amino Acids · Compact Reviewer</title>
+<style>
+/* synaptix-runtime v1.0 — do not edit inline — update via runtime-asset.md */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;--code-bg:#0c0c0f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;--yellow:#f4d03f;
+  --purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;--red:#f87171;
+  --orange-dim:rgba(244,118,42,0.10);--orange-glow:rgba(244,118,42,0.05);
+  --cyan-dim:rgba(78,205,196,0.10);--salmon-dim:rgba(240,128,128,0.10);
+  --yellow-dim:rgba(244,208,63,0.10);--green-dim:rgba(74,222,128,0.10);
+  --purple-dim:rgba(192,132,252,0.10);--sky-dim:rgba(93,184,242,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.b-orange{color:var(--orange);font-weight:600}.b-salmon{color:var(--salmon);font-weight:600}
+.b-cyan{color:var(--cyan);font-weight:600}.b-green{color:var(--green);font-weight:600}.b-yellow{color:var(--yellow);font-weight:600}
+.kw-orange{font-family:var(--mono);font-size:12px;color:var(--orange);background:var(--orange-dim);border:1px solid rgba(244,118,42,0.2);border-radius:3px;padding:1px 5px;}
+.kw-cyan{font-family:var(--mono);font-size:12px;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);border-radius:3px;padding:1px 5px;}
+.box-salmon{font-size:13px;color:var(--salmon);background:var(--salmon-dim);border:1px solid rgba(240,128,128,0.2);border-radius:3px;padding:1px 6px;}
+.box-yellow{font-size:13px;color:var(--yellow);background:var(--yellow-dim);border:1px solid rgba(244,208,63,0.2);border-radius:3px;padding:1px 6px;}
+.box-green{font-size:13px;color:var(--green);background:var(--green-dim);border:1px solid rgba(74,222,128,0.2);border-radius:3px;padding:1px 6px;}
+.def{font-style:italic;color:var(--text-secondary)}
+.doc-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;}
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+.module-label{display:flex;align-items:center;gap:10px}
+.module-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;}
+.module-rule{flex:1;height:1px;background:linear-gradient(to right,rgba(244,118,42,0.25),transparent);}
+.module-title{font-size:17px;font-weight:600;margin-bottom:10px}
+.overview{background:var(--bg-surface);border-top:2px solid var(--sky);border-radius:0 0 8px 8px;padding:14px 18px;}
+.overview-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sky);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.overview-item{background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;padding:8px 10px;display:flex;align-items:flex-start;gap:8px;}
+.ov-letter{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2);border-radius:3px;padding:2px 5px;flex-shrink:0;}
+.ov-title{font-size:12px;font-weight:500;color:var(--text-primary)}
+.ov-desc{font-size:11px;color:var(--text-secondary);margin-top:2px}
+.overview-divider{height:1px;background:var(--border);margin:10px 0}
+.meta-row{display:flex;gap:20px;flex-wrap:wrap}
+.meta-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted)}
+.meta-val{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.intro{background:var(--bg-surface);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;padding:14px 18px;}
+.intro-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--purple);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.intro p{font-size:13px;color:var(--text-secondary);line-height:1.8}
+.intro p+p{margin-top:8px}
+.section-card{background:var(--bg-section);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color 0.15s;}
+.section-card:hover{border-color:var(--border-hi)}
+.section-hdr{padding:12px 17px 10px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;}
+.section-letter{font-family:var(--mono);font-size:12px;font-weight:600;width:25px;height:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-size:13px;font-weight:500;flex:1}
+.ghost-glyph{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:58px;font-weight:700;color:rgba(255,255,255,0.025);pointer-events:none;user-select:none;line-height:1;}
+.section-body{padding:15px 17px;display:flex;flex-direction:column;gap:13px}
+.subsection{display:flex;flex-direction:column;gap:8px}
+.subsection+.subsection{padding-top:13px;border-top:1px solid var(--border)}
+.sub-hdr{display:flex;align-items:center;gap:8px}
+.sub-num{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);padding:2px 6px;border-radius:4px;}
+.sub-title{font-size:13px;font-weight:500}
+.sub-body{display:flex;flex-direction:column;gap:8px}
+.sub-body p{font-size:13px;color:var(--text-secondary);line-height:1.8}
+.enrich-plus{font-family:var(--mono);font-size:9px;font-weight:600;color:var(--green);background:var(--green-dim);border:1px solid rgba(74,222,128,0.2);padding:1px 4px;border-radius:3px;margin-left:4px;vertical-align:middle;}
+/* Compact key points — inline chevron list, no border block */
+.kp-inline{list-style:none;display:flex;flex-direction:column;gap:4px;padding-left:2px;margin-top:4px;}
+.kp-inline li{font-size:12px;color:var(--text-muted);line-height:1.6;display:flex;gap:6px;}
+.kp-inline li::before{content:'›';color:var(--orange);font-weight:700;font-size:13px;flex-shrink:0;}
+.summary-block{background:var(--bg-surface);border:1px solid var(--border);border-bottom:2px solid var(--orange);border-radius:8px 8px 0 0;padding:14px 18px;}
+.summary-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.summary-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.summary-list li{font-size:13px;color:var(--text-secondary);line-height:1.7;display:flex;gap:7px;}
+.summary-list li::before{content:'›';color:var(--orange);font-weight:700;font-size:14px;flex-shrink:0}
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-recall{color:var(--cyan);border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover{background:rgba(244,118,42,0.18)}.btn-recall:hover{background:rgba(78,205,196,0.15)}.btn-export:hover{background:rgba(240,128,128,0.15)}
+/* pI table */
+.pi-table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono);margin-top:8px;}
+.pi-table th{background:var(--bg-elevated);color:var(--sky);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.07em;padding:7px 10px;text-align:left;border-bottom:1px solid var(--border);}
+.pi-table td{padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text-secondary);}
+.pi-table tr:last-child td{border-bottom:none}
+.pi-table td:last-child{color:var(--cyan);font-weight:600;}
+@media(max-width:600px){.doc-header,.doc-body{padding-left:16px;padding-right:16px}.doc-footer{padding:12px 16px}.overview-grid{grid-template-columns:1fr}.footer-btn{width:100px;height:52px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Compact · Mid</span>
+    <span class="badge badge-mod">1 Module</span>
+  </div>
+  <div class="doc-title">Amino Acids</div>
+  <div class="doc-subtitle">Structure, Function and Properties · Biochemistry</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">5</div><div class="stat-lbl">Sections</div></div>
+    <div class="stat-item"><div class="stat-val">18</div><div class="stat-lbl">Subsections</div></div>
+    <div class="stat-item"><div class="stat-val">20</div><div class="stat-lbl">Amino Acids Covered</div></div>
+    <div class="stat-item"><div class="stat-val">Compact</div><div class="stat-lbl">Reviewer Type</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <!-- MODULE LABEL -->
+  <div class="module-label">
+    <span class="module-num">Module 1</span>
+    <div class="module-rule"></div>
+  </div>
+  <div class="module-title">Amino Acids — Structure, Function, and Properties</div>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-label">Module Overview</div>
+    <div class="overview-grid">
+      <div class="overview-item">
+        <span class="ov-letter">A</span>
+        <div><div class="ov-title">Structure &amp; Stereochemistry</div><div class="ov-desc">General amino acid structure and L/D isomeric forms.</div></div>
+      </div>
+      <div class="overview-item">
+        <span class="ov-letter">B</span>
+        <div><div class="ov-title">Classification by R Group</div><div class="ov-desc">Five R-group categories and the 20 standard amino acids.</div></div>
+      </div>
+      <div class="overview-item">
+        <span class="ov-letter">C</span>
+        <div><div class="ov-title">Acid-Base Behavior</div><div class="ov-desc">Zwitterions, pH-dependent charge, isoelectric point, and pI calculation.</div></div>
+      </div>
+      <div class="overview-item">
+        <span class="ov-letter">D</span>
+        <div><div class="ov-title">Peptide Bonds</div><div class="ov-desc">Bond formation, resonance properties, and peptide chain conventions.</div></div>
+      </div>
+      <div class="overview-item" style="grid-column:1/-1">
+        <span class="ov-letter">E</span>
+        <div><div class="ov-title">Biologically Active Peptides</div><div class="ov-desc">Physiological roles of vasopressin and oxytocin as example nonapeptides.</div></div>
+      </div>
+    </div>
+    <div class="overview-divider"></div>
+    <div class="meta-row">
+      <div class="meta-item"><div class="meta-lbl">Prerequisites</div><div class="meta-val">Basic organic chemistry · Functional groups</div></div>
+      <div class="meta-item"><div class="meta-lbl">Leads To</div><div class="meta-val">Protein structure · Enzyme function · Protein synthesis</div></div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-label">Introduction</div>
+    <p>Amino acids are the <span class="b-orange">building blocks of proteins</span> — every structural protein, enzyme, hormone, and antibody in the body is assembled from the same 20 standard amino acids linked in different sequences. Understanding their structure, charge behavior, and chemical diversity is the foundation of all protein biochemistry.</p>
+    <p>This module covers how amino acids are structured and stereochemically classified, how their side chains (R groups) determine their properties, how they behave as acids and bases across different pH environments, and how they are covalently joined into peptide chains with defined directionality.</p>
+  </div>
+
+  <!-- ════ SECTION A — STRUCTURE & STEREOCHEMISTRY ════ -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <span class="section-letter" style="color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2)">A</span>
+      <span class="section-title">Structure &amp; Stereochemistry</span>
+      <span class="ghost-glyph">A</span>
+    </div>
+    <div class="section-body">
+
+      <!-- A1 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">A1</span>
+          <span class="sub-title">General Amino Acid Structure</span>
+        </div>
+        <div class="sub-body">
+          <p>Every amino acid has a central <span class="b-orange">α-carbon</span> bonded to four groups: an <span class="kw-cyan">amino group (–NH₂)</span>, a <span class="kw-cyan">carboxyl group (–COOH)</span>, a hydrogen, and a <span class="b-orange">side chain R group</span>. The R group is unique to each amino acid and gives it its chemical identity. Amino acids are generally polar due to the amino and carboxyl groups, even when the R group itself is nonpolar.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>α-carbon is the central chiral atom; four distinct substituents attached</li>
+          <li>R group = chemical identity of the amino acid</li>
+          <li>Amino and carboxyl groups confer baseline polarity</li>
+        </ul>
+      </div>
+
+      <!-- A2 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">A2</span>
+          <span class="sub-title">Stereochemistry — L and D Forms</span>
+        </div>
+        <div class="sub-body">
+          <p>All amino acids except <span class="box-yellow">glycine</span> (whose R group is just H) are <span class="b-cyan">chiral</span> — they exist as two non-superimposable mirror images called the <span class="kw-orange">L-form</span> and <span class="kw-orange">D-form</span>, visualized using Fischer projections. In a Fischer projection, the carboxyl group is at the top; if the amino group is on the <span class="b-green">left</span>, the amino acid is L-form; if on the <span class="box-salmon">right</span>, it is D-form.</p>
+          <p><span class="b-green">Only L-amino acids</span> are synthesized in cells and incorporated into proteins. D-amino acids occur in bacterial cell walls but not in bacterial proteins.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Glycine exception — its R group is H, so no chirality</li>
+          <li>L-amino acids: amino group on the left in Fischer projection</li>
+          <li>Only L-forms are used in cellular protein synthesis</li>
+          <li>D-amino acids found in bacterial cell walls only</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ SECTION B — CLASSIFICATION BY R GROUP ════ -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <span class="section-letter" style="color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2)">B</span>
+      <span class="section-title">Classification by R Group</span>
+      <span class="ghost-glyph">B</span>
+    </div>
+    <div class="section-body">
+
+      <!-- B1 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B1</span>
+          <span class="sub-title">Nonpolar, Aliphatic R Groups</span>
+        </div>
+        <div class="sub-body">
+          <p>R groups composed mostly of hydrocarbons — <span class="b-cyan">hydrophobic</span>. These amino acids cluster inside proteins via <span class="kw-orange">hydrophobic interactions</span>, hiding from water. <span class="b-orange">Alanine, valine, leucine, and isoleucine</span> stabilize protein structure this way. <span class="box-yellow">Glycine</span> makes no real hydrophobic contribution. <span class="b-salmon">Proline</span> is unique — its R group loops back to bond the α-amino group (imino group), creating a <span class="b-salmon">rigid conformation</span> that limits backbone flexibility. Methionine is also in this group, containing a sulfur in an otherwise aliphatic chain.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Members: Glycine (G), Alanine (A), Proline (P), Valine (V), Leucine (L), Isoleucine (I), Methionine (M)</li>
+          <li>Proline's secondary amine = imino group → rigid, reduces polypeptide flexibility</li>
+          <li>Cluster via hydrophobic interaction — fold into protein interior</li>
+        </ul>
+      </div>
+
+      <!-- B2 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B2</span>
+          <span class="sub-title">Polar, Uncharged R Groups</span>
+        </div>
+        <div class="sub-body">
+          <p>These R groups are <span class="b-green">hydrophilic</span> — more water-soluble than nonpolar groups. Polarity comes from specific functional groups: <span class="kw-cyan">hydroxyl (–OH)</span> in serine and threonine, <span class="kw-cyan">sulfhydryl (–SH)</span> in cysteine, and <span class="kw-cyan">amide groups</span> in asparagine and glutamine. Notably, the <span class="b-salmon">–SH of cysteine</span> can be oxidized to form a <span class="kw-orange">disulfide bond (–S–S–)</span> between two cysteines, producing cystine — critical for protein structure stabilization.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Members: Serine (S), Threonine (T), Cysteine (C), Glutamine (Q), Asparagine (N)</li>
+          <li>Serine/Threonine → –OH · Cysteine → –SH · Asparagine/Glutamine → –CONH₂</li>
+          <li>Cysteine oxidation: 2 Cys → Cystine via disulfide bond (–S–S–)</li>
+        </ul>
+      </div>
+
+      <!-- B3 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B3</span>
+          <span class="sub-title">Aromatic R Groups</span>
+        </div>
+        <div class="sub-body">
+          <p>All three contain aromatic ring systems. <span class="b-orange">Phenylalanine</span> is the least polar — a simple benzyl ring with no heteroatoms. <span class="b-green">Tyrosine</span> and <span class="b-green">tryptophan</span> are significantly more polar: tyrosine has a hydroxyl on its ring; tryptophan has a nitrogen in its <span class="kw-cyan">indole ring</span>. These amino acids also serve as precursors to important neurotransmitters: <span class="b-orange">Tryptophan → serotonin</span>; <span class="b-orange">Phenylalanine/Tyrosine → dopamine → norepinephrine → epinephrine</span>.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Members: Phenylalanine (F), Tyrosine (Y), Tryptophan (W)</li>
+          <li>Phe = least polar; Tyr and Trp = more polar due to –OH and indole N</li>
+          <li>Trp precursor to serotonin; Phe/Tyr precursors to catecholamines (dopamine, NE, epinephrine)</li>
+        </ul>
+      </div>
+
+      <!-- B4 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B4</span>
+          <span class="sub-title">Positively Charged (Basic) R Groups</span>
+        </div>
+        <div class="sub-body">
+          <p>These R groups carry a <span class="b-green">net positive charge at pH 7.0</span> because their amine functional groups are protonated at physiological pH. <span class="b-orange">Lysine</span> has a second primary amino group at its ε-position. <span class="b-orange">Arginine</span> has a positively charged <span class="kw-cyan">guanidino group</span>. <span class="b-orange">Histidine</span> has an <span class="kw-cyan">imidazole group</span> and is unique as <span class="b-salmon">the only common amino acid with an ionizable side chain near neutral pH</span> (pKa ≈ 6–7), making it especially important in enzyme active sites.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Members: Lysine (K), Histidine (H), Arginine (R)</li>
+          <li>Lysine → ε-amino group · Arginine → guanidino group · Histidine → imidazole</li>
+          <li>Histidine: only amino acid with ionizable R near physiological pH</li>
+        </ul>
+      </div>
+
+      <!-- B5 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B5</span>
+          <span class="sub-title">Negatively Charged (Acidic) R Groups</span>
+        </div>
+        <div class="sub-body">
+          <p><span class="b-orange">Aspartate</span> and <span class="b-orange">glutamate</span> each carry a second carboxyl group in their R group. Their pKa values are low, so at pH 7 both carboxyl groups are in the <span class="kw-cyan">deprotonated (carboxylate, –COO⁻) form</span> — giving these amino acids a net negative charge.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Members: Aspartate (D), Glutamate (E)</li>
+          <li>Second –COOH in R group; deprotonated at pH 7 → net negative charge</li>
+          <li>Low pKa → acidic; always carry ionizable carboxyl R group</li>
+        </ul>
+      </div>
+
+      <!-- B6 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">B6</span>
+          <span class="sub-title">Essential vs. Non-Essential &amp; Uncommon Amino Acids</span>
+        </div>
+        <div class="sub-body">
+          <p><span class="b-green">Essential amino acids</span> cannot be synthesized by the body and must come from diet. There are 10: <span class="kw-orange">W H T M I L K F V R</span> (Trp, His, Thr, Met, Ile, Leu, Lys, Phe, Val, Arg). Note: Histidine (H) and Arginine (R) are <span class="box-yellow">semi-essential</span> — synthesizable under some conditions. <span class="b-cyan">Uncommon amino acids</span> are derivatives of common ones, formed by post-translational modifications such as hydroxylation of proline → hydroxyproline, lysine → hydroxylysine, and iodination of tyrosine → thyroxine.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Mnemonic: W H T M I L K F V R (10 essential)</li>
+          <li>H and R are semi-essential (conditionally synthesizable)</li>
+          <li>Uncommon AAs = derivatives via hydroxylation or iodination of common AAs</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ SECTION C — ACID-BASE BEHAVIOR ════ -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <span class="section-letter" style="color:var(--purple);background:var(--purple-dim);border:1px solid rgba(192,132,252,0.2)">C</span>
+      <span class="section-title">Acid-Base Behavior</span>
+      <span class="ghost-glyph">C</span>
+    </div>
+    <div class="section-body">
+
+      <!-- C1 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">C1</span>
+          <span class="sub-title">Ionization and the Zwitterion</span>
+        </div>
+        <div class="sub-body">
+          <p>The carboxyl and amino groups of amino acids are <span class="b-orange">ionizable at certain pH values</span>. When dissolved in water at neutral pH, amino acids (with non-ionizable R groups) exist as <span class="kw-orange">zwitterions</span> — electrically neutral compounds bearing both a positive charge (on –NH₃⁺) and a negative charge (on –COO⁻). At neutral pH, the <span class="b-green">carboxyl group is deprotonated</span> and the <span class="b-green">amino group is protonated</span>. Adding strong acid (HCl, pH → 0) protonates the –COO⁻ → net positive ion. Adding strong base (NaOH, pH → 14) deprotonates –NH₃⁺ → net negative ion.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Zwitterion: net charge = 0; both +NH₃ and –COO⁻ present simultaneously</li>
+          <li>Low pH (acidic) → all groups protonated → net (+) charge</li>
+          <li>High pH (basic) → all groups deprotonated → net (–) charge</li>
+          <li>Charge state governed by pH vs. pKa of each ionizable group</li>
+        </ul>
+      </div>
+
+      <!-- C2 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">C2</span>
+          <span class="sub-title">Isoelectric Point (pI)</span>
+        </div>
+        <div class="sub-body">
+          <p>The <span class="kw-orange">isoelectric point (pI)</span> is the pH at which an amino acid carries <span class="b-cyan">zero net charge</span>. It is calculated as the average of two flanking pKa values — the two values on either side of the zwitterionic form:</p>
+          <p style="text-align:center;font-family:var(--mono);font-size:13px;color:var(--text-primary);padding:8px 0;">pI = (pK₁ + pK₂) / 2</p>
+          <p><span class="b-salmon">Selection rule:</span> for <span class="b-green">acidic amino acids</span> (Asp, Glu) — use the <span class="b-green">two lowest pKa values</span>. For <span class="b-orange">basic amino acids</span> (Lys, Arg, His) — use the <span class="b-orange">two highest pKa values</span>. Example: Lysine has pKa(COOH) = 2.18, pKa(NH₃⁺) = 8.95, pKa(R) = 10.53 → pI = (8.95 + 10.53)/2 = <span class="b-cyan">9.74</span>. The Henderson-Hasselbalch equation estimates the proportion of protonated/deprotonated forms at any given pH.</p>
+        </div>
+
+        <!-- pI reference table -->
+        <table class="pi-table">
+          <thead>
+            <tr><th>Category</th><th>Amino Acid</th><th>pI</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nonpolar / Polar</td><td>Alanine, Glycine, Isoleucine, Leucine, Proline</td><td>5.97 – 6.48</td></tr>
+            <tr><td>Polar uncharged</td><td>Serine, Threonine, Asparagine, Glutamine, Cysteine</td><td>5.07 – 5.68</td></tr>
+            <tr><td>Aromatic</td><td>Phenylalanine, Tyrosine, Tryptophan</td><td>5.48 – 5.66</td></tr>
+            <tr><td>Acidic</td><td>Aspartic acid, Glutamic acid</td><td>2.77 · 3.22</td></tr>
+            <tr><td>Basic</td><td>Histidine, Lysine, Arginine</td><td>7.59 · 9.74 · 10.76</td></tr>
+          </tbody>
+        </table>
+
+        <ul class="kp-inline">
+          <li>Acidic AAs have very low pI (below 4) — net negative at physiological pH</li>
+          <li>Basic AAs have high pI (above 7) — tend toward net positive at physiological pH</li>
+          <li>Peptide pI: same method applied to termini + any ionizable R groups</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ SECTION D — PEPTIDE BONDS ════ -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <span class="section-letter" style="color:var(--orange);background:var(--orange-dim);border:1px solid rgba(244,118,42,0.2)">D</span>
+      <span class="section-title">Peptide Bonds</span>
+      <span class="ghost-glyph">D</span>
+    </div>
+    <div class="section-body">
+
+      <!-- D1 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">D1</span>
+          <span class="sub-title">Bond Formation</span>
+        </div>
+        <div class="sub-body">
+          <p>A <span class="kw-orange">peptide bond</span> forms when the <span class="b-cyan">α-carboxyl group of one amino acid</span> reacts with the <span class="b-cyan">α-amino group of another</span>, releasing water — a <span class="b-orange">dehydration synthesis reaction</span>. The reaction is reversible by hydrolysis. Each amino acid unit in the chain is called a <span class="kw-cyan">residue</span> after bond formation.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>α-COOH + α-NH₂ → peptide bond (–CO–NH–) + H₂O (dehydration)</li>
+          <li>Reverse = hydrolysis</li>
+          <li>Each amino acid unit in a chain = residue</li>
+        </ul>
+      </div>
+
+      <!-- D2 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">D2</span>
+          <span class="sub-title">Resonance Stabilization of the Peptide Bond</span>
+        </div>
+        <div class="sub-body">
+          <p>The peptide bond undergoes <span class="b-orange">resonance stabilization</span>, giving it two key structural consequences: (1) <span class="b-green">partial double bond character</span> — makes it stronger than a typical single bond; (2) <span class="b-green">planarity</span> — the six atoms (Cα–C–O–N–H–Cα) surrounding each peptide bond are locked in the same plane, <span class="b-salmon">restricting backbone rotation</span>. The bonds to Cα on each side can still rotate (phi φ and psi ψ angles).</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Resonance → partial C=N character → shorter, stronger, planar</li>
+          <li>Planar unit = 6 atoms fixed in one plane</li>
+          <li>Only φ (phi) and ψ (psi) angles rotate freely around Cα</li>
+        </ul>
+      </div>
+
+      <!-- D3 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">D3</span>
+          <span class="sub-title">Peptide Chain Nomenclature and Conventions</span>
+        </div>
+        <div class="sub-body">
+          <p>Peptides are classified by the number of amino acid residues: <span class="kw-cyan">dipeptide</span> (2), <span class="kw-cyan">tripeptide</span> (3), <span class="kw-cyan">polypeptide</span> (many). Chains are written <span class="b-orange">N-terminus to C-terminus</span> (left to right) by convention. The <span class="kw-orange">N-terminal residue</span> retains a free –NH₃⁺; the <span class="kw-orange">C-terminal residue</span> retains a free –COO⁻. Peptide synthesis proceeds in the N→C direction in cells.</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Dipeptide (2 AA) · Tripeptide (3 AA) · Polypeptide (many AA)</li>
+          <li>Written left to right: N-terminus → C-terminus</li>
+          <li>N-terminal: free –NH₃⁺ | C-terminal: free –COO⁻</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ SECTION E — BIOLOGICALLY ACTIVE PEPTIDES ════ -->
+  <div class="section-card">
+    <div class="section-hdr">
+      <span class="section-letter" style="color:var(--sky);background:var(--sky-dim);border:1px solid rgba(93,184,242,0.2)">E</span>
+      <span class="section-title">Biologically Active Peptides</span>
+      <span class="ghost-glyph">E</span>
+    </div>
+    <div class="section-body">
+
+      <!-- E1 -->
+      <div class="subsection">
+        <div class="sub-hdr">
+          <span class="sub-num">E1</span>
+          <span class="sub-title">Vasopressin and Oxytocin</span>
+        </div>
+        <div class="sub-body">
+          <p>Both are <span class="kw-orange">nonapeptides</span> (9 amino acids) with very similar sequences but different biological functions — an example of how small sequence changes produce dramatically different effects. <span class="b-orange">Vasopressin</span> (also called <span class="kw-cyan">antidiuretic hormone, ADH</span>) promotes water retention in the kidneys. <span class="b-orange">Oxytocin</span> stimulates uterine contractions during childbirth and triggers milk secretion from mammary glands. The key difference is at position 8: vasopressin has <span class="b-cyan">Arg</span>; oxytocin has <span class="b-cyan">Leu</span>. Both peptides contain a disulfide bond between two cysteine residues (positions 1 and 6).</p>
+        </div>
+        <ul class="kp-inline">
+          <li>Both = 9 amino acids (nonapeptides) with internal Cys–Cys disulfide ring</li>
+          <li>Vasopressin (ADH): Arg at position 8 → water retention</li>
+          <li>Oxytocin: Leu at position 8 → uterine contraction, milk ejection</li>
+          <li>Illustrates how one amino acid substitution changes biological function entirely</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-block">
+    <div class="summary-label">Module Summary</div>
+    <ul class="summary-list">
+      <li>Every amino acid shares the same α-carbon backbone — R group determines identity and chemical properties.</li>
+      <li>Only <span class="b-green">L-amino acids</span> are incorporated into proteins; <span class="b-salmon">glycine</span> is the only achiral amino acid (R = H).</li>
+      <li>The 20 standard AAs are classified into 5 R-group categories: nonpolar aliphatic, polar uncharged, aromatic, positively charged (basic), and negatively charged (acidic).</li>
+      <li>At neutral pH, amino acids exist as <span class="b-orange">zwitterions</span>; pI is the pH of zero net charge — use the two bracketing pKa values to calculate it.</li>
+      <li>The <span class="b-cyan">peptide bond</span> is planar and partially double in character due to resonance; chains are always written and synthesized N → C.</li>
+    </ul>
+  </div>
+
+</div><!-- doc-body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="footer-left">Synaptix · Module 1 · Compact · Mid</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz" onclick="quizQuick()">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-recall" onclick="recallQuick()">
+      <span class="footer-dot" style="background:var(--cyan)"></span>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="exportMd()">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div><!-- doc-wrap -->
+<script>
+/* synaptix-runtime v1.0 — shared interaction layer */
+function sendPrompt(text){if(window.parent&&window.parent.postMessage){window.parent.postMessage({type:'user_message',message:text},'*');}}
+function quizQuick(){sendPrompt('/quiz mc(10) hard');}
+function recallQuick(){sendPrompt('/recall term(10) hard');}
+function exportMd(){sendPrompt('/export -md');}
+</script>
+</body>
+</html>

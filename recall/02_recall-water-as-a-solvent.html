@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Recall Cards — Water as Solvent</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;
+  --yellow:#f4d03f;--purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;--red:#f87171;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--green-dim:rgba(74,222,128,0.10);
+  --sky-dim:rgba(93,184,242,0.10);--purple-dim:rgba(192,132,252,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.doc-wrap{max-width:700px;margin:0 auto;display:flex;flex-direction:column;}
+
+/* header */
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.badge-diff{color:var(--purple);background:var(--purple-dim);border-color:rgba(192,132,252,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+/* body */
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:14px;}
+
+/* progress */
+.fc-progress-wrap{display:flex;align-items:center;gap:12px;}
+.fc-progress-text{font-family:var(--mono);font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.fc-progress-bar{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.fc-progress-fill{height:100%;background:var(--orange);border-radius:2px;transition:width 0.3s;}
+.fc-type-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex-shrink:0;}
+.fc-type-term{color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);}
+.fc-type-q{color:var(--purple);background:var(--purple-dim);border:1px solid rgba(192,132,252,0.2);}
+
+/* flip card */
+.fc-scene{width:100%;perspective:1200px;height:280px;cursor:pointer;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);}
+.fc-card.flipped{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  background:var(--bg-section);border:1px solid var(--border);
+  border-radius:14px;padding:28px 30px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;gap:10px;transition:border-color 0.15s;
+}
+.fc-scene:hover .fc-face{border-color:var(--border-hi);}
+.fc-back-face{transform:rotateY(180deg);}
+.fc-face-label{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);position:absolute;top:14px;left:18px;}
+.fc-front-text{font-size:14px;font-weight:400;color:var(--text-secondary);line-height:1.65;max-width:92%;}
+.fc-back-text{font-size:20px;font-weight:600;color:var(--text-primary);line-height:1.4;max-width:90%;}
+.fc-back-sub{font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.5;max-width:88%;}
+.fc-ref{font-family:var(--mono);font-size:10px;color:var(--text-muted);position:absolute;bottom:14px;right:18px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:4px;padding:2px 7px;}
+.fc-tap-hint{font-family:var(--mono);font-size:10px;color:var(--text-muted);position:absolute;bottom:14px;left:50%;transform:translateX(-50%);letter-spacing:0.05em;}
+
+/* buttons */
+.fc-flip-btn{width:100%;height:46px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.06em;cursor:pointer;transition:background 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.fc-flip-btn:hover{background:rgba(244,118,42,0.18);}
+.fc-actions{display:none;flex-direction:column;gap:8px;}
+.fc-mark-row{display:flex;gap:8px;}
+.fc-got{flex:1;height:46px;border-radius:10px;background:var(--green-dim);border:1px solid rgba(74,222,128,0.25);color:var(--green);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-got:hover{background:rgba(74,222,128,0.18);}
+.fc-missed{flex:1;height:46px;border-radius:10px;background:var(--salmon-dim);border:1px solid rgba(240,128,128,0.25);color:var(--salmon);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-missed:hover{background:rgba(240,128,128,0.18);}
+.fc-nav-row{display:flex;gap:8px;}
+.fc-nav-btn{flex:1;height:38px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text-secondary);font-family:var(--mono);font-size:11px;cursor:pointer;transition:background 0.15s;}
+.fc-nav-btn:hover{background:rgba(255,255,255,0.07);}
+.fc-nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* summary */
+.fc-summary{background:var(--bg-section);border:1px solid var(--border);border-radius:14px;padding:32px 28px;text-align:center;display:flex;flex-direction:column;gap:14px;}
+.fc-sum-title{font-size:16px;font-weight:600;color:var(--text-primary);}
+.fc-sum-stat{font-family:var(--mono);font-size:13px;color:var(--text-secondary);}
+.fc-sum-stat strong{color:var(--text-primary);}
+.fc-sum-review{font-family:var(--mono);font-size:11px;color:var(--amber);margin-top:4px;}
+.fc-restart{margin-top:8px;height:46px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-restart:hover{background:rgba(244,118,42,0.18);}
+
+/* mode notice */
+.mode-notice{background:rgba(192,132,252,0.05);border:1px solid rgba(192,132,252,0.15);border-radius:8px;padding:10px 16px;font-family:var(--mono);font-size:11px;color:var(--purple);letter-spacing:0.04em;}
+
+/* footer */
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px;}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover{background:rgba(244,118,42,0.18)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:16px;padding-right:16px}
+  .doc-footer{padding:12px 16px}
+  .fc-scene{height:300px;}
+  .fc-front-text{font-size:13px;}
+  .fc-back-text{font-size:17px;}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Recall · Mixed</span>
+    <span class="badge badge-mod">Module 2</span>
+    <span class="badge badge-diff">Def → Term</span>
+  </div>
+  <div class="doc-title">Water as Solvent</div>
+  <div class="doc-subtitle">Biochemistry · 50 cards · definition on front · term on back · Synaptix V2.2</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">50</div><div class="stat-lbl">Cards</div></div>
+    <div class="stat-item"><div class="stat-val">25</div><div class="stat-lbl">Term</div></div>
+    <div class="stat-item"><div class="stat-val">25</div><div class="stat-lbl">Question</div></div>
+    <div class="stat-item"><div class="stat-val">Inverted</div><div class="stat-lbl">Format</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <div class="mode-notice">Definition / description on front — recall the term or answer before flipping.</div>
+
+  <div class="fc-progress-wrap">
+    <span class="fc-progress-text" id="fc-progress">Card 1 of 50</span>
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-prog-fill" style="width:2%"></div></div>
+    <span id="fc-type-badge" class="fc-type-badge fc-type-term">TERM</span>
+  </div>
+
+  <div id="fc-wrap">
+    <div class="fc-scene" id="fc-scene" onclick="flipCard()">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-face fc-front-face">
+          <div class="fc-face-label">Definition / Description</div>
+          <div class="fc-front-text" id="fc-front"></div>
+          <div class="fc-tap-hint">tap to reveal term</div>
+        </div>
+        <div class="fc-face fc-back-face">
+          <div class="fc-face-label">Term / Answer</div>
+          <div class="fc-back-text" id="fc-back"></div>
+          <div class="fc-back-sub" id="fc-sub"></div>
+          <div class="fc-ref" id="fc-ref"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="fc-flip-btn" id="fc-flip-btn" onclick="flipCard()">&#8635; Reveal Term</button>
+      <div class="fc-actions" id="fc-actions">
+        <div class="fc-mark-row">
+          <button class="fc-got"    onclick="markCard(true)">&#10003; Got it</button>
+          <button class="fc-missed" onclick="markCard(false)">&#10005; Missed it</button>
+        </div>
+        <div class="fc-nav-row">
+          <button class="fc-nav-btn" id="fc-prev" onclick="prevCard()" disabled>&#8592; Prev</button>
+          <button class="fc-nav-btn" id="fc-next" onclick="nextCard()">Next &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="footer-left">recall · def→term · 50 cards · LEC_2_Water_as_Solvent</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz" onclick="sendPrompt('/quiz mc(10) hard')">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-export" onclick="sendPrompt('/export -md')">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+
+/* ─────────────────────────────────────────────────────────
+   CARD DATA
+   front = definition/description (shown first)
+   back  = term/answer (revealed on flip)
+   sub   = supporting detail shown below the term
+   ───────────────────────────────────────────────────────── */
+var CARDS = [
+
+  /* ── TERM CARDS 1–25 ── */
+  {
+    type:'term',
+    front:'The separation of electric charge that leads to a molecule having an electric dipole moment.',
+    back:'Polarity',
+    sub:'Arises when atoms of different electronegativity share electrons unevenly.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'A measure of an atom\'s tendency to attract a bonding pair of electrons.',
+    back:'Electronegativity',
+    sub:'Increases up a group and across a period (→ right, ↑ up). Fluorine = most electronegative.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'A molecule that has both a polar region and a nonpolar region.',
+    back:'Amphipathic molecule',
+    sub:'Example: lauric acid — polar carboxyl head (—COOH) + nonpolar hydrocarbon tail.',
+    section:'A3'
+  },
+  {
+    type:'term',
+    front:'Attractive forces that hold atoms together within a molecule; also called chemical bonds.',
+    back:'Intramolecular forces of attraction',
+    sub:'Types: ionic · covalent · metallic.',
+    section:'B1'
+  },
+  {
+    type:'term',
+    front:'Attractive forces that act between separate molecules or ions.',
+    back:'Intermolecular forces of attraction',
+    sub:'Types: H-bonding · dipole-dipole · London dispersion · ion-ion · ion-dipole.',
+    section:'B1'
+  },
+  {
+    type:'term',
+    front:'The attraction between two ions of opposite charges.',
+    back:'Ion-ion interaction',
+    sub:'Example: Na⁺(aq) and CH₃COO⁻(aq).',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'The attraction between an ion and a nearby polar molecule.',
+    back:'Ion-dipole interaction',
+    sub:'Example: Na⁺ and H₂O; Cl⁻ and H₂O. Explains ionic salt dissolution in water.',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'Intermolecular attractions that do not involve ions; applicable to molecules only.',
+    back:'Van der Waals forces',
+    sub:'Includes dipole-dipole interaction and hydrogen bonding.',
+    section:'B3'
+  },
+  {
+    type:'term',
+    front:'A special, stronger type of dipole-dipole interaction — an electrostatic attraction between a molecule containing O, F, or N and the hydrogen atom of a neighboring molecule.',
+    back:'Hydrogen bonding',
+    sub:'Examples: water, HF, ammonia. Stronger than ordinary dipole-dipole interaction.',
+    section:'B3'
+  },
+  {
+    type:'term',
+    front:'The electron orbital geometry of water\'s oxygen, giving water a distorted tetrahedral shape with a bond angle of 104.5°.',
+    back:'sp³ hybridization',
+    sub:'4 electron pairs: 2 bonding (O–H) + 2 nonbonding (lone pairs). Lone pairs compress angle from 109.5° to 104.5°.',
+    section:'C1'
+  },
+  {
+    type:'term',
+    front:'The nonbonding electron pairs on the oxygen atom of water that are not involved in covalent bonding.',
+    back:'Lone pairs',
+    sub:'Water has 2 lone pairs. They enable water to act as an H-bond acceptor.',
+    section:'C1'
+  },
+  {
+    type:'term',
+    front:'A molecule\'s ability to both donate and accept hydrogen bonds — a property unique to water among common solvents.',
+    back:'Dual H-bond role of water (donor and acceptor)',
+    sub:'Donor: H atoms connected to O. Acceptor: lone pairs on O. Up to 4 H-bonds per water molecule.',
+    section:'C2'
+  },
+  {
+    type:'term',
+    front:'The association or clustering of nonpolar molecules in aqueous solution to minimize contact with water.',
+    back:'Hydrophobic effect',
+    sub:'One of the main driving forces behind protein folding. Hydrophobic regions have no physiological function when exposed.',
+    section:'D2'
+  },
+  {
+    type:'term',
+    front:'A molecule or ion that dissolves readily in water by forming favorable interactions with water\'s dipole.',
+    back:'Hydrophilic substance',
+    sub:'Examples: amino acids/peptides, small alcohols, carbohydrates.',
+    section:'D1'
+  },
+  {
+    type:'term',
+    front:'A substance that does not dissolve well in water due to lack of polar or charged groups.',
+    back:'Hydrophobic substance',
+    sub:'Examples: nonpolar gases, aromatic moieties, aliphatic (hydrocarbon) chains.',
+    section:'D1'
+  },
+  {
+    type:'term',
+    front:'A proton (H⁺) donor.',
+    back:'Acid (Brønsted-Lowry)',
+    sub:'HA → H⁺ + A⁻. A⁻ is the conjugate base.',
+    section:'E1'
+  },
+  {
+    type:'term',
+    front:'A proton (H⁺) acceptor.',
+    back:'Base (Brønsted-Lowry)',
+    sub:'After accepting H⁺, a base becomes its conjugate acid.',
+    section:'E1'
+  },
+  {
+    type:'term',
+    front:'A quantitative measure of the strength of an acid in solution — the equilibrium constant for its dissociation.',
+    back:'Ka (acid dissociation constant)',
+    sub:'Ka = [H⁺][A⁻] / [HA]. Higher Ka = stronger acid. Lower Ka = weaker acid.',
+    section:'E2'
+  },
+  {
+    type:'term',
+    front:'The negative logarithm of the acid dissociation constant.',
+    back:'pKa',
+    sub:'pKa = −log Ka. Lower pKa = stronger acid. Inverse of Ka: Ka ↑ → pKa ↓.',
+    section:'E2'
+  },
+  {
+    type:'term',
+    front:'A measure of the hydrogen ion concentration of a solution, equal to the negative logarithm of [H⁺].',
+    back:'pH',
+    sub:'pH = −log [H⁺]. Neutral = 7. Acidic < 7. Basic > 7. pH + pOH = 14 at 25°C.',
+    section:'E3'
+  },
+  {
+    type:'term',
+    front:'The ion product of water at 25°C — the product of [H⁺] and [OH⁻] concentrations.',
+    back:'Kw (ion product of water)',
+    sub:'Kw = [H⁺][OH⁻] = 10⁻¹⁴ at 25°C. Basis of the pH + pOH = 14 relationship.',
+    section:'E3'
+  },
+  {
+    type:'term',
+    front:'The equation relating pH, pKa, and the ratio of conjugate base to weak acid concentrations: pH = pKa + log ([A⁻]/[HA]).',
+    back:'Henderson-Hasselbalch equation',
+    sub:'Also: pH = pKa + log (mol A⁻ / mol HA). When pH = pKa: [A⁻] = [HA] = half-equivalence point.',
+    section:'E4'
+  },
+  {
+    type:'term',
+    front:'A solution of a weak acid (or weak base) and its salt that resists pH changes when small amounts of acid or base are added.',
+    back:'Buffer solution',
+    sub:'Examples: acetic acid + sodium acetate; ammonia + ammonium chloride.',
+    section:'F1'
+  },
+  {
+    type:'term',
+    front:'The biological buffer of blood — composed of carbonic acid (H₂CO₃) and bicarbonate ion (HCO₃⁻) — regulated by lungs and kidneys.',
+    back:'Bicarbonate buffer system',
+    sub:'Acidic: H⁺ + HCO₃⁻ → H₂CO₃ → H₂O + CO₂ (lungs). Basic: OH⁻ + H₂CO₃ → HCO₃⁻ + H₂O (kidneys).',
+    section:'F3'
+  },
+  {
+    type:'term',
+    front:'The intracellular biological buffer system found in all cells — composed of H₂PO₄⁻ and HPO₄²⁻.',
+    back:'Phosphate buffer system',
+    sub:'Acidic: H⁺ + HPO₄²⁻ ⇌ H₂PO₄⁻. Basic: OH⁻ + H₂PO₄⁻ ⇌ HPO₄²⁻ + H₂O.',
+    section:'F3'
+  },
+
+  /* ── QUESTION CARDS 26–50 ── */
+  {
+    type:'q',
+    front:'Organisms typically contain this percentage of water by mass.',
+    back:'70–90%',
+    sub:'Water is the medium for all biochemical reactions and determines protein, nucleic acid, and membrane structure.',
+    section:'A1'
+  },
+  {
+    type:'q',
+    front:'Water affects the structure and function of these three major classes of biomolecules.',
+    back:'Proteins · Nucleic acids · Membranes',
+    sub:'This is why water content and aqueous environment are critical to all cellular function.',
+    section:'A1'
+  },
+  {
+    type:'q',
+    front:'Why is CO₂ a nonpolar molecule despite having polar C=O bonds?',
+    back:'Its linear geometry causes the two C=O dipoles to point in opposite directions, cancelling each other out.',
+    sub:'Shape determines polarity. Symmetric dipole cancellation = nonpolar overall.',
+    section:'A3'
+  },
+  {
+    type:'q',
+    front:'Why is methane (CH₄) nonpolar despite C–H bonds having slight polarity?',
+    back:'Its regular tetrahedral shape creates a symmetrical distribution of electron density — the dipoles cancel.',
+    sub:'Same principle as CO₂: molecular symmetry cancels individual bond dipoles.',
+    section:'A3'
+  },
+  {
+    type:'q',
+    front:'What makes water a polar molecule?',
+    back:'Oxygen is more electronegative than hydrogen, pulling electrons toward itself — creating an uneven distribution of electron density and a net dipole moment.',
+    sub:'O = δ⁻ · H = δ⁺. Bent geometry prevents dipole cancellation.',
+    section:'A3'
+  },
+  {
+    type:'q',
+    front:'What are the three electronegative elements that participate in hydrogen bonding?',
+    back:'Oxygen (O) · Fluorine (F) · Nitrogen (N)',
+    sub:'Hydrogen bonding requires H bonded to one of these elements, and an acceptor that is also one of these atoms.',
+    section:'B3'
+  },
+  {
+    type:'q',
+    front:'What is the H–O–H bond angle in water, and why is it not the standard tetrahedral angle?',
+    back:'104.5° — lone pair repulsion compresses the angle below the ideal 109.5°.',
+    sub:'The two lone pairs on O repel the bonding pairs more strongly, narrowing the H–O–H angle.',
+    section:'C1'
+  },
+  {
+    type:'q',
+    front:'Which is longer — the O–H covalent bond or the hydrogen bond in water?',
+    back:'The hydrogen bond is longer: 0.177 nm vs. 0.0965 nm for the covalent O–H bond.',
+    sub:'Hydrogen bonds are weaker and longer than covalent bonds.',
+    section:'C1'
+  },
+  {
+    type:'q',
+    front:'In what role does water act as a hydrogen bond donor?',
+    back:'When its H atoms (bonded to electronegative O) form H-bonds with an acceptor atom in a neighboring molecule.',
+    sub:'Donor = molecule contributing H that bonds to O/F/N of another molecule.',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'In what role does water act as a hydrogen bond acceptor?',
+    back:'When its lone pairs on O accept H-bonds from the H atoms of neighboring molecules.',
+    sub:'Acceptor = molecule providing an electronegative atom that receives the H-bond.',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'Name four biological processes where hydrogen bonds are critically important.',
+    back:'(Any 4 of): protein structure · DNA structure · polysaccharide structure · enzyme-substrate binding · hormone-receptor binding · mRNA-tRNA matching',
+    sub:'H-bonds are the dominant non-covalent force shaping biological macromolecules.',
+    section:'C3'
+  },
+  {
+    type:'q',
+    front:'Why are amino acids and carbohydrates soluble in water, but aliphatic hydrocarbon chains are not?',
+    back:'Amino acids and carbohydrates have polar/charged groups that form favorable interactions with water\'s dipole. Aliphatic chains are nonpolar and cannot form such interactions.',
+    sub:'Like dissolves like: polar water dissolves polar/ionic solutes; repels nonpolar ones.',
+    section:'D1'
+  },
+  {
+    type:'q',
+    front:'What is the main consequence of the hydrophobic effect on protein structure?',
+    back:'Hydrophobic (nonpolar) residues fold inward away from water; hydrophilic residues face outward toward water — driving the protein into its functional 3D shape.',
+    sub:'The hydrophobic core has no physiological function when exposed to water.',
+    section:'D2'
+  },
+  {
+    type:'q',
+    front:'In the Brønsted-Lowry model, what is produced when an acid donates its proton to water?',
+    back:'A hydronium ion (H₃O⁺) and the conjugate base (A⁻) of the original acid.',
+    sub:'HA + H₂O ⇌ H₃O⁺ + A⁻. H₂O is the base; H₃O⁺ is H₂O\'s conjugate acid.',
+    section:'E1'
+  },
+  {
+    type:'q',
+    front:'How does Ka relate to acid strength, and how does pKa relate to Ka?',
+    back:'Higher Ka = stronger acid (more dissociation). pKa = −log Ka, so lower pKa = stronger acid. Ka and pKa move in opposite directions.',
+    sub:'Lecture shorthand: Ka ↑ acidity ↑ · pKa ↓ acidity ↑.',
+    section:'E2'
+  },
+  {
+    type:'q',
+    front:'Calculate the pH of a solution with [H⁺] = 1.2 × 10⁻³ M.',
+    back:'pH = −log(1.2 × 10⁻³) = 2.92',
+    sub:'This is approximately the pH of stomach acid (HCl solution).',
+    section:'E3'
+  },
+  {
+    type:'q',
+    front:'Blood has a pH of 7.3. What is the [H₃O⁺] of blood?',
+    back:'[H₃O⁺] = 10⁻⁷·³ = 5.01 × 10⁻⁸ M',
+    sub:'pH = −log[H⁺] → [H⁺] = 10⁻ᵖᴴ. Blood is slightly alkaline.',
+    section:'E3'
+  },
+  {
+    type:'q',
+    front:'A 0.0095 M Ba(OH)₂ solution: what is [OH⁻], pOH, and pH?',
+    back:'[OH⁻] = 0.019 M · pOH = 1.72 · pH = 12.28',
+    sub:'Ba(OH)₂ → Ba²⁺ + 2OH⁻ (doubles concentration). pH = 14 − pOH.',
+    section:'E3'
+  },
+  {
+    type:'q',
+    front:'At what condition does the Henderson-Hasselbalch equation show that pH = pKa?',
+    back:'When [A⁻] = [HA] — the half-equivalence point — log(1) = 0, so pH = pKa.',
+    sub:'This is the point of maximum buffering capacity.',
+    section:'E4'
+  },
+  {
+    type:'q',
+    front:'You have 10.0 mmol of acetic acid (pKa 4.75) and want a buffer at pH 5.27. How many mmol of sodium acetate are needed?',
+    back:'33.11 mmol',
+    sub:'5.27 = 4.75 + log(x/10.0) → log(x/10.0) = 0.52 → x = 10⁰·⁵² × 10.0 = 33.11 mmol.',
+    section:'F2'
+  },
+  {
+    type:'q',
+    front:'Aspirin has a pKa of 3.4. What is the [A⁻]/[HA] ratio in blood (pH 7.4)?',
+    back:'[A⁻]/[HA] = 10⁴ — there are 10,000 A⁻ for every 1 HA.',
+    sub:'7.4 = 3.4 + log([A⁻]/[HA]) → log = 4 → ratio = 10⁴.',
+    section:'F2'
+  },
+  {
+    type:'q',
+    front:'Aspirin has a pKa of 3.4. What is the [A⁻]/[HA] ratio in the stomach (pH 1.4)?',
+    back:'[A⁻]/[HA] = 10⁻² — there is 1 A⁻ for every 100 HA.',
+    sub:'1.4 = 3.4 + log([A⁻]/[HA]) → log = −2 → ratio = 10⁻².',
+    section:'F2'
+  },
+  {
+    type:'q',
+    front:'What happens in the bicarbonate buffer when blood becomes too acidic?',
+    back:'H⁺ reacts with HCO₃⁻ to form H₂CO₃, which breaks down to H₂O + CO₂, expelled by the lungs.',
+    sub:'H⁺ + HCO₃⁻ ⇌ H₂CO₃ ⇌ H₂O + CO₂ (respiratory route).',
+    section:'F3'
+  },
+  {
+    type:'q',
+    front:'What happens in the bicarbonate buffer when blood becomes too basic?',
+    back:'OH⁻ reacts with H₂CO₃ to produce HCO₃⁻ + H₂O; the excess HCO₃⁻ is excreted in the urine via the kidneys.',
+    sub:'OH⁻ + H₂CO₃ ⇌ HCO₃⁻ + H₂O (renal route).',
+    section:'F3'
+  },
+  {
+    type:'q',
+    front:'When a strong acid is added to a buffer solution, which component neutralizes the H⁺ and what is produced?',
+    back:'The conjugate base (A⁻) neutralizes H⁺: H⁺ + A⁻ → HA.',
+    sub:'The weak acid HA is regenerated — pH change is minimal.',
+    section:'F1'
+  },
+  {
+    type:'q',
+    front:'When a strong base is added to a buffer solution, which component neutralizes the OH⁻ and what is produced?',
+    back:'The weak acid (HA) neutralizes OH⁻: OH⁻ + HA → A⁻ + H₂O.',
+    sub:'The conjugate base A⁻ is generated — pH change is minimal.',
+    section:'F1'
+  }
+];
+
+/* ─── Engine ─── */
+var _fc = {
+  idx:0, got:0, missed:0, results:[], flipped:false,
+
+  init:function(){
+    this.idx=0;this.got=0;this.missed=0;
+    this.results=new Array(CARDS.length).fill(null);
+    this.flipped=false;
+    this.render();
+  },
+
+  render:function(){
+    if(this.idx>=CARDS.length){this.summary();return;}
+    var c=CARDS[this.idx];
+    document.getElementById('fc-progress').textContent='Card '+(this.idx+1)+' of '+CARDS.length;
+    var pct=Math.max(Math.round((this.idx/CARDS.length)*100),2);
+    document.getElementById('fc-prog-fill').style.width=pct+'%';
+    var tb=document.getElementById('fc-type-badge');
+    tb.textContent=c.type==='term'?'TERM':'QUESTION';
+    tb.className='fc-type-badge '+(c.type==='term'?'fc-type-term':'fc-type-q');
+    document.getElementById('fc-front').textContent=c.front;
+    document.getElementById('fc-back').textContent=c.back;
+    document.getElementById('fc-sub').textContent=c.sub||'';
+    document.getElementById('fc-ref').textContent=c.section;
+    this.flipped=false;
+    document.getElementById('fc-card').classList.remove('flipped');
+    document.getElementById('fc-flip-btn').style.display='flex';
+    document.getElementById('fc-actions').style.display='none';
+    document.getElementById('fc-prev').disabled=(this.idx===0);
+    document.getElementById('fc-next').disabled=(this.idx>=CARDS.length-1);
+  },
+
+  flip:function(){
+    this.flipped=!this.flipped;
+    document.getElementById('fc-card').classList.toggle('flipped',this.flipped);
+    if(this.flipped){
+      document.getElementById('fc-flip-btn').style.display='none';
+      document.getElementById('fc-actions').style.display='flex';
+    } else {
+      document.getElementById('fc-flip-btn').style.display='flex';
+      document.getElementById('fc-actions').style.display='none';
+    }
+  },
+
+  mark:function(ok){
+    if(this.results[this.idx]===null){if(ok)this.got++;else this.missed++;}
+    this.results[this.idx]=ok;
+    this.idx++;
+    this.render();
+  },
+
+  prev:function(){if(this.idx>0){this.idx--;this.render();}},
+  next:function(){if(this.idx<CARDS.length-1){this.idx++;this.render();}},
+
+  summary:function(){
+    var total=CARDS.length;
+    var pct=Math.round((this.got/total)*100);
+    var missedSecs=[];
+    for(var i=0;i<CARDS.length;i++){
+      if(this.results[i]===false){
+        var s=CARDS[i].section;
+        if(missedSecs.indexOf(s)===-1)missedSecs.push(s);
+      }
+    }
+    document.getElementById('fc-prog-fill').style.width='100%';
+    document.getElementById('fc-progress').textContent='Complete';
+    document.getElementById('fc-wrap').innerHTML=
+      '<div class="fc-summary">'+
+      '<div class="fc-sum-title">Session complete — '+total+' cards</div>'+
+      '<div class="fc-sum-stat">Got it: <strong>'+this.got+' ('+pct+'%)</strong></div>'+
+      '<div class="fc-sum-stat">Missed it: <strong>'+this.missed+' ('+(100-pct)+'%)</strong></div>'+
+      (missedSecs.length?'<div class="fc-sum-review">Review sections: '+missedSecs.join(' · ')+'</div>':'')+
+      '<button class="fc-restart" onclick="location.reload()">&#8635; Restart Session</button>'+
+      '</div>';
+  }
+};
+
+function flipCard(){_fc.flip();}
+function markCard(v){_fc.mark(v);}
+function prevCard(){_fc.prev();}
+function nextCard(){_fc.next();}
+
+window.onload=function(){_fc.init();};
+</script>
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Recall Cards — Amino Acids</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;
+  --yellow:#f4d03f;--purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;--red:#f87171;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--green-dim:rgba(74,222,128,0.10);
+  --sky-dim:rgba(93,184,242,0.10);--purple-dim:rgba(192,132,252,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.doc-wrap{max-width:700px;margin:0 auto;display:flex;flex-direction:column;}
+
+/* header */
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.badge-diff{color:var(--purple);background:var(--purple-dim);border-color:rgba(192,132,252,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+/* body */
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:14px;}
+
+/* progress */
+.fc-progress-wrap{display:flex;align-items:center;gap:12px;}
+.fc-progress-text{font-family:var(--mono);font-size:11px;color:var(--text-muted);flex-shrink:0;}
+.fc-progress-bar{flex:1;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.fc-progress-fill{height:100%;background:var(--orange);border-radius:2px;transition:width 0.3s;}
+.fc-type-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex-shrink:0;}
+.fc-type-term{color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2);}
+.fc-type-q{color:var(--purple);background:var(--purple-dim);border:1px solid rgba(192,132,252,0.2);}
+
+/* flip card */
+.fc-scene{width:100%;perspective:1200px;height:280px;cursor:pointer;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);}
+.fc-card.flipped{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  background:var(--bg-section);border:1px solid var(--border);
+  border-radius:14px;padding:28px 30px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;gap:10px;transition:border-color 0.15s;
+}
+.fc-scene:hover .fc-face{border-color:var(--border-hi);}
+.fc-back-face{transform:rotateY(180deg);}
+.fc-face-label{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);position:absolute;top:14px;left:18px;}
+.fc-front-text{font-size:14px;font-weight:400;color:var(--text-secondary);line-height:1.65;max-width:92%;}
+.fc-back-text{font-size:20px;font-weight:600;color:var(--text-primary);line-height:1.4;max-width:90%;}
+.fc-back-sub{font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.5;max-width:88%;}
+.fc-ref{font-family:var(--mono);font-size:10px;color:var(--text-muted);position:absolute;bottom:14px;right:18px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:4px;padding:2px 7px;}
+.fc-tap-hint{font-family:var(--mono);font-size:10px;color:var(--text-muted);position:absolute;bottom:14px;left:50%;transform:translateX(-50%);letter-spacing:0.05em;}
+
+/* buttons */
+.fc-flip-btn{width:100%;height:46px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.06em;cursor:pointer;transition:background 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.fc-flip-btn:hover{background:rgba(244,118,42,0.18);}
+.fc-actions{display:none;flex-direction:column;gap:8px;}
+.fc-mark-row{display:flex;gap:8px;}
+.fc-got{flex:1;height:46px;border-radius:10px;background:var(--green-dim);border:1px solid rgba(74,222,128,0.25);color:var(--green);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-got:hover{background:rgba(74,222,128,0.18);}
+.fc-missed{flex:1;height:46px;border-radius:10px;background:var(--salmon-dim);border:1px solid rgba(240,128,128,0.25);color:var(--salmon);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-missed:hover{background:rgba(240,128,128,0.18);}
+.fc-nav-row{display:flex;gap:8px;}
+.fc-nav-btn{flex:1;height:38px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text-secondary);font-family:var(--mono);font-size:11px;cursor:pointer;transition:background 0.15s;}
+.fc-nav-btn:hover{background:rgba(255,255,255,0.07);}
+.fc-nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* summary */
+.fc-summary{background:var(--bg-section);border:1px solid var(--border);border-radius:14px;padding:32px 28px;text-align:center;display:flex;flex-direction:column;gap:14px;}
+.fc-sum-title{font-size:16px;font-weight:600;color:var(--text-primary);}
+.fc-sum-stat{font-family:var(--mono);font-size:13px;color:var(--text-secondary);}
+.fc-sum-stat strong{color:var(--text-primary);}
+.fc-sum-review{font-family:var(--mono);font-size:11px;color:var(--amber);margin-top:4px;}
+.fc-restart{margin-top:8px;height:46px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.fc-restart:hover{background:rgba(244,118,42,0.18);}
+
+/* mode notice */
+.mode-notice{background:rgba(192,132,252,0.05);border:1px solid rgba(192,132,252,0.15);border-radius:8px;padding:10px 16px;font-family:var(--mono);font-size:11px;color:var(--purple);letter-spacing:0.04em;}
+
+/* footer */
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px;}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover{background:rgba(244,118,42,0.18)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:16px;padding-right:16px}
+  .doc-footer{padding:12px 16px}
+  .fc-scene{height:300px;}
+  .fc-front-text{font-size:13px;}
+  .fc-back-text{font-size:17px;}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Recall · Mixed</span>
+    <span class="badge badge-mod">Module 1</span>
+    <span class="badge badge-diff">Def → Term</span>
+  </div>
+  <div class="doc-title">Amino Acids</div>
+  <div class="doc-subtitle">Biochemistry · 50 cards · definition on front · term on back · Synaptix V2.2</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">50</div><div class="stat-lbl">Cards</div></div>
+    <div class="stat-item"><div class="stat-val">25</div><div class="stat-lbl">Term</div></div>
+    <div class="stat-item"><div class="stat-val">25</div><div class="stat-lbl">Question</div></div>
+    <div class="stat-item"><div class="stat-val">Inverted</div><div class="stat-lbl">Format</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <div class="mode-notice">Definition / description on front — recall the term or answer before flipping.</div>
+
+  <div class="fc-progress-wrap">
+    <span class="fc-progress-text" id="fc-progress">Card 1 of 50</span>
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-prog-fill" style="width:2%"></div></div>
+    <span id="fc-type-badge" class="fc-type-badge fc-type-term">TERM</span>
+  </div>
+
+  <div id="fc-wrap">
+    <div class="fc-scene" id="fc-scene" onclick="flipCard()">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-face fc-front-face">
+          <div class="fc-face-label">Definition / Description</div>
+          <div class="fc-front-text" id="fc-front"></div>
+          <div class="fc-tap-hint">tap to reveal term</div>
+        </div>
+        <div class="fc-face fc-back-face">
+          <div class="fc-face-label">Term / Answer</div>
+          <div class="fc-back-text" id="fc-back"></div>
+          <div class="fc-back-sub" id="fc-sub"></div>
+          <div class="fc-ref" id="fc-ref"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <button class="fc-flip-btn" id="fc-flip-btn" onclick="flipCard()">&#8635; Reveal Term</button>
+      <div class="fc-actions" id="fc-actions">
+        <div class="fc-mark-row">
+          <button class="fc-got"    onclick="markCard(true)">&#10003; Got it</button>
+          <button class="fc-missed" onclick="markCard(false)">&#10005; Missed it</button>
+        </div>
+        <div class="fc-nav-row">
+          <button class="fc-nav-btn" id="fc-prev" onclick="prevCard()" disabled>&#8592; Prev</button>
+          <button class="fc-nav-btn" id="fc-next" onclick="nextCard()">Next &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="footer-left">recall · def→term · 50 cards · LEC_3_Amino_Acids</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz" onclick="sendPrompt('/quiz mc(10) hard')">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-export" onclick="sendPrompt('/export -md')">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+
+var CARDS = [
+
+  /* ── TERM CARDS 1–25 ── */
+  {
+    type:'term',
+    front:'The central atom in every amino acid, bonded to four groups: an amino group, a carboxyl group, a hydrogen, and an R group.',
+    back:'α-Carbon (Alpha Carbon)',
+    sub:'The stereocenter of all amino acids except glycine.',
+    section:'A1'
+  },
+  {
+    type:'term',
+    front:'The chemical group attached to the α-carbon that is unique to each amino acid and gives it its chemical identity.',
+    back:'R Group (Side Chain)',
+    sub:'Determines polarity, charge, size, and reactivity of the amino acid.',
+    section:'A1'
+  },
+  {
+    type:'term',
+    front:'The only amino acid that is achiral because its R group is simply a hydrogen atom, leaving no stereocenter.',
+    back:'Glycine (Gly, G)',
+    sub:'Exception to chirality rule; makes no hydrophobic contribution.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'A 2D diagram used to represent stereochemistry where vertical bonds project behind the plane and horizontal bonds project toward the viewer.',
+    back:'Fischer Projection',
+    sub:'Carboxyl at top; amino group on LEFT = L-form, on RIGHT = D-form.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'The stereoisomeric form of amino acids manufactured in cells and incorporated into all proteins.',
+    back:'L-Amino Acids',
+    sub:'Amino group on the LEFT in Fischer projection.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'The stereoisomeric form of amino acids found in bacterial cell walls but never incorporated into bacterial proteins.',
+    back:'D-Amino Acids',
+    sub:'Amino group on the RIGHT in Fischer projection.',
+    section:'A2'
+  },
+  {
+    type:'term',
+    front:'The amino acid whose R group loops back and bonds to the α-amino nitrogen, forming a secondary (imino) group that rigidifies the polypeptide backbone.',
+    back:'Proline (Pro, P)',
+    sub:'Classified as nonpolar aliphatic; the imino group restricts backbone rotation.',
+    section:'B1'
+  },
+  {
+    type:'term',
+    front:'The non-covalent force by which nonpolar R groups cluster together inside proteins to minimize contact with water.',
+    back:'Hydrophobic Interactions',
+    sub:'Drive Ala, Val, Leu, Ile, and Met into protein interior.',
+    section:'B1'
+  },
+  {
+    type:'term',
+    front:'The chemical group (–OH) responsible for the polarity of serine and threonine, and also present on the aromatic ring of tyrosine.',
+    back:'Hydroxyl Group (–OH)',
+    sub:'Capable of hydrogen bonding with water.',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'The chemical group (–SH) on cysteine that can be oxidized to form a covalent cross-link between two cysteine residues.',
+    back:'Sulfhydryl Group (–SH)',
+    sub:'Oxidation of 2 × –SH → –S–S– (disulfide bond), forming cystine.',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'The compound formed when two cysteine residues are covalently linked by an –S–S– bond through oxidation.',
+    back:'Cystine',
+    sub:'Cystine is the oxidized form; reversed to 2 cysteines by reduction.',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'The chemical group (–CONH₂) responsible for the polarity of asparagine and glutamine.',
+    back:'Amide Group (–CONH₂)',
+    sub:'Polar but uncharged; forms hydrogen bonds with water.',
+    section:'B2'
+  },
+  {
+    type:'term',
+    front:'The bicyclic ring system containing a nitrogen atom found in tryptophan, making it significantly more polar than phenylalanine.',
+    back:'Indole Ring',
+    sub:'The nitrogen atom in the indole ring is the source of tryptophan\'s polarity.',
+    section:'B3'
+  },
+  {
+    type:'term',
+    front:'The aromatic amino acid that serves as the biosynthetic precursor to the neurotransmitter serotonin.',
+    back:'Tryptophan (Trp, W)',
+    sub:'Trp → oxidation → 5-Hydroxytryptophan → decarboxylation → Serotonin.',
+    section:'B3'
+  },
+  {
+    type:'term',
+    front:'The positively charged group on arginine\'s R chain that carries a positive charge at physiological pH.',
+    back:'Guanidino Group',
+    sub:'Strongly basic; makes arginine the most basic of the 20 standard amino acids.',
+    section:'B4'
+  },
+  {
+    type:'term',
+    front:'The five-membered heterocyclic ring on histidine\'s R group, giving it an ionizable side chain with a pKa near neutral pH.',
+    back:'Imidazole Group',
+    sub:'pKa ≈ 6–7; can act as proton donor or acceptor at physiological pH.',
+    section:'B4'
+  },
+  {
+    type:'term',
+    front:'The only common amino acid with an ionizable side chain pKa near neutrality (~6–7), critical in enzyme active sites.',
+    back:'Histidine (His, H)',
+    sub:'pI = 7.59; semi-essential; can donate or accept protons near physiological pH.',
+    section:'B4'
+  },
+  {
+    type:'term',
+    front:'The two amino acids with a net negative charge at pH 7.0 due to a second ionizable carboxyl group in their R groups.',
+    back:'Aspartate (Asp, D) & Glutamate (Glu, E)',
+    sub:'Low pKa → –COO⁻ (deprotonated) at pH 7; Asp has shorter chain than Glu.',
+    section:'B5'
+  },
+  {
+    type:'term',
+    front:'Amino acids that cannot be synthesized by the human body and must be obtained from dietary sources.',
+    back:'Essential Amino Acids',
+    sub:'10 total — mnemonic: W H T M I L K F V R.',
+    section:'B6'
+  },
+  {
+    type:'term',
+    front:'An uncommon amino acid derived from proline by hydroxylation; a key component of collagen structure.',
+    back:'Hydroxyproline',
+    sub:'Proline + hydroxylation (oxidation) → Hydroxyproline.',
+    section:'B6'
+  },
+  {
+    type:'term',
+    front:'An electrically neutral compound that simultaneously carries a positive charge (–NH₃⁺) and a negative charge (–COO⁻), with a net charge of zero.',
+    back:'Zwitterion',
+    sub:'Predominant form of amino acids in aqueous solution at neutral pH.',
+    section:'C1'
+  },
+  {
+    type:'term',
+    front:'The pH at which an amino acid or peptide has zero net charge and exists predominantly in its zwitterionic form.',
+    back:'Isoelectric Point (pI)',
+    sub:'Formula: pI = (pK₁ + pK₂) / 2, using the two pKa values bracketing the zwitterion.',
+    section:'C2'
+  },
+  {
+    type:'term',
+    front:'The covalent bond formed between the α-carboxyl of one amino acid and the α-amino group of another, releasing a water molecule.',
+    back:'Peptide Bond',
+    sub:'–CO–NH– linkage; formed by dehydration synthesis (condensation reaction).',
+    section:'D1'
+  },
+  {
+    type:'term',
+    front:'The structural consequence of peptide bond resonance that locks six atoms (Cα–C=O–N–H–Cα) in a single flat plane.',
+    back:'Planarity of the Peptide Bond',
+    sub:'Rotation restricted at C–N bond; free rotation only at φ (phi) and ψ (psi) angles.',
+    section:'D2'
+  },
+  {
+    type:'term',
+    front:'A nonapeptide antidiuretic hormone (ADH) that promotes water retention in the kidneys and has Arg at position 8.',
+    back:'Vasopressin',
+    sub:'Differs from oxytocin only at position 8 (Arg vs. Leu); both share a Cys–Cys disulfide ring.',
+    section:'E1'
+  },
+
+  /* ── QUESTION CARDS 26–50 ── */
+  {
+    type:'q',
+    front:'How many chemical groups are bonded to the α-carbon of an amino acid, and what are they?',
+    back:'Four groups: amino (–NH₂), carboxyl (–COOH), hydrogen, and R group (side chain).',
+    sub:'The four different substituents make α-C a chiral center in all AAs except glycine.',
+    section:'A1'
+  },
+  {
+    type:'q',
+    front:'Why is glycine the only amino acid that is achiral?',
+    back:'Its R group is a hydrogen atom — identical to the hydrogen already on the α-carbon, so all four substituents are not unique.',
+    sub:'No stereocenter = no L or D form; glycine makes no hydrophobic contribution.',
+    section:'A2'
+  },
+  {
+    type:'q',
+    front:'In a Fischer projection, how do you determine whether an amino acid is L-form or D-form?',
+    back:'Amino group on the LEFT = L-form; amino group on the RIGHT = D-form.',
+    sub:'Carboxyl is always drawn at the top; vertical bonds go behind the plane.',
+    section:'A2'
+  },
+  {
+    type:'q',
+    front:'Why does proline reduce the structural flexibility of polypeptide regions that contain it?',
+    back:'Its R group bonds back to the α-amino nitrogen, forming a rigid cyclic imino group that restricts backbone rotation.',
+    sub:'This rigidity makes proline a "helix breaker" in secondary protein structure.',
+    section:'B1'
+  },
+  {
+    type:'q',
+    front:'What two structural consequences result from resonance stabilization of the peptide bond?',
+    back:'(1) Partial double bond character — stronger than a typical C–N single bond. (2) Planarity — six atoms locked in one flat plane.',
+    sub:'Only φ (around N–Cα) and ψ (around Cα–C) bonds can rotate freely.',
+    section:'D2'
+  },
+  {
+    type:'q',
+    front:'What reaction converts two cysteine residues into cystine, and how is it reversed?',
+    back:'Oxidation of two –SH groups → –S–S– (disulfide bond), forming cystine. Reversed by reduction.',
+    sub:'Disulfide bonds stabilize protein 3D structure (e.g., in hair keratin, insulin).',
+    section:'B2'
+  },
+  {
+    type:'q',
+    front:'Why are tyrosine and tryptophan more polar than phenylalanine, despite all three being aromatic amino acids?',
+    back:'Tyrosine has a hydroxyl group (–OH) on its ring; tryptophan has a nitrogen in its indole ring. Phenylalanine has neither.',
+    sub:'Phenylalanine is purely hydrophobic; Tyr and Trp can form hydrogen bonds.',
+    section:'B3'
+  },
+  {
+    type:'q',
+    front:'What is the complete biosynthetic pathway from phenylalanine to epinephrine?',
+    back:'Phe → Tyrosine → L-DOPA → Dopamine → Norepinephrine → Epinephrine.',
+    sub:'Phenylalanine hydroxylase converts Phe→Tyr; tyrosine hydroxylase converts Tyr→L-DOPA.',
+    section:'B3'
+  },
+  {
+    type:'q',
+    front:'Why do amino acids with basic R groups carry a net positive charge at pH 7.0?',
+    back:'Their amine functional groups (ε-amino, guanidino, or imidazole) are protonated at neutral pH, adding a positive charge.',
+    sub:'Basic AAs: Lysine (ε-NH₃⁺), Arginine (guanidinium), Histidine (imidazolium).',
+    section:'B4'
+  },
+  {
+    type:'q',
+    front:'Why do amino acids with acidic R groups carry a net negative charge at pH 7.0?',
+    back:'Their second carboxyl group has a low pKa, so it is fully deprotonated (–COO⁻) at physiological pH.',
+    sub:'Acidic AAs: Aspartate and Glutamate. Their pI values are 2.77 and 3.22 respectively.',
+    section:'B5'
+  },
+  {
+    type:'q',
+    front:'What is the mnemonic for the 10 essential amino acids, and which two are semi-essential?',
+    back:'W H T M I L K F V R (Trp, His, Thr, Met, Ile, Leu, Lys, Phe, Val, Arg). His (H) and Arg (R) are semi-essential.',
+    sub:'Semi-essential = synthesizable by the body under some conditions (e.g., growth, illness).',
+    section:'B6'
+  },
+  {
+    type:'q',
+    front:'At low pH (~0), in what charged form does an amino acid with a non-ionizable R group exist, and why?',
+    back:'Positively charged cation — all ionizable groups are protonated: –COOH and –NH₃⁺ both present.',
+    sub:'Net charge = +1.',
+    section:'C1'
+  },
+  {
+    type:'q',
+    front:'At high pH (~14), in what charged form does an amino acid exist, and which group undergoes deprotonation?',
+    back:'Negatively charged anion — the –NH₃⁺ loses its proton to become –NH₂.',
+    sub:'Both –COO⁻ and –NH₂ are present; net charge = −1.',
+    section:'C1'
+  },
+  {
+    type:'q',
+    front:'What is the formula for the isoelectric point (pI) and what does it represent?',
+    back:'pI = (pK₁ + pK₂) / 2. It represents the pH at which the amino acid has zero net charge.',
+    sub:'pK₁ and pK₂ are the two pKa values flanking the zwitterionic form.',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'When calculating pI, which pKa values do you use for an acidic amino acid versus a basic amino acid?',
+    back:'Acidic AAs → two LOWEST pKa values. Basic AAs → two HIGHEST pKa values.',
+    sub:'Nonpolar/polar AAs → pKa of α-COOH and α-NH₃⁺ (they bracket the zwitterion).',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'Lysine has pKa(COOH)=2.18, pKa(NH₃⁺)=8.95, pKa(R-group)=10.53. Calculate its pI.',
+    back:'pI = (8.95 + 10.53) / 2 = 9.74',
+    sub:'Basic AA → use two HIGHEST pKa values (8.95 and 10.53).',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'What is the pI of the tripeptide Asp–Gly–Glu? Given: pKa(C-term)=2.19, pKa(Asp-R)=3.86, pKa(Glu-R)=4.25, pKa(N-term)=9.82.',
+    back:'pI = (2.19 + 3.86) / 2 = 3.025',
+    sub:'Acidic peptide → two LOWEST pKa values. The zwitterion sits between 2.19 and 3.86.',
+    section:'C2'
+  },
+  {
+    type:'q',
+    front:'What reaction forms a peptide bond, and what small molecule is released as a byproduct?',
+    back:'Dehydration synthesis (condensation): α-COOH + α-NH₂ → –CO–NH– + H₂O.',
+    sub:'The reverse reaction (hydrolysis) breaks peptide bonds by adding water.',
+    section:'D1'
+  },
+  {
+    type:'q',
+    front:'By convention, in which direction are peptide chains written, and what free groups define each terminus?',
+    back:'N-terminus → C-terminus (left to right). N-terminus: free –NH₃⁺. C-terminus: free –COO⁻.',
+    sub:'Peptides are also synthesized in the N→C direction by ribosomes.',
+    section:'D4'
+  },
+  {
+    type:'q',
+    front:'How are peptides classified by the number of amino acid residues? Give three categories.',
+    back:'Dipeptide = 2 residues. Tripeptide = 3 residues. Polypeptide = many residues.',
+    sub:'Each amino acid unit within the chain is called a residue after the peptide bond is formed.',
+    section:'D3'
+  },
+  {
+    type:'q',
+    front:'In the example peptide Tyr–Thr–Gln–Trp–Ile, which residue is the N-terminal and which is the C-terminal?',
+    back:'N-terminal = Tyrosine (Tyr, Y). C-terminal = Isoleucine (Ile, I).',
+    sub:'Read left to right in N→C direction. 1-letter code: Y–T–Q–W–I.',
+    section:'D4'
+  },
+  {
+    type:'q',
+    front:'Both vasopressin and oxytocin are nonapeptides. What structural feature do they share and what is the key difference between them?',
+    back:'Both have a Cys–Cys disulfide ring (positions 1 & 6). Key difference: position 8 is Arg in vasopressin, Leu in oxytocin.',
+    sub:'This single substitution completely changes biological function.',
+    section:'E1'
+  },
+  {
+    type:'q',
+    front:'What are the respective biological functions of vasopressin and oxytocin?',
+    back:'Vasopressin (ADH): promotes water retention in kidneys. Oxytocin: stimulates uterine contractions and milk secretion.',
+    sub:'Both are released from the posterior pituitary gland.',
+    section:'E1'
+  },
+  {
+    type:'q',
+    front:'What principle do vasopressin and oxytocin illustrate about protein structure and function?',
+    back:'A single amino acid substitution is sufficient to produce an entirely different biological function.',
+    sub:'Sequence determines function — the central principle of molecular biology.',
+    section:'E1'
+  },
+  {
+    type:'q',
+    front:'What makes histidine uniquely important in enzyme catalysis compared to other basic amino acids?',
+    back:'Its imidazole group has a pKa near physiological pH (~6–7), allowing it to switch between protonated and deprotonated forms under normal cellular conditions.',
+    sub:'Lysine (pKa ~10) and Arginine (pKa ~12) are always protonated at pH 7 — they cannot toggle.',
+    section:'B4'
+  }
+];
+
+/* ─── Engine ─── */
+var _fc = {
+  idx:0, got:0, missed:0, results:[], flipped:false,
+
+  init:function(){
+    this.idx=0;this.got=0;this.missed=0;
+    this.results=new Array(CARDS.length).fill(null);
+    this.flipped=false;
+    this.render();
+  },
+
+  render:function(){
+    if(this.idx>=CARDS.length){this.summary();return;}
+    var c=CARDS[this.idx];
+    document.getElementById('fc-progress').textContent='Card '+(this.idx+1)+' of '+CARDS.length;
+    var pct=Math.max(Math.round((this.idx/CARDS.length)*100),2);
+    document.getElementById('fc-prog-fill').style.width=pct+'%';
+    var tb=document.getElementById('fc-type-badge');
+    tb.textContent=c.type==='term'?'TERM':'QUESTION';
+    tb.className='fc-type-badge '+(c.type==='term'?'fc-type-term':'fc-type-q');
+    document.getElementById('fc-front').textContent=c.front;
+    document.getElementById('fc-back').textContent=c.back;
+    document.getElementById('fc-sub').textContent=c.sub||'';
+    document.getElementById('fc-ref').textContent=c.section;
+    this.flipped=false;
+    document.getElementById('fc-card').classList.remove('flipped');
+    document.getElementById('fc-flip-btn').style.display='flex';
+    document.getElementById('fc-actions').style.display='none';
+    document.getElementById('fc-prev').disabled=(this.idx===0);
+    document.getElementById('fc-next').disabled=(this.idx>=CARDS.length-1);
+  },
+
+  flip:function(){
+    this.flipped=!this.flipped;
+    document.getElementById('fc-card').classList.toggle('flipped',this.flipped);
+    if(this.flipped){
+      document.getElementById('fc-flip-btn').style.display='none';
+      document.getElementById('fc-actions').style.display='flex';
+    } else {
+      document.getElementById('fc-flip-btn').style.display='flex';
+      document.getElementById('fc-actions').style.display='none';
+    }
+  },
+
+  mark:function(ok){
+    if(this.results[this.idx]===null){if(ok)this.got++;else this.missed++;}
+    this.results[this.idx]=ok;
+    this.idx++;
+    this.render();
+  },
+
+  prev:function(){if(this.idx>0){this.idx--;this.render();}},
+  next:function(){if(this.idx<CARDS.length-1){this.idx++;this.render();}},
+
+  summary:function(){
+    var total=CARDS.length;
+    var pct=Math.round((this.got/total)*100);
+    var missedSecs=[];
+    for(var i=0;i<CARDS.length;i++){
+      if(this.results[i]===false){
+        var s=CARDS[i].section;
+        if(missedSecs.indexOf(s)===-1)missedSecs.push(s);
+      }
+    }
+    document.getElementById('fc-prog-fill').style.width='100%';
+    document.getElementById('fc-progress').textContent='Complete';
+    document.getElementById('fc-wrap').innerHTML=
+      '<div class="fc-summary">'+
+      '<div class="fc-sum-title">Session complete — '+total+' cards</div>'+
+      '<div class="fc-sum-stat">Got it: <strong>'+this.got+' ('+pct+'%)</strong></div>'+
+      '<div class="fc-sum-stat">Missed it: <strong>'+this.missed+' ('+(100-pct)+'%)</strong></div>'+
+      (missedSecs.length?'<div class="fc-sum-review">Review sections: '+missedSecs.join(' · ')+'</div>':'')+
+      '<button class="fc-restart" onclick="location.reload()">&#8635; Restart Session</button>'+
+      '</div>';
+  }
+};
+
+function flipCard(){_fc.flip();}
+function markCard(v){_fc.mark(v);}
+function prevCard(){_fc.prev();}
+function nextCard(){_fc.next();}
+
+window.onload=function(){_fc.init();};
+</script>
+</body>
+</html>

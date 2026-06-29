@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Recall Cards — Module 1: The 3D Structure of Protein</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;--yellow:#f4d03f;
+  --purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--green-dim:rgba(74,222,128,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;min-height:100vh;}
+
+/* Header */
+.rc-header{background:var(--bg-surface);border-bottom:1px solid var(--border);padding:16px 22px;}
+.rc-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.b-orange-b{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.b-sky-b{color:var(--sky);background:rgba(93,184,242,0.10);border-color:rgba(93,184,242,0.25)}
+.b-cyan-b{color:var(--cyan);background:var(--cyan-dim);border-color:rgba(78,205,196,0.25)}
+.rc-title{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.rc-sub{font-family:var(--mono);font-size:10px;color:var(--text-muted);margin-top:3px}
+
+/* Progress bar */
+.prog-wrap{padding:12px 22px;background:var(--bg-surface);border-bottom:1px solid var(--border);}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.prog-txt{font-family:var(--mono);font-size:11px;color:var(--text-muted)}
+.prog-counts{display:flex;gap:14px}
+.prog-got{font-family:var(--mono);font-size:11px;color:var(--green)}
+.prog-missed{font-family:var(--mono);font-size:11px;color:var(--salmon)}
+.prog-bar-bg{height:3px;background:var(--border);border-radius:2px;}
+.prog-bar-fill{height:3px;background:var(--orange);border-radius:2px;transition:width 0.3s}
+
+/* Card arena */
+.rc-arena{max-width:560px;margin:0 auto;padding:28px 20px;}
+
+/* Flip card */
+.fc-scene{perspective:1200px;height:280px;margin-bottom:18px;cursor:pointer;}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.38s cubic-bezier(0.4,0,0.2,1);}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--bg-section);border:1px solid var(--border);border-radius:14px;
+  padding:28px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  transition:border-color 0.15s;
+}
+.fc-face:hover{border-color:var(--border-hi)}
+.fc-front-face{}
+.fc-back-face{transform:rotateY(180deg);background:var(--bg-elevated);}
+.fc-type-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-bottom:14px;flex-shrink:0;}
+.fc-type-term{color:var(--orange);background:var(--orange-dim);border:1px solid rgba(244,118,42,0.2)}
+.fc-type-q{color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(78,205,196,0.2)}
+.fc-face p{font-size:14px;color:var(--text-primary);line-height:1.7;font-weight:500;}
+.fc-front-face p{color:var(--text-secondary)}
+.fc-tap{font-family:var(--mono);font-size:9px;color:var(--text-muted);margin-top:14px;letter-spacing:0.06em;}
+.fc-ref{font-family:var(--mono);font-size:9px;color:var(--text-muted);margin-top:14px;letter-spacing:0.05em;}
+
+/* Flip button */
+.fc-flip-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:46px;border-radius:12px;
+  background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);
+  color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;
+  cursor:pointer;transition:background 0.15s;margin-bottom:12px;
+}
+.fc-flip-btn:hover{background:rgba(244,118,42,0.18)}
+
+/* Actions */
+.fc-actions{display:none;gap:10px;margin-bottom:12px;}
+.fc-actions.show{display:flex}
+.fc-btn{flex:1;height:46px;border-radius:12px;font-family:var(--mono);font-size:12px;font-weight:500;cursor:pointer;border:1px solid;transition:background 0.15s;}
+.fc-btn-got{color:var(--green);background:var(--green-dim);border-color:rgba(74,222,128,0.3)}
+.fc-btn-got:hover{background:rgba(74,222,128,0.18)}
+.fc-btn-missed{color:var(--salmon);background:var(--salmon-dim);border-color:rgba(240,128,128,0.3)}
+.fc-btn-missed:hover{background:rgba(240,128,128,0.18)}
+
+/* Nav row */
+.fc-nav{display:flex;gap:8px;margin-bottom:10px;}
+.fc-nav-btn{flex:1;height:36px;border-radius:8px;font-family:var(--mono);font-size:11px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text-muted);transition:all 0.15s;}
+.fc-nav-btn:hover{border-color:var(--border-hi);color:var(--text-secondary)}
+
+/* Section map mini */
+.section-map{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.sm-dot{font-family:var(--mono);font-size:10px;color:var(--text-muted);background:var(--bg-elevated);border:1px solid var(--border);border-radius:4px;padding:2px 7px;cursor:pointer;transition:all 0.15s;}
+.sm-dot:hover{border-color:var(--border-hi);color:var(--text-secondary)}
+.sm-dot.active{color:var(--orange);border-color:rgba(244,118,42,0.3);background:var(--orange-dim)}
+.sm-dot.got{color:var(--green);border-color:rgba(74,222,128,0.3);background:var(--green-dim)}
+.sm-dot.missed{color:var(--salmon);border-color:rgba(240,128,128,0.3);background:var(--salmon-dim)}
+
+/* Summary screen */
+.fc-summary{display:none;background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:32px 28px;text-align:center;}
+.fc-summary.show{display:block}
+.sum-title{font-size:16px;font-weight:600;margin-bottom:20px;color:var(--text-primary)}
+.sum-score{font-family:var(--mono);font-size:36px;font-weight:700;color:var(--orange);margin-bottom:6px}
+.sum-sub{font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:22px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.sum-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.sum-num{font-family:var(--mono);font-size:22px;font-weight:700;margin-bottom:2px}
+.sum-lbl{font-family:var(--mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em}
+.sum-got .sum-num{color:var(--green)}
+.sum-missed .sum-num{color:var(--salmon)}
+.sum-review{background:rgba(244,185,66,0.05);border:1px solid rgba(244,185,66,0.15);border-radius:8px;padding:12px 14px;margin-bottom:18px;text-align:left;}
+.sum-review-lbl{font-family:var(--mono);font-size:10px;color:var(--amber);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
+.sum-review-sections{font-size:12px;color:var(--text-secondary)}
+.sum-restart{width:100%;height:44px;border-radius:10px;background:var(--orange-dim);border:1px solid rgba(244,118,42,0.3);color:var(--orange);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.sum-restart:hover{background:rgba(244,118,42,0.18)}
+
+/* Footer */
+.rc-footer{padding:12px 22px;border-top:1px solid var(--border);background:var(--bg-surface);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.rc-footer-left{font-family:var(--mono);font-size:11px;color:var(--text-muted)}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+.btn-quiz2{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-quiz2:hover{background:rgba(244,118,42,0.18)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="rc-header">
+  <div class="rc-badges">
+    <span class="badge b-orange-b">Recall Cards</span>
+    <span class="badge b-sky-b">Module 1 · 3D Protein Structure</span>
+    <span class="badge b-cyan-b">Mixed · Hard · 50 Cards</span>
+  </div>
+  <div class="rc-title">The 3D Structure of Protein</div>
+  <div class="rc-sub">BIOCHEMISTRY 1 · Synaptix v2.2 · click card or Flip button to reveal</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-row">
+    <span class="prog-txt" id="prog-txt">Card 1 of 50</span>
+    <div class="prog-counts">
+      <span class="prog-got" id="prog-got">Got: 0</span>
+      <span class="prog-missed" id="prog-missed">Missed: 0</span>
+    </div>
+  </div>
+  <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
+</div>
+
+<!-- ARENA -->
+<div class="rc-arena">
+
+  <!-- FLIP CARD -->
+  <div class="fc-scene" onclick="flipCard()" id="fc-scene">
+    <div class="fc-card" id="fc-card">
+      <div class="fc-face fc-front-face" id="fc-front">
+        <span class="fc-type-badge fc-type-term" id="fc-type-badge">Term</span>
+        <p id="fc-front-text">Loading...</p>
+        <div class="fc-tap">tap to flip</div>
+      </div>
+      <div class="fc-face fc-back-face" id="fc-back">
+        <span class="fc-type-badge fc-type-term" id="fc-back-badge">Term</span>
+        <p id="fc-back-text"></p>
+        <div class="fc-ref" id="fc-ref"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fc-flip-btn" id="fc-flip-btn" onclick="flipCard()">Flip Card</button>
+
+  <div class="fc-actions" id="fc-actions">
+    <button class="fc-btn fc-btn-got" onclick="markCard(true)">Got it</button>
+    <button class="fc-btn fc-btn-missed" onclick="markCard(false)">Missed it</button>
+  </div>
+
+  <div class="fc-nav">
+    <button class="fc-nav-btn" onclick="navCard(-1)">← Prev</button>
+    <button class="fc-nav-btn" onclick="navCard(1)">Next →</button>
+  </div>
+
+  <!-- Section dot map -->
+  <div class="section-map" id="section-map"></div>
+
+  <!-- Summary -->
+  <div class="fc-summary" id="fc-summary">
+    <div class="sum-title">Session Complete — 50 Cards</div>
+    <div class="sum-score" id="sum-pct">—%</div>
+    <div class="sum-sub" id="sum-sub">— / 50 cards recalled</div>
+    <div class="sum-grid">
+      <div class="sum-card sum-got"><div class="sum-num" id="sum-got-n">0</div><div class="sum-lbl">Got it</div></div>
+      <div class="sum-card sum-missed"><div class="sum-num" id="sum-missed-n">0</div><div class="sum-lbl">Missed it</div></div>
+    </div>
+    <div class="sum-review" id="sum-review" style="display:none">
+      <div class="sum-review-lbl">Sections to review</div>
+      <div class="sum-review-sections" id="sum-review-sections"></div>
+    </div>
+    <button class="sum-restart" onclick="restartSession()">Restart Session</button>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="rc-footer">
+  <div class="rc-footer-left">BIOCHEMISTRY 1 · Module 1 · 50 cards · mixed · hard</div>
+  <div style="display:flex;gap:10px">
+    <button class="footer-btn btn-quiz2" onclick="sendPrompt('/quiz mc(10) hard')">
+      <div class="footer-dot" style="background:var(--orange)"></div>Quick Quiz
+    </button>
+    <button class="footer-btn btn-export" onclick="sendPrompt('/export -md')">
+      <div class="footer-dot" style="background:var(--salmon)"></div>Export MD
+    </button>
+  </div>
+</div>
+
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+
+/* ── CARD DATA — 50 cards, mixed (25 term + 25 question), hard difficulty ── */
+var CARDS = [
+  /* ── TERM CARDS (1–25) ── */
+  /* A — Levels of Protein Structure */
+  {id:1,type:'term',front:'Order of covalently linked amino acids; written N-terminal to C-terminal',back:'Primary Structure',section:'A1'},
+  {id:2,type:'term',front:'Hydrogen-bonded arrangement of the polypeptide backbone',back:'Secondary Structure',section:'A1'},
+  {id:3,type:'term',front:'Overall 3D shape arising from R-group (side chain) interactions',back:'Tertiary Structure',section:'A1'},
+  {id:4,type:'term',front:'Organization of two or more independent polypeptide chains in a multimeric protein',back:'Quaternary Structure',section:'A1'},
+  /* B — Secondary Structure */
+  {id:5,type:'term',front:'Right-handed, coiled-spring structure; 3.6 residues/turn; R-groups protrude outward',back:'α-Helix',section:'B1'},
+  {id:6,type:'term',front:'Rise per turn in an α-helix (helical pitch)',back:'5.4 Å (angstroms)',section:'B1'},
+  {id:7,type:'term',front:'Number of amino acid residues per turn of an α-helix',back:'3.6 residues/turn',section:'B1'},
+  {id:8,type:'term',front:'α-Helix formers: the eight amino acids that favor helix formation',back:'M H A L V F E W (Met, His, Ala, Leu, Val, Phe, Glu, Trp)',section:'B1'},
+  {id:9,type:'term',front:'α-Helix breakers: two amino acids that disrupt helix formation',back:'P (Proline) and G (Glycine)',section:'B1'},
+  {id:10,type:'term',front:'Secondary structure where backbone extends in a zigzag; strands linked side-by-side by backbone H-bonds',back:'β-Pleated Sheet (β-Sheet)',section:'B2'},
+  {id:11,type:'term',front:'More stable β-sheet arrangement; strands run in opposite directions; more linear H-bonds',back:'Antiparallel β-Sheet',section:'B2'},
+  {id:12,type:'term',front:'Less stable β-sheet arrangement; strands run in the same direction',back:'Parallel β-Sheet',section:'B2'},
+  {id:13,type:'term',front:'Plot of φ and ψ angles showing sterically allowed secondary structures',back:'Ramachandran Plot',section:'B3'},
+  {id:14,type:'term',front:'Dihedral angle: rotation between α-carbon and nitrogen atom',back:'φ (phi)',section:'B3'},
+  {id:15,type:'term',front:'Dihedral angle: rotation between α-carbon and carbonyl carbon',back:'ψ (psi)',section:'B3'},
+  {id:16,type:'term',front:'Recurring combination of α-helices and β-sheets formed when a polypeptide chain folds back on itself',back:'Supersecondary Structure (Motif)',section:'B4'},
+  /* C — Tertiary Structure */
+  {id:17,type:'term',front:'Covalent bond forming between two cysteine residues; the only covalent tertiary stabilizing force',back:'Disulfide Bond',section:'C1'},
+  {id:18,type:'term',front:'Electrostatic attraction between oppositely charged R-groups (acidic + basic amino acids)',back:'Salt Bridge (Ionic Interaction)',section:'C1'},
+  /* D/E — Quaternary and Protein Shape */
+  {id:19,type:'term',front:'Protein shape: elongated, simple linear secondary structure, insoluble, structural function',back:'Fibrous Protein',section:'E1'},
+  {id:20,type:'term',front:'Protein shape: compact/spherical, soluble, complex secondary structure, metabolic/transport function',back:'Globular Protein',section:'E1'},
+  /* F — Collagen, Myoglobin, Hemoglobin */
+  {id:21,type:'term',front:'Most abundant protein in vertebrates; fibrous; found in bone and connective tissue; Gly–X–Y repeat',back:'Collagen',section:'F1'},
+  {id:22,type:'term',front:'Three-chain ropelike triple helix structure of collagen',back:'Tropocollagen',section:'F1'},
+  {id:23,type:'term',front:'Non-protein, iron-containing ring structure that binds oxygen in myoglobin and hemoglobin',back:'Heme Group (Porphyrin + Fe²⁺)',section:'F2'},
+  {id:24,type:'term',front:'Histidine residue chemically bonded to Fe²⁺ via coordination; anchors heme to the protein',back:'Proximal Histidine (His F8)',section:'F2'},
+  {id:25,type:'term',front:'Protein that changes conformation upon binding a small molecule (ligand); hemoglobin is an example',back:'Allosteric Protein',section:'F3'},
+
+  /* ── QUESTION CARDS (26–50) ── */
+  /* A — Levels */
+  {id:26,type:'question',front:'Which structural level "ultimately defines" all higher levels of protein structure?',back:'Primary structure — the amino acid sequence determines how the protein folds at every subsequent level.',section:'A1'},
+  {id:27,type:'question',front:'What is the key distinction between secondary and tertiary structure?',back:'Secondary = backbone interactions (H-bonds); Tertiary = side-chain / R-group interactions.',section:'A1'},
+  {id:28,type:'question',front:'What type of bond links amino acids together in the primary structure?',back:'Peptide bonds — formed via dehydration synthesis (condensation), releasing H₂O.',section:'A1'},
+  /* B — α-Helix */
+  {id:29,type:'question',front:'What bond stabilizes both the α-helix and β-pleated sheet?',back:'Hydrogen bonds of the backbone — N–H ··· C=O (backbone, not R-groups).',section:'B1'},
+  {id:30,type:'question',front:'Describe the precise H-bond pattern in an α-helix.',back:'H-bond between the N–H of one peptide bond and the C=O of the amino acid four residues earlier (on the N-terminal side).',section:'B1'},
+  {id:31,type:'question',front:'Why does proline break an α-helix?',back:'Proline lacks a free N–H group (its nitrogen is in a ring), so it cannot form the necessary backbone H-bond, and it introduces a rigid kink.',section:'B1'},
+  {id:32,type:'question',front:'Why does glycine break an α-helix?',back:'Glycine\'s R-group is just a hydrogen atom — too small to hold the rigid geometry required. The helix becomes flexible and cannot maintain its shape.',section:'B1'},
+  {id:33,type:'question',front:'Why can\'t a long block of acidic OR basic amino acids form an α-helix?',back:'Like-charged residues along the helix repel each other electrostatically, destabilizing the structure.',section:'B1'},
+  {id:34,type:'question',front:'If a segment has 54 amino acids, how many turns does its α-helix have?',back:'54 ÷ 3.6 = 15 turns.',section:'B1'},
+  {id:35,type:'question',front:'Where are basic amino acids positioned to stabilize an α-helix? Where are acidic ones?',back:'Basic AA → C-terminal end of the helix; Acidic AA → N-terminal end. This stabilizes the helix\'s electrostatic charge gradient.',section:'B1'},
+  /* B — β-Sheet */
+  {id:36,type:'question',front:'What is the key difference between antiparallel and parallel β-sheets in terms of stability?',back:'Antiparallel is more stable because its H-bonds are more linearly aligned; parallel H-bonds are slightly distorted and break more easily.',section:'B2'},
+  {id:37,type:'question',front:'In a β-sheet, where do hydrogen bonds form — within one strand or between strands?',back:'Between adjacent strands (interstrand). This contrasts with the α-helix, where H-bonds form within the same strand (intrastrand).',section:'B2'},
+  /* B — Ramachandran / Motifs */
+  {id:38,type:'question',front:'Why is rotation around the peptide bond C–N restricted?',back:'The peptide bond has partial double-bond character due to resonance, which limits rotation and constrains the backbone conformation.',section:'B3'},
+  {id:39,type:'question',front:'What does a cluster of points on the Ramachandran plot represent?',back:'A sterically allowed secondary structure conformation — clusters correspond to regions for α-helix, antiparallel/parallel β-sheet, and collagen triple helix.',section:'B3'},
+  /* C — Tertiary */
+  {id:40,type:'question',front:'Name the four types of interactions that stabilize tertiary structure, from strongest to weakest in bond type.',back:'1. Covalent disulfide bonds (–S–S–) · 2. Salt bridges (electrostatic) · 3. Hydrogen bonds · 4. Hydrophobic attractions.',section:'C1'},
+  {id:41,type:'question',front:'Identify the tertiary interaction between Arginine and Aspartate.',back:'Salt bridge — Arginine is basic (+); Aspartate is acidic (–); opposite charges attract electrostatically.',section:'C1'},
+  {id:42,type:'question',front:'Identify the tertiary interaction between Valine and Alanine.',back:'Hydrophobic attraction — both have nonpolar R-groups that cluster together away from water.',section:'C1'},
+  /* D/E — Quaternary / Shape */
+  {id:43,type:'question',front:'What is the primary force holding subunits together in quaternary structure?',back:'Hydrophobic interactions — the dominant force between independent polypeptide chain subunits.',section:'D1'},
+  {id:44,type:'question',front:'How does the interior of a globular protein differ from that of a fibrous protein?',back:'Globular: hydrophobic interior, polar exterior (water-soluble). Fibrous: both polar and nonpolar groups exposed throughout; insoluble in water.',section:'E1'},
+  /* F — Collagen */
+  {id:45,type:'question',front:'What is the repeating amino acid sequence of collagen, and what do X and Y represent?',back:'Gly–X–Y: X is often Proline; Y is often 4-Hydroxyproline (4-Hyp).',section:'F1'},
+  {id:46,type:'question',front:'What are the dimensions of the collagen triple helix (tropocollagen)?',back:'300 nm (3000 Å) long · 1.5 nm (15 Å) in diameter.',section:'F1'},
+  /* F — Myoglobin */
+  {id:47,type:'question',front:'How many α-helical regions does myoglobin have, and does it contain any β-sheet?',back:'Eight α-helical regions (labeled A through H); no β-pleated sheet regions.',section:'F2'},
+  {id:48,type:'question',front:'Why does CO bind more dangerously to hemoglobin than O₂, even at low concentrations?',back:'CO\'s affinity for free heme is 25,000× greater than O₂\'s. Even tiny CO concentrations competitively inhibit O₂ binding, blocking oxygen transport.',section:'F2'},
+  /* F — Hemoglobin */
+  {id:49,type:'question',front:'What does cooperative binding mean in the context of hemoglobin?',back:'Binding one O₂ to one heme group increases the affinity of the remaining subunits for O₂ by inducing conformational changes across the tetramer.',section:'F3'},
+  {id:50,type:'question',front:'Compare the O₂ dissociation curves of myoglobin and hemoglobin in shape and explain why they differ.',back:'Myoglobin = hyperbolic (single binding site, no cooperativity). Hemoglobin = sigmoidal/S-shaped (4 sites, cooperative binding — each O₂ makes the next bind more easily).',section:'F3'},
+];
+
+/* ── SESSION STATE ── */
+var state = {
+  idx: 0,
+  flipped: false,
+  results: new Array(50).fill(null), /* null=unanswered, true=got, false=missed */
+  got: 0,
+  missed: 0
+};
+
+function init() {
+  renderCard();
+  buildDotMap();
+}
+
+function renderCard() {
+  var c = CARDS[state.idx];
+  if (!c) { showSummary(); return; }
+
+  /* reset flip */
+  state.flipped = false;
+  var card = document.getElementById('fc-card');
+  card.classList.remove('flipped');
+
+  /* type badge */
+  var typeTxt = c.type === 'term' ? 'Term' : 'Question';
+  var typeCls = c.type === 'term' ? 'fc-type-term' : 'fc-type-q';
+  var badge = document.getElementById('fc-type-badge');
+  var backBadge = document.getElementById('fc-back-badge');
+  badge.textContent = typeTxt;
+  badge.className = 'fc-type-badge ' + typeCls;
+  backBadge.textContent = typeTxt;
+  backBadge.className = 'fc-type-badge ' + typeCls;
+
+  /* front / back content */
+  document.getElementById('fc-front-text').textContent = c.front;
+  document.getElementById('fc-back-text').textContent = c.back;
+  document.getElementById('fc-ref').textContent = c.section + ' · Module 1';
+
+  /* show flip button, hide actions */
+  document.getElementById('fc-flip-btn').style.display = 'flex';
+  document.getElementById('fc-actions').classList.remove('show');
+
+  /* progress */
+  updateProgress();
+  updateDots();
+}
+
+function flipCard() {
+  if (state.flipped) return;
+  state.flipped = true;
+  document.getElementById('fc-card').classList.add('flipped');
+  document.getElementById('fc-flip-btn').style.display = 'none';
+  document.getElementById('fc-actions').classList.add('show');
+}
+
+function markCard(correct) {
+  state.results[state.idx] = correct;
+  if (correct) state.got++; else state.missed++;
+  updateProgress();
+  updateDots();
+
+  /* auto-advance */
+  if (state.idx < 49) {
+    state.idx++;
+    renderCard();
+  } else {
+    showSummary();
+  }
+}
+
+function navCard(dir) {
+  var next = state.idx + dir;
+  if (next < 0 || next >= 50) return;
+  state.idx = next;
+  renderCard();
+}
+
+function updateProgress() {
+  var answered = state.got + state.missed;
+  document.getElementById('prog-txt').textContent = 'Card ' + (state.idx + 1) + ' of 50';
+  document.getElementById('prog-got').textContent = 'Got: ' + state.got;
+  document.getElementById('prog-missed').textContent = 'Missed: ' + state.missed;
+  document.getElementById('prog-bar').style.width = Math.round(answered / 50 * 100) + '%';
+}
+
+function buildDotMap() {
+  var map = document.getElementById('section-map');
+  var sections = ['A1','B1','B2','B3','B4','C1','D1','E1','F1','F2','F3'];
+  sections.forEach(function(s) {
+    var el = document.createElement('button');
+    el.className = 'sm-dot';
+    el.id = 'dot-' + s;
+    el.textContent = s;
+    el.onclick = function() { jumpToSection(s); };
+    map.appendChild(el);
+  });
+}
+
+function updateDots() {
+  /* Determine section status based on results */
+  var sectionStatus = {};
+  CARDS.forEach(function(c, i) {
+    var r = state.results[i];
+    if (r === true) {
+      if (sectionStatus[c.section] !== 'missed') sectionStatus[c.section] = 'got';
+    } else if (r === false) {
+      sectionStatus[c.section] = 'missed';
+    }
+  });
+  var currentSection = CARDS[state.idx] ? CARDS[state.idx].section : '';
+  document.querySelectorAll('.sm-dot').forEach(function(el) {
+    var s = el.textContent;
+    el.className = 'sm-dot';
+    if (s === currentSection) el.classList.add('active');
+    else if (sectionStatus[s] === 'got') el.classList.add('got');
+    else if (sectionStatus[s] === 'missed') el.classList.add('missed');
+  });
+}
+
+function jumpToSection(s) {
+  var idx = CARDS.findIndex(function(c) { return c.section === s; });
+  if (idx >= 0) { state.idx = idx; renderCard(); }
+}
+
+function showSummary() {
+  document.getElementById('fc-scene').style.display = 'none';
+  document.getElementById('fc-flip-btn').style.display = 'none';
+  document.getElementById('fc-actions').classList.remove('show');
+  document.getElementById('fc-nav').style.display = 'none';
+
+  var pct = Math.round(state.got / 50 * 100);
+  document.getElementById('sum-pct').textContent = pct + '%';
+  document.getElementById('sum-sub').textContent = state.got + ' / 50 cards recalled';
+  document.getElementById('sum-got-n').textContent = state.got;
+  document.getElementById('sum-missed-n').textContent = state.missed;
+
+  /* Missed sections */
+  var missedSections = [];
+  CARDS.forEach(function(c, i) {
+    if (state.results[i] === false && missedSections.indexOf(c.section) < 0) {
+      missedSections.push(c.section);
+    }
+  });
+  if (missedSections.length > 0) {
+    document.getElementById('sum-review').style.display = 'block';
+    document.getElementById('sum-review-sections').textContent = missedSections.join(' · ');
+  }
+
+  document.getElementById('fc-summary').classList.add('show');
+  document.getElementById('section-map').style.display = 'none';
+}
+
+function restartSession() {
+  state.idx = 0; state.flipped = false;
+  state.results = new Array(50).fill(null);
+  state.got = 0; state.missed = 0;
+  document.getElementById('fc-scene').style.display = 'block';
+  document.getElementById('fc-nav').style.display = 'flex';
+  document.getElementById('section-map').style.display = 'flex';
+  document.getElementById('fc-summary').classList.remove('show');
+  renderCard();
+  updateProgress();
+}
+
+/* also fix fc-nav display reference */
+document.getElementById('fc-nav').id = 'fc-nav';
+
+init();
+</script>
+</body>
+</html>

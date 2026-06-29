@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Introduction to Biochemistry — Tree Reviewer</title>
+<style>
+/* synaptix-runtime v1.0 — do not edit inline — update via runtime-asset.md */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-base:    #0e0e11;
+  --bg-surface: #16161a;
+  --bg-elevated:#1c1c21;
+  --bg-section: #1a1a1f;
+  --code-bg:    #0c0c0f;
+  --border:    rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.12);
+  --orange: #f4762a;
+  --salmon: #f08080;
+  --cyan:   #4ecdc4;
+  --green:  #4ade80;
+  --yellow: #f4d03f;
+  --purple: #c084fc;
+  --sky:    #5db8f2;
+  --amber:  #f4b942;
+  --orange-dim:  rgba(244,118,42,0.10);
+  --cyan-dim:    rgba(78,205,196,0.10);
+  --salmon-dim:  rgba(240,128,128,0.10);
+  --green-dim:   rgba(74,222,128,0.10);
+  --sky-dim:     rgba(93,184,242,0.10);
+  --text-primary:   #e8e8ee;
+  --text-secondary: #8b8b9a;
+  --text-muted:     #4a4a5a;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+
+body{
+  background:var(--bg-base);
+  color:var(--text-primary);
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.doc-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;}
+
+/* ── Document header ── */
+.doc-header{
+  padding:22px 26px 16px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg-surface);
+}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  letter-spacing:0.07em;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;border:1px solid;
+}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod {color:var(--sky);   background:var(--sky-dim);   border-color:rgba(93,184,242,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{
+  display:flex;gap:20px;flex-wrap:wrap;
+  margin-top:13px;padding-top:13px;
+  border-top:1px solid var(--border);
+}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+/* ── Body ── */
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+
+/* ── Module label ── */
+.module-label{display:flex;align-items:center;gap:10px}
+.module-num{
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;
+}
+.module-rule{
+  flex:1;height:1px;
+  background:linear-gradient(to right,rgba(244,118,42,0.25),transparent);
+}
+.module-title{font-size:17px;font-weight:600;margin-bottom:10px}
+
+/* ── Tree block ── */
+.tree-block{
+  background:var(--code-bg);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:20px 24px;
+  font-family:var(--mono);font-size:12px;
+  line-height:1.75;overflow-x:auto;white-space:pre;
+}
+.tm{color:var(--orange);font-weight:600}
+.ts{color:var(--sky);font-weight:500}
+.tb{color:var(--text-secondary)}
+.tl{color:var(--cyan)}
+.tc{color:var(--text-muted)}
+.tg{color:var(--green)}
+.tp{color:var(--purple)}
+
+/* ── Footer ── */
+.doc-footer{
+  padding:12px 26px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg-surface);
+  flex-wrap:wrap;gap:10px;
+}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px}
+.footer-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  width:128px;height:64px;
+  border-radius:20px;border:1px solid;
+  background:transparent;cursor:pointer;
+  letter-spacing:0.03em;transition:all 0.15s;
+}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz  {color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-recall{color:var(--cyan);  border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover  {background:rgba(244,118,42,0.18)}
+.btn-recall:hover{background:rgba(78,205,196,0.15)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:16px;padding-right:16px}
+  .doc-footer{padding:12px 16px}
+  .tree-block{font-size:11px;padding:14px 16px}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- ── HEADER ── -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Tree · Structure</span>
+    <span class="badge badge-mod">Module 1 of 1</span>
+  </div>
+  <div class="doc-title">Introduction to Biochemistry</div>
+  <div class="doc-subtitle">Biochemistry · LEC_1_Intro · Synaptix V2.2</div>
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-val">4</div>
+      <div class="stat-lbl">Sections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">16</div>
+      <div class="stat-lbl">Subsections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">1</div>
+      <div class="stat-lbl">Module</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BODY ── -->
+<div class="doc-body">
+
+  <div class="module-label">
+    <span class="module-num">Module 1</span>
+    <div class="module-rule"></div>
+  </div>
+  <div class="module-title">Introduction to Biochemistry</div>
+
+  <div class="tree-block"><span class="tm">Module 1 — Introduction to Biochemistry</span>
+<span class="tc">│</span>
+<span class="ts">├── A. Biochemistry Foundations</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A1. Definition &amp; Scope</span>
+<span class="tl">│   │   ├── Biochemistry = study of structure, composition, and chemical reactions of living-system components</span>
+<span class="tl">│   │   └── Organic chemistry = study of carbon &amp; hydrogen compounds and their derivatives (foundation of biochem)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A2. Why Study Biochemistry</span>
+<span class="tl">│   │   ├── Fundamental understanding of life</span>
+<span class="tl">│   │   ├── Understand medicine, health, and nutrition</span>
+<span class="tl">│   │   ├── Molecular understanding of diseases: diabetes · sickle cell anemia · cystic fibrosis</span>
+<span class="tl">│   │   ├── Next frontier: AIDS · cancer · Alzheimer's Disease</span>
+<span class="tl">│   │   └── Biotechnology — application of biological cells/components/properties to industrial/technical operations</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── A3. Three Major Study Areas</span>
+<span class="tl">│       ├── Structural &amp; Functional Biochemistry — chemical structures and 3D arrangements of molecules</span>
+<span class="tl">│       ├── Informational Biochemistry — language for storing &amp; transmitting biological data (flow of genetic info)</span>
+<span class="tl">│       └── Bioenergetics — flow of energy in living organisms; transferred between processes; energy from food</span>
+<span class="tc">│</span>
+<span class="ts">├── B. Attributes of Life</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B1. Defining Life</span>
+<span class="tl">│   │   ├── Life = distinguishes entities with biological processes from inanimate matter</span>
+<span class="tl">│   │   ├── Death = biological processes have ceased</span>
+<span class="tl">│   │   ├── Inanimate = never had biological processes</span>
+<span class="tl">│   │   └── 7 shared attributes: order · sensitivity · reproduction · growth &amp; development · regulation · homeostasis · energy processing</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B2. Attribute 1 — Organization / Order</span>
+<span class="tl">│   │   ├── Organisms = highly organized structures of one or more cells</span>
+<span class="tl">│   │   ├── Single-celled organisms: atom → molecule → organelle</span>
+<span class="tl">│   │   └── Multicellular hierarchy: atom → molecule → organelle → cell → tissue → organ → organ system → organism</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B3. Attribute 2 — Metabolism: Regulation</span>
+<span class="tl">│   │   ├── Multiple regulatory mechanisms coordinate internal functions</span>
+<span class="tl">│   │   ├── Functions regulated: nutrient transport · blood flow</span>
+<span class="tl">│   │   └── Organs (tissue groups) carry O₂ · remove waste · deliver nutrients · cool body</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B4. Attribute 2 — Metabolism: Homeostasis</span>
+<span class="tl">│   │   ├── Homeostasis = ability to maintain constant internal conditions</span>
+<span class="tl">│   │   ├── Required conditions: proper temperature · pH · chemical concentrations</span>
+<span class="tl">│   │   ├── Thermoregulation = body temperature regulation mechanism</span>
+<span class="tl">│   │   └── Example: blood becomes acidic (H⁺ ↑) → respiratory rate increases</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B5. Attribute 2 — Metabolism: Energy Processing</span>
+<span class="tl">│   │   ├── All organisms require an energy source for metabolic activity</span>
+<span class="tl">│   │   ├── Photosynthesis: sunlight → chemical energy stored in food (producers)</span>
+<span class="tl">│   │   └── Cellular respiration: chemical energy in food → usable energy (all organisms)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B6. Attribute 3 — Irritability (Sensitivity / Response to Stimuli)</span>
+<span class="tl">│   │   ├── Organisms respond to diverse stimuli</span>
+<span class="tl">│   │   └── Examples: plants bending toward light · climbing fences · responding to touch</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B7. Attribute 4 — Growth and Development</span>
+<span class="tl">│   │   ├── Growth and development are gene-directed</span>
+<span class="tl">│   │   └── Genes ensure offspring exhibit same characteristics as parents</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B8. Attribute 5 — Reproduction</span>
+<span class="tl">│   │   ├── Single-celled: duplicate DNA → cell divides → 2 new cells</span>
+<span class="tl">│   │   ├── Multicellular: specialized germline cells form new individuals</span>
+<span class="tl">│   │   └── Genes (DNA) passed to offspring → ensure same species + similar characteristics</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B9. Attribute 6 — Adaptation</span>
+<span class="tl">│   │   ├── Process by which a species becomes fitted to its environment</span>
+<span class="tl">│   │   ├── Result of natural selection acting on heritable variation over generations</span>
+<span class="tl">│   │   └── Manifests in: structure · physiology · genetics · locomotion · defense · reproduction</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── B10. Attribute 7 — Variation</span>
+<span class="tl">│       ├── Any difference between cells, organisms, or groups of the same species</span>
+<span class="tl">│       ├── Genotypic variation — caused by genetic (DNA-level) differences</span>
+<span class="tl">│       ├── Phenotypic variation — caused by environmental effects on gene expression</span>
+<span class="tl">│       └── Expressed in: appearance · metabolism · fertility · reproduction · behavior · mental ability</span>
+<span class="tc">│</span>
+<span class="ts">├── C. Cell Biology</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C1. The Cell</span>
+<span class="tl">│   │   ├── Cell = basic unit of life</span>
+<span class="tl">│   │   ├── Cell organelles = specialized cell parts with distinct functions</span>
+<span class="tl">│   │   ├── Eukaryotic cell — has true nucleus + membrane-bound organelles (animal &amp; plant)</span>
+<span class="tl">│   │   └── Prokaryotic cell — no true nucleus; DNA floats in cytoplasm (bacteria)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C2. Cell Membrane</span>
+<span class="tl">│   │   ├── Present in both plant and animal cells</span>
+<span class="tl">│   │   ├── Composed of: lipid bilayer + proteins</span>
+<span class="tl">│   │   ├── Lipid bilayer — mainly hydrocarbons; generally nonpolar; only nonpolar + small molecules can penetrate</span>
+<span class="tl">│   │   ├── Proteins — serve as channels (e.g., aquaporin for H₂O)</span>
+<span class="tl">│   │   ├── Function 1 — provides shape</span>
+<span class="tl">│   │   ├── Function 2 — protects inner organelles (selectively permeable membrane)</span>
+<span class="tl">│   │   └── Function 3 — regulates molecule entry; only certain materials allowed</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C3. Cytoplasm</span>
+<span class="tl">│   │   ├── Jelly-like substance: water + dissolved nutrients + waste products</span>
+<span class="tl">│   │   ├── Where all other organelles are placed/suspended</span>
+<span class="tl">│   │   └── Responsible for metabolic activity — e.g., glycolysis occurs here</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C4. Endoplasmic Reticulum (ER)</span>
+<span class="tl">│   │   ├── Forms the skeletal framework of the cell</span>
+<span class="tl">│   │   ├── Involved in detoxification and production of lipids &amp; proteins</span>
+<span class="tl">│   │   ├── Rough ER — has ribosomes; site of protein synthesis</span>
+<span class="tl">│   │   └── Smooth ER — no ribosomes; production of lipids</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C5. Golgi Apparatus (Golgi Body)</span>
+<span class="tl">│   │   ├── Membrane-bound, sac-like structure in cytoplasm of eukaryotic cells</span>
+<span class="tl">│   │   ├── Involved in intracellular transport</span>
+<span class="tl">│   │   └── Packages biomolecules via vesicles for shipping</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C6. Mitochondria</span>
+<span class="tl">│   │   ├── Main site of cellular respiration</span>
+<span class="tl">│   │   └── Stores energy in the form of ATP (adenosine triphosphate)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C7. Chloroplast (plant only)</span>
+<span class="tl">│   │   ├── Present only in plant cells</span>
+<span class="tl">│   │   ├── Contains green pigment chlorophyll</span>
+<span class="tl">│   │   └── Site of photosynthesis</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C8. Centrosome (animal only)</span>
+<span class="tl">│   │   ├── Found only in animal cells</span>
+<span class="tl">│   │   ├── Contains centrioles</span>
+<span class="tl">│   │   └── Responsible for organizing microtubules and directing cell division</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C9. Nucleus, Ribosomes, Peroxisome, Vacuoles, Plastids</span>
+<span class="tl">│   │   ├── Nucleus — largest double-membrane organelle; contains DNA; controls cell activity + heredity</span>
+<span class="tl">│   │   ├── Ribosomes — non-membrane organelles; free in cytoplasm or on rough ER; site of protein synthesis</span>
+<span class="tl">│   │   ├── Peroxisome — membrane-bound; metabolizes lipids; breaks down long-chain fatty acids</span>
+<span class="tl">│   │   ├── Vacuoles — membrane-bound, fluid-filled; shape/rigidity (plants); digestion · excretion · storage</span>
+<span class="tl">│   │   └── Plastids (plant, double-membrane) — 3 types:</span>
+<span class="tl">│   │       ├── Leucoplast — colorless</span>
+<span class="tl">│   │       ├── Chromoplast — blue, red, yellow pigments</span>
+<span class="tl">│   │       └── Chloroplast — green; photosynthesis</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── C10. Prokaryote vs. Eukaryote Comparison</span>
+<span class="tl">│       ├── Nucleus: Prokaryote = absent (DNA not separated) · Eukaryote = present</span>
+<span class="tl">│       ├── Cell membrane: both present</span>
+<span class="tl">│       ├── Mitochondria: Prokaryote = none (oxidation on plasma membrane) · Eukaryote = present</span>
+<span class="tl">│       ├── Endoplasmic reticulum: Prokaryote = none · Eukaryote = present</span>
+<span class="tl">│       ├── Ribosomes: both present</span>
+<span class="tl">│       └── Chloroplasts: Prokaryote = none (photosynthesis in chromatophores if applicable) · Eukaryote = green plants only</span>
+<span class="tc">│</span>
+<span class="ts">└── D. Biomolecules</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── D1. Definition</span>
+<span class="tl">    │   ├── Biomolecules = molecules in organisms essential to biological processes</span>
+<span class="tl">    │   └── Processes: cell division · morphogenesis · development</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── D2. Functional Groups of Biochemical Importance</span>
+<span class="tl">    │   ├── Each biomolecule class has a characteristic functional group determining its reactions</span>
+<span class="tl">    │   ├── Alkenes — C=C — Double bond</span>
+<span class="tl">    │   ├── Alcohols — —OH — Hydroxyl group</span>
+<span class="tl">    │   ├── Ethers — —O— — Ether group</span>
+<span class="tl">    │   ├── Amines — —N&lt; — Amino group</span>
+<span class="tl">    │   ├── Thiols — —SH — Sulfhydryl group</span>
+<span class="tl">    │   ├── Aldehydes — —C(=O)H — Carbonyl group</span>
+<span class="tl">    │   ├── Ketones — R—C(=O)—R — Carbonyl group</span>
+<span class="tl">    │   ├── Carboxylic acids — —COOH — Carboxyl group</span>
+<span class="tl">    │   ├── Esters — —COOR — Ester group</span>
+<span class="tl">    │   ├── Amides — —CO—N&lt; — Amide group</span>
+<span class="tl">    │   ├── Phosphoric acid esters — R—O—P(OH)₂ — Phosphoric ester group (biomolecules only)</span>
+<span class="tl">    │   └── Phosphoric acid anhydrides — —P—O—P— — Phosphoric anhydride group (ATP / ADP)</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── D3. Proteins</span>
+<span class="tl">    │   ├── Macromolecules formed from amino acids (biopolymers)</span>
+<span class="tl">    │   ├── Monomer unit = amino acid</span>
+<span class="tl">    │   ├── Structure: N-terminus (amino end) → chain of AAs → C-terminus (carboxyl end)</span>
+<span class="tl">    │   └── Functions: structural support · enzymes · carriers · hormones</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── D4. Carbohydrates</span>
+<span class="tl">    │   ├── Carbon compounds containing large quantities of hydroxyl groups (—OH)</span>
+<span class="tl">    │   ├── Most abundant biomolecule on Earth</span>
+<span class="tl">    │   ├── Monomer unit = monosaccharides (e.g., glucose)</span>
+<span class="tl">    │   └── Primary function = energy provision; glucose → ATP via cellular respiration</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── D5. Nucleic Acids</span>
+<span class="tl">    │   ├── Chains of nucleotides (monomer unit = nucleotide)</span>
+<span class="tl">    │   ├── Store and transmit genetic information (physical/chemical characteristics)</span>
+<span class="tl">    │   ├── Found in nucleus and cytoplasm</span>
+<span class="tl">    │   ├── DNA (deoxyribonucleic acid) — stores genetic information</span>
+<span class="tl">    │   └── RNA (ribonucleic acid) — transmits genetic info for protein synthesis</span>
+<span class="tc">    │</span>
+<span class="tb">    └── D6. Lipids</span>
+<span class="tl">        ├── NOT biopolymers — no repeating monomer unit</span>
+<span class="tl">        ├── Defined by: low solubility in water · high solubility in nonpolar solvents</span>
+<span class="tl">        ├── Heterogeneous group — diverse structures</span>
+<span class="tl">        ├── Includes: fats · oils · steroids · waxes · fatty acids</span>
+<span class="tl">        └── Fatty acids = key subtype; varied physical properties based on structure</span></div>
+
+</div><!-- end doc-body -->
+
+<!-- ── FOOTER ── -->
+<div class="doc-footer">
+  <span class="footer-left">tree · structure · module 1/1 · LEC_1_Intro</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz"   onclick="quizQuick()">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-recall" onclick="recallQuick()">
+      <span class="footer-dot" style="background:var(--cyan)"></span>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="exportMd()">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div><!-- end doc-wrap -->
+
+<script>
+/* synaptix-runtime v1.0 */
+function sendPrompt(text){
+  if(window.parent && window.parent.postMessage){
+    window.parent.postMessage({type:'user_message',message:text},'*');
+  }
+}
+function quizQuick()  { sendPrompt('/quiz mc(10) hard'); }
+function recallQuick(){ sendPrompt('/recall term(10) hard'); }
+function exportMd()   { sendPrompt('/export -md'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Water as Solvent — Tree Reviewer</title>
+<style>
+/* synaptix-runtime v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#0e0e11;--bg-surface:#16161a;--bg-elevated:#1c1c21;--bg-section:#1a1a1f;
+  --code-bg:#0c0c0f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;
+  --yellow:#f4d03f;--purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--sky-dim:rgba(93,184,242,0.10);
+  --text-primary:#e8e8ee;--text-secondary:#8b8b9a;--text-muted:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--sans);font-size:13px;line-height:1.8;}
+.doc-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;}
+
+.doc-header{padding:22px 26px 16px;border-bottom:1px solid var(--border);background:var(--bg-surface);}
+.badges{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.badge-type{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,0.25)}
+.badge-mod{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,0.25)}
+.doc-title{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.doc-subtitle{font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-top:4px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--border);}
+.stat-val{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text-primary)}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-top:1px}
+
+.doc-body{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+
+.module-label{display:flex;align-items:center;gap:10px}
+.module-num{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;}
+.module-rule{flex:1;height:1px;background:linear-gradient(to right,rgba(244,118,42,0.25),transparent);}
+.module-title{font-size:17px;font-weight:600;margin-bottom:10px}
+
+.tree-block{
+  background:var(--code-bg);border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:20px 24px;
+  font-family:var(--mono);font-size:12px;line-height:1.75;
+  overflow-x:auto;white-space:pre;
+}
+.tm{color:var(--orange);font-weight:600}
+.ts{color:var(--sky);font-weight:500}
+.tb{color:var(--text-secondary)}
+.tl{color:var(--cyan)}
+.tc{color:var(--text-muted)}
+.tg{color:var(--green)}
+.tp{color:var(--purple)}
+.ty{color:var(--yellow)}
+
+.doc-footer{padding:12px 26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-surface);flex-wrap:wrap;gap:10px;}
+.footer-left{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.footer-btns{display:flex;gap:10px;}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:0.03em;transition:all 0.15s;}
+.footer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-quiz{color:var(--orange);border-color:rgba(244,118,42,0.35);background:var(--orange-dim)}
+.btn-recall{color:var(--cyan);border-color:rgba(78,205,196,0.35);background:var(--cyan-dim)}
+.btn-export{color:var(--salmon);border-color:rgba(240,128,128,0.35);background:var(--salmon-dim)}
+.btn-quiz:hover{background:rgba(244,118,42,0.18)}
+.btn-recall:hover{background:rgba(78,205,196,0.15)}
+.btn-export:hover{background:rgba(240,128,128,0.15)}
+
+@media(max-width:600px){
+  .doc-header,.doc-body{padding-left:16px;padding-right:16px}
+  .doc-footer{padding:12px 16px}
+  .tree-block{font-size:11px;padding:14px 16px}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-type">Tree · Structure</span>
+    <span class="badge badge-mod">Module 2 of 2</span>
+  </div>
+  <div class="doc-title">Water as Solvent</div>
+  <div class="doc-subtitle">Biochemistry · LEC_2_Water_as_Solvent · Synaptix V2.2</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">6</div><div class="stat-lbl">Sections</div></div>
+    <div class="stat-item"><div class="stat-val">18</div><div class="stat-lbl">Subsections</div></div>
+    <div class="stat-item"><div class="stat-val">1</div><div class="stat-lbl">Module</div></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+  <div class="module-label">
+    <span class="module-num">Module 2</span>
+    <div class="module-rule"></div>
+  </div>
+  <div class="module-title">Water as Solvent</div>
+
+  <div class="tree-block"><span class="tm">Module 2 — Water as Solvent</span>
+<span class="tc">│</span>
+<span class="ts">├── A. Water and Polarity</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A1. Water as the Medium for Life</span>
+<span class="tl">│   │   ├── Organisms contain 70–90% water</span>
+<span class="tl">│   │   ├── All chemical reactions occur in aqueous medium</span>
+<span class="tl">│   │   └── Water determines structure &amp; function of proteins, nucleic acids, membranes</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A2. Polarity and Electronegativity</span>
+<span class="tl">│   │   ├── Polarity = separation of electric charge → electric dipole moment</span>
+<span class="tl">│   │   ├── Electronegativity = atom's tendency to attract bonding electrons</span>
+<span class="tl">│   │   ├── Trend: increases up a group and right across a period</span>
+<span class="tl">│   │   └── Fluorine (F) = most electronegative element</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── A3. Polar vs. Nonpolar Molecules</span>
+<span class="tl">│   │   ├── Polar = uneven electron distribution → net dipole moment</span>
+<span class="tl">│   │   │   ├── Examples: H₂O (O more electronegative than H), NH₃ (N more than H)</span>
+<span class="tl">│   │   │   └── Lecture: Water = polar; ethane (C₂H₆) = nonpolar</span>
+<span class="tl">│   │   ├── Nonpolar = equal electron sharing or dipole cancellation</span>
+<span class="tl">│   │   │   ├── O₂ — same atoms, same electronegativity</span>
+<span class="tl">│   │   │   ├── CO₂ — polar bonds but linear symmetry cancels dipoles</span>
+<span class="tl">│   │   │   └── CH₄ (methane) — tetrahedral symmetry → symmetrical electron density</span>
+<span class="tl">│   │   └── Amphipathic molecule = has BOTH polar and nonpolar parts</span>
+<span class="tl">│   │       └── Example: Lauric acid (polar carboxyl head + nonpolar hydrocarbon tail)</span>
+<span class="tc">│</span>
+<span class="ts">├── B. Intermolecular Forces of Attraction</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B1. Intra- vs. Intermolecular Forces</span>
+<span class="tl">│   │   ├── Intramolecular = hold atoms within a molecule = chemical bonds</span>
+<span class="tl">│   │   │   └── Types: ionic · covalent · metallic</span>
+<span class="tl">│   │   └── Intermolecular = attractive forces between molecules or ions</span>
+<span class="tl">│   │       └── Types: H-bonding · dipole-dipole · London dispersion</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── B2. Ion Interactions (involve ions)</span>
+<span class="tl">│   │   ├── Ion-ion interaction</span>
+<span class="tl">│   │   │   ├── Attraction between two ions of opposite charges</span>
+<span class="tl">│   │   │   └── Example: Na⁺(aq) and CH₃COO⁻(aq)</span>
+<span class="tl">│   │   └── Ion-dipole interaction</span>
+<span class="tl">│   │       ├── Attraction between an ion and a polar molecule</span>
+<span class="tl">│   │       ├── Example: Na⁺ and H₂O (δ⁻ O faces cation)</span>
+<span class="tl">│   │       ├── Example: Cl⁻ and H₂O (δ⁺ H faces anion)</span>
+<span class="tl">│   │       └── Explains why ionic salts dissolve in water (hydration shells)</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── B3. Van der Waals Forces (no ions, molecules only)</span>
+<span class="tl">│       ├── Dipole-dipole interaction</span>
+<span class="tl">│       │   ├── Attractive forces between polar molecules</span>
+<span class="tl">│       │   └── Example: H₂S</span>
+<span class="tl">│       └── Hydrogen bonding (stronger — special dipole-dipole)</span>
+<span class="tl">│           ├── Electrostatic attraction between molecule with O/F/N and H of neighbor</span>
+<span class="tl">│           ├── Electronegative elements involved: O · F · N</span>
+<span class="tl">│           ├── Examples: water · HF · ammonia (NH₃)</span>
+<span class="tl">│           └── Lecture: H-bonding is STRONGER than dipole-dipole</span>
+<span class="tc">│</span>
+<span class="ts">├── C. Structure of Water &amp; Hydrogen Bonding</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C1. Molecular Geometry of Water</span>
+<span class="tl">│   │   ├── 4 electron pairs on 4 sp³ orbitals → distorted tetrahedron</span>
+<span class="tl">│   │   ├── 2 pairs form covalent bonds (O–H links)</span>
+<span class="tl">│   │   ├── 2 pairs remain nonbonding (lone pairs)</span>
+<span class="tl">│   │   ├── H–O–H bond angle = 104.5° (lone pair repulsion compresses from 109.5°)</span>
+<span class="tl">│   │   ├── O–H covalent bond length = 0.0965 nm</span>
+<span class="tl">│   │   ├── H-bond length = 0.177 nm (longer than covalent bond)</span>
+<span class="tl">│   │   ├── O = δ⁻ · H = δ⁺ → net dipole moment</span>
+<span class="tl">│   │   └── O's electronegativity induces the dipole → water is polar</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── C2. Water as H-Bond Donor and Acceptor</span>
+<span class="tl">│   │   ├── Donor: H atoms (bonded to electronegative O) form H-bonds with acceptors</span>
+<span class="tl">│   │   ├── Acceptor: lone pairs on O accept H-bonds from neighboring H donors</span>
+<span class="tl">│   │   ├── Each water molecule can form up to 4 H-bonds (2 donated + 2 accepted)</span>
+<span class="tl">│   │   └── Source of water's unique physical and chemical properties</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── C3. Biological Importance of Hydrogen Bonds</span>
+<span class="tl">│       ├── Source of water's unique properties</span>
+<span class="tl">│       ├── Protein structure and function (α-helix, β-sheet)</span>
+<span class="tl">│       ├── DNA structure and function (base pairing: G≡C, A=T)</span>
+<span class="tl">│       ├── Polysaccharide structure</span>
+<span class="tl">│       ├── Binding of substrates to enzymes</span>
+<span class="tl">│       ├── Binding of hormones to receptors</span>
+<span class="tl">│       └── Matching of mRNA and tRNA (translation)</span>
+<span class="tc">│</span>
+<span class="ts">├── D. Water as Solvent</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── D1. Hydrophilic vs. Hydrophobic Substances</span>
+<span class="tl">│   │   ├── Water = good solvent for charged &amp; polar substances (hydrophilic)</span>
+<span class="tl">│   │   │   ├── Amino acids and peptides</span>
+<span class="tl">│   │   │   ├── Small alcohols</span>
+<span class="tl">│   │   │   └── Carbohydrates</span>
+<span class="tl">│   │   └── Water = poor solvent for nonpolar substances (hydrophobic)</span>
+<span class="tl">│   │       ├── Nonpolar gases (e.g., diatomic gases)</span>
+<span class="tl">│   │       ├── Aromatic moieties</span>
+<span class="tl">│   │       └── Aliphatic (hydrocarbon) chains</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── D2. Hydrophobic Effect</span>
+<span class="tl">│       ├── Association or folding of nonpolar molecules in aqueous solution</span>
+<span class="tl">│       ├── Nonpolar regions cluster together to minimize water contact</span>
+<span class="tl">│       ├── One of the main drivers of protein folding</span>
+<span class="tl">│       │   ├── Hydrophobic residues fold inward (away from water)</span>
+<span class="tl">│       │   └── Hydrophilic residues face outward (toward water)</span>
+<span class="tl">│       └── Lecture: isolated hydrophobic region has no physiological function</span>
+<span class="tc">│</span>
+<span class="ts">├── E. Acids, Bases, and pH</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── E1. Brønsted-Lowry Definitions</span>
+<span class="tl">│   │   ├── Acid = proton (H⁺) donor</span>
+<span class="tl">│   │   ├── Base = proton (H⁺) acceptor</span>
+<span class="tl">│   │   ├── Conjugate base = acid after losing H⁺ (A⁻ from HA)</span>
+<span class="tl">│   │   ├── Conjugate acid = base after gaining H⁺</span>
+<span class="tl">│   │   └── Reaction: HA + H₂O ⇌ H₃O⁺ + A⁻</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── E2. Acid Strength: Ka and pKa</span>
+<span class="tl">│   │   ├── Acid strength = tendency to dissociate into H⁺</span>
+<span class="tl">│   │   ├── Ka (acid dissociation constant) = [H⁺][A⁻] / [HA]</span>
+<span class="tl">│   │   ├── pKa = −log Ka</span>
+<span class="tl">│   │   ├── Ka ↑ → acid strength ↑ (more dissociation)</span>
+<span class="tl">│   │   ├── pKa ↓ → acid strength ↑ (inverse of Ka)</span>
+<span class="tl">│   │   └── Lecture: Ka ↑ acidity ↑ · pKa ↓ acidity ↑</span>
+<span class="tc">│   │</span>
+<span class="tb">│   ├── E3. pH Scale</span>
+<span class="tl">│   │   ├── pH = −log [H⁺]</span>
+<span class="tl">│   │   ├── pOH = −log [OH⁻]</span>
+<span class="tl">│   │   ├── pH + pOH = 14 at 25°C (Kw = 10⁻¹⁴)</span>
+<span class="tl">│   │   ├── Neutral: pH = 7 ([H⁺] = [OH⁻] = 10⁻⁷ M)</span>
+<span class="tl">│   │   ├── Acidic: pH &lt; 7 · Basic (alkaline): pH &gt; 7</span>
+<span class="tl">│   │   ├── Worked Problem 1: [H⁺] = 1.2 × 10⁻³ M → pH = −log(1.2 × 10⁻³) = 2.92 (stomach acid)</span>
+<span class="tl">│   │   ├── Worked Problem 2: pH 7.3 (blood) → [H⁺] = 10⁻⁷·³ = 5.01 × 10⁻⁸ M</span>
+<span class="tl">│   │   └── Worked Problem 3: Ba(OH)₂ 0.0095 M → [OH⁻] = 0.019 M → pOH = 1.72 → pH = 12.28</span>
+<span class="tc">│   │</span>
+<span class="tb">│   └── E4. Henderson-Hasselbalch Equation</span>
+<span class="tl">│       ├── Derived from Ka expression</span>
+<span class="tl">│       ├── pH = pKa + log ([A⁻] / [HA])</span>
+<span class="tl">│       ├── Moles form: pH = pKa + log (mol A⁻ / mol HA)  — volume cancels</span>
+<span class="tl">│       ├── When pH = pKa → [A⁻] = [HA] → half-equivalence point → max buffer capacity</span>
+<span class="tl">│       └── Solving tip: log₁₀ x = y → 10ʸ = x (lecture annotation)</span>
+<span class="tc">│</span>
+<span class="ts">└── F. Buffers</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── F1. Buffer Definition and Mechanism</span>
+<span class="tl">    │   ├── Buffer = weak acid (or weak base) + its salt (conjugate)</span>
+<span class="tl">    │   ├── Resists pH changes upon addition of small acid or base amounts</span>
+<span class="tl">    │   ├── Examples:</span>
+<span class="tl">    │   │   ├── Acetic acid (CH₃COOH) + sodium acetate (CH₃COONa) — weak acid buffer</span>
+<span class="tl">    │   │   └── Ammonia (NH₃) + ammonium chloride (NH₄Cl) — weak base buffer</span>
+<span class="tl">    │   ├── Add strong acid (HCl): H⁺ + A⁻ → HA (conjugate base neutralizes H⁺)</span>
+<span class="tl">    │   └── Add strong base (NaOH): OH⁻ + HA → A⁻ + H₂O (weak acid neutralizes OH⁻)</span>
+<span class="tc">    │</span>
+<span class="tb">    ├── F2. Buffer Calculations</span>
+<span class="tl">    │   ├── Use Henderson-Hasselbalch: pH = pKa + log (mol A⁻ / mol HA)</span>
+<span class="tl">    │   ├── Worked Problem 1 (find mol conjugate base needed):</span>
+<span class="tl">    │   │   ├── Target pH 5.27 · pKa 4.75 · 10.0 mmol CH₃COOH</span>
+<span class="tl">    │   │   └── Answer: 10⁰·⁵² × 10.0 mmol = 33.11 mmol CH₃COO⁻Na⁺</span>
+<span class="tl">    │   └── Worked Problem 2 (A⁻/HA ratio — Aspirin pKa 3.4):</span>
+<span class="tl">    │       ├── Blood pH 7.4 → [A⁻]/[HA] = 10⁴ → 10,000 A⁻ per 1 HA</span>
+<span class="tl">    │       └── Stomach pH 1.4 → [A⁻]/[HA] = 10⁻² → 1 A⁻ per 100 HA</span>
+<span class="tc">    │</span>
+<span class="tb">    └── F3. Biological Buffer Systems</span>
+<span class="tl">        ├── Bicarbonate Buffer (blood — extracellular)</span>
+<span class="tl">        │   ├── Components: H₂CO₃ (carbonic acid) / HCO₃⁻ (bicarbonate ion)</span>
+<span class="tl">        │   ├── Acidic: H⁺ + HCO₃⁻ ⇌ H₂CO₃ ⇌ H₂O + CO₂ (expelled by lungs)</span>
+<span class="tl">        │   ├── Basic: OH⁻ + H₂CO₃ ⇌ HCO₃⁻ + H₂O (HCO₃⁻ excreted in urine via kidneys)</span>
+<span class="tl">        │   └── Two-organ system: lungs (CO₂) + kidneys (HCO₃⁻)</span>
+<span class="tl">        └── Phosphate Buffer (intracellular — inside all cells)</span>
+<span class="tl">            ├── Components: H₂PO₄⁻ / HPO₄²⁻</span>
+<span class="tl">            ├── Acidic: H⁺ + HPO₄²⁻ ⇌ H₂PO₄⁻</span>
+<span class="tl">            ├── Basic: OH⁻ + H₂PO₄⁻ ⇌ HPO₄²⁻ + H₂O</span>
+<span class="tl">            └── Present in the internal environment of ALL cells</span></div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="footer-left">tree · structure · module 2/2 · LEC_2_Water_as_Solvent</span>
+  <div class="footer-btns">
+    <button class="footer-btn btn-quiz" onclick="sendPrompt('/quiz mc(10) hard')">
+      <span class="footer-dot" style="background:var(--orange)"></span>Quick Quiz
+    </button>
+    <button class="footer-btn btn-recall" onclick="sendPrompt('/recall term(10) hard')">
+      <span class="footer-dot" style="background:var(--cyan)"></span>Recall Cards
+    </button>
+    <button class="footer-btn btn-export" onclick="sendPrompt('/export -md')">
+      <span class="footer-dot" style="background:var(--salmon)"></span>Export MD
+    </button>
+  </div>
+</div>
+
+</div>
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+</script>
+</body>
+</html>
