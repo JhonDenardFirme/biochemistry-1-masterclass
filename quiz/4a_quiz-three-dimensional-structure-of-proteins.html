@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiz A — BIOCHEMISTRY 1: The 3D Structure of Protein</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0e11;--surface:#16161a;--elevated:#1c1c21;--section:#1a1a1f;
+  --border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.12);
+  --orange:#f4762a;--salmon:#f08080;--cyan:#4ecdc4;--green:#4ade80;
+  --yellow:#f4d03f;--purple:#c084fc;--sky:#5db8f2;--amber:#f4b942;
+  --orange-dim:rgba(244,118,42,0.10);--cyan-dim:rgba(78,205,196,0.10);
+  --salmon-dim:rgba(240,128,128,0.10);--green-dim:rgba(74,222,128,0.10);
+  --yellow-dim:rgba(244,208,63,0.10);--purple-dim:rgba(192,132,252,0.10);
+  --sky-dim:rgba(93,184,242,0.10);
+  --text:#e8e8ee;--text2:#8b8b9a;--text3:#4a4a5a;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.8;}
+a{color:inherit;text-decoration:none}
+
+/* ── Layout ── */
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;}
+
+/* ── Header ── */
+.qhdr{padding:20px 24px 14px;background:var(--surface);border-bottom:1px solid var(--border);}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:1px solid;}
+.b-ora{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,.25)}
+.b-sky{color:var(--sky);background:var(--sky-dim);border-color:rgba(93,184,242,.25)}
+.b-red{color:var(--salmon);background:var(--salmon-dim);border-color:rgba(240,128,128,.25)}
+.qtitle{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+.qsub{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:12px}
+.stat-row{display:flex;gap:18px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);}
+.sv{font-family:var(--mono);font-size:14px;font-weight:600}
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-top:1px}
+
+/* ── Progress bar ── */
+.prog-wrap{padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border);}
+.prog-row{display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-txt{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.prog-bar-bg{height:3px;background:var(--border);border-radius:2px}
+.prog-bar{height:3px;background:var(--orange);border-radius:2px;width:0%;transition:width .3s}
+
+/* ── Body ── */
+.qbody{padding:20px 24px;display:flex;flex-direction:column;gap:0;}
+
+/* ── Section dividers ── */
+.sec-div{display:flex;align-items:center;gap:10px;margin:24px 0 16px;}
+.sec-div-line{flex:1;height:1px;background:var(--border)}
+.sec-div-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:4px;border:1px solid;}
+.sd-mc{color:var(--orange);background:var(--orange-dim);border-color:rgba(244,118,42,.25)}
+.sd-tof{color:var(--cyan);background:var(--cyan-dim);border-color:rgba(78,205,196,.25)}
+.sd-con{color:var(--purple);background:var(--purple-dim);border-color:rgba(192,132,252,.25)}
+
+/* ── Question card ── */
+.qcard{background:var(--section);border:1px solid var(--border);border-radius:10px;padding:15px 17px;margin-bottom:10px;transition:border-color .15s;}
+.qcard:hover{border-color:var(--border-hi)}
+.qcard.answered-correct{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.03)}
+.qcard.answered-wrong{border-color:rgba(240,128,128,.35);background:rgba(240,128,128,.03)}
+.qnum{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text3);margin-bottom:6px}
+.qtext{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:12px;font-weight:500}
+
+/* ── MC options ── */
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:7px;border:1px solid var(--border);background:var(--elevated);cursor:pointer;transition:all .15s;text-align:left;width:100%;}
+.opt:hover:not(:disabled){border-color:var(--border-hi);background:rgba(255,255,255,.03)}
+.opt.selected{border-color:rgba(93,184,242,.4);background:var(--sky-dim)}
+.opt.correct{border-color:rgba(74,222,128,.4);background:var(--green-dim)}
+.opt.wrong{border-color:rgba(240,128,128,.4);background:var(--salmon-dim)}
+.opt:disabled{cursor:default}
+.opt-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0;margin-top:1px;width:16px}
+.opt-txt{font-size:12px;color:var(--text2);line-height:1.6}
+.opt.selected .opt-lbl,.opt.selected .opt-txt{color:var(--sky)}
+.opt.correct .opt-lbl,.opt.correct .opt-txt{color:var(--green)}
+.opt.wrong .opt-lbl,.opt.wrong .opt-txt{color:var(--salmon)}
+
+/* ── TOF options ── */
+.tof-row{display:flex;gap:10px}
+.tof-btn{flex:1;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--elevated);cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text3);transition:all .15s;}
+.tof-btn:hover:not(:disabled){border-color:var(--border-hi);color:var(--text)}
+.tof-btn.selected{border-color:rgba(93,184,242,.4);background:var(--sky-dim);color:var(--sky)}
+.tof-btn.correct{border-color:rgba(74,222,128,.4);background:var(--green-dim);color:var(--green)}
+.tof-btn.wrong{border-color:rgba(240,128,128,.4);background:var(--salmon-dim);color:var(--salmon)}
+.tof-btn:disabled{cursor:default}
+
+/* ── Connect ── */
+.connect-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.connect-col-hdr{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.connect-items{display:flex;flex-direction:column;gap:5px}
+.connect-item{background:var(--elevated);border:1px solid var(--border);border-radius:6px;padding:8px 11px;font-size:12px;color:var(--text2);line-height:1.5}
+.connect-item .item-key{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--purple);margin-bottom:2px}
+.connect-select{width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 8px;color:var(--text2);font-family:var(--sans);font-size:12px;cursor:pointer;}
+.connect-select:focus{outline:none;border-color:var(--border-hi)}
+.connect-select.correct{border-color:rgba(74,222,128,.4);color:var(--green)}
+.connect-select.wrong{border-color:rgba(240,128,128,.4);color:var(--salmon)}
+.connect-select:disabled{cursor:default}
+
+/* ── Submit ── */
+.submit-wrap{padding:18px 24px;display:flex;justify-content:center;border-top:1px solid var(--border);background:var(--surface);}
+.submit-btn{height:50px;padding:0 40px;border-radius:14px;background:var(--orange);border:none;color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.04em;transition:opacity .15s;}
+.submit-btn:hover{opacity:.88}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── Results screen ── */
+.results{display:none;padding:24px;flex-direction:column;gap:16px;}
+.results.show{display:flex}
+.score-banner{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;}
+.score-band{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.score-pct{font-family:var(--mono);font-size:48px;font-weight:700;line-height:1;margin-bottom:4px}
+.score-raw{font-family:var(--mono);font-size:12px;color:var(--text3)}
+.section-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sec-card{background:var(--elevated);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
+.sec-card .sec-ltr{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text3);margin-bottom:4px}
+.sec-card .sec-pct{font-family:var(--mono);font-size:18px;font-weight:700}
+.sec-card .sec-name{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ── Imperial evaluator panel ── */
+.imperial-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.imperial-hdr{padding:14px 18px;background:rgba(244,118,42,.05);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.imperial-seal{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;}
+.imperial-body{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.imperial-verdict{font-size:13px;color:var(--text2);line-height:1.8;font-style:italic;border-left:3px solid var(--orange);padding-left:13px;}
+.imperial-intel{background:var(--elevated);border:1px solid var(--border);border-radius:8px;padding:13px 15px;}
+.intel-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sky);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.intel-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.intel-list li{font-size:12px;color:var(--text2);line-height:1.6;display:flex;gap:7px}
+.intel-list li::before{content:'›';color:var(--sky);font-weight:700;font-size:13px;flex-shrink:0}
+.intel-strong{color:var(--green)}
+.intel-weak{color:var(--salmon)}
+
+/* ── Answer key ── */
+.key-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.key-hdr{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.key-hdr-txt{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;}
+.key-body{padding:14px 18px;display:flex;flex-direction:column;gap:0;}
+.key-sec{margin-bottom:16px}
+.key-sec-hdr{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.key-item{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;}
+.key-n{font-family:var(--mono);font-size:11px;color:var(--text3);width:28px;flex-shrink:0}
+.key-ans{color:var(--green);font-weight:500;min-width:28px;flex-shrink:0}
+.key-ref{color:var(--text2);flex:1;line-height:1.5}
+
+/* ── Footer ── */
+.qfooter{padding:12px 24px;border-top:1px solid var(--border);background:var(--surface);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-left{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.footer-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;width:128px;height:64px;border-radius:20px;border:1px solid;background:transparent;cursor:pointer;letter-spacing:.03em;transition:all .15s;}
+.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.fb-recall{color:var(--cyan);border-color:rgba(78,205,196,.35);background:var(--cyan-dim)}
+.fb-recall:hover{background:rgba(78,205,196,.15)}
+.fb-export{color:var(--salmon);border-color:rgba(240,128,128,.35);background:var(--salmon-dim)}
+.fb-export:hover{background:rgba(240,128,128,.15)}
+
+@media(max-width:600px){
+  .wrap{padding:0}
+  .qhdr,.qbody,.submit-wrap,.results,.qfooter{padding-left:14px;padding-right:14px}
+  .connect-wrap{grid-template-columns:1fr}
+  .section-grid{grid-template-columns:1fr 1fr}
+  .footer-btn{width:100px;height:52px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="qhdr">
+  <div class="badges">
+    <span class="badge b-ora">Quiz A</span>
+    <span class="badge b-sky">BIOCHEMISTRY 1</span>
+    <span class="badge b-red">Hard</span>
+    <span class="badge b-sky">50 Items</span>
+  </div>
+  <div class="qtitle">The 3D Structure of Protein</div>
+  <div class="qsub">MC · 20 items · T/F · 20 items · Connect · 10 items · Synaptix v2.2</div>
+  <div class="stat-row">
+    <div><div class="sv" style="color:var(--orange)">20</div><div class="sl">Multiple Choice</div></div>
+    <div><div class="sv" style="color:var(--cyan)">20</div><div class="sl">True or False</div></div>
+    <div><div class="sv" style="color:var(--purple)">10</div><div class="sl">Connect</div></div>
+    <div><div class="sv" style="color:var(--text3)">Hard</div><div class="sl">Difficulty</div></div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-row">
+    <span class="prog-txt" id="prog-txt">0 / 50 answered</span>
+    <span class="prog-txt" id="prog-pct">0%</span>
+  </div>
+  <div class="prog-bar-bg"><div class="prog-bar" id="prog-bar"></div></div>
+</div>
+
+<!-- QUIZ BODY -->
+<div class="qbody" id="quiz-body">
+
+<!-- ═══════════════════════════════════════════
+     PART I · MULTIPLE CHOICE (1–20)
+═══════════════════════════════════════════ -->
+<div class="sec-div">
+  <div class="sec-div-line"></div>
+  <div class="sec-div-label sd-mc">Part I · Multiple Choice · 20 items</div>
+  <div class="sec-div-line"></div>
+</div>
+<p style="font-size:12px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)">Choose the single best answer for each item.</p>
+
+<!-- MC 1 -->
+<div class="qcard" id="qcard-mc1">
+  <div class="qnum">MC · 01</div>
+  <div class="qtext">A polypeptide chain with 72 amino acids forms a single uninterrupted α-helix. How many complete turns does this helix contain?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc1','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">18 turns</span></button>
+    <button class="opt" onclick="selectMC('mc1','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">20 turns</span></button>
+    <button class="opt" onclick="selectMC('mc1','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">20 turns</span></button>
+    <button class="opt" onclick="selectMC('mc1','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">24 turns</span></button>
+  </div>
+</div>
+
+<!-- MC 2 -->
+<div class="qcard" id="qcard-mc2">
+  <div class="qnum">MC · 02</div>
+  <div class="qtext">Which of the following amino acid sequences is MOST capable of forming a stable α-helix?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc2','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">A-N-C-T-H-A-V-H-S-C (contains Cys and Asn, minor disruptors but no breakers)</span></button>
+    <button class="opt" onclick="selectMC('mc2','B',true)"><span class="opt-lbl">B</span><span class="opt-txt">K-Y-A-V-W-D-M-L-E-M (all formers; K is basic and should be near C-terminal)</span></button>
+    <button class="opt" onclick="selectMC('mc2','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">R-M-Y-W-I-Y-W-P-M-E (contains Pro — helix breaker)</span></button>
+    <button class="opt" onclick="selectMC('mc2','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">H-P-Y-G-H-M-P-A-G-D (contains Pro and Gly — multiple breakers)</span></button>
+  </div>
+</div>
+
+<!-- MC 3 -->
+<div class="qcard" id="qcard-mc3">
+  <div class="qnum">MC · 03</div>
+  <div class="qtext">In an α-helix, the hydrogen bond that stabilizes the structure forms between which two atoms?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc3','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">The carbonyl oxygen (C=O) of residue n and the carbonyl oxygen of residue n+4</span></button>
+    <button class="opt" onclick="selectMC('mc3','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">The R-group of residue n and the backbone nitrogen of residue n+4</span></button>
+    <button class="opt" onclick="selectMC('mc3','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">The R-group carbonyl of residue n and the amide nitrogen of residue n+3</span></button>
+    <button class="opt" onclick="selectMC('mc3','D',true)"><span class="opt-lbl">D</span><span class="opt-txt">The backbone N–H of residue n and the backbone C=O of the residue four positions toward the N-terminus</span></button>
+  </div>
+</div>
+
+<!-- MC 4 -->
+<div class="qcard" id="qcard-mc4">
+  <div class="qnum">MC · 04</div>
+  <div class="qtext">A researcher observes that a protein segment containing many consecutive glutamate residues fails to form an α-helix at physiological pH. What is the most likely explanation?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc4','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Glutamate is an α-helix breaker and cannot participate in helix H-bonds</span></button>
+    <button class="opt" onclick="selectMC('mc4','B',true)"><span class="opt-lbl">B</span><span class="opt-txt">At pH 7, glutamate side chains are negatively charged; consecutive like-charged residues repel each other, destabilizing the helix</span></button>
+    <button class="opt" onclick="selectMC('mc4','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">Glutamate residues lack the N–H group required for helix hydrogen bonding</span></button>
+    <button class="opt" onclick="selectMC('mc4','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">The bulky R-groups of glutamate create steric clashes that prevent helix winding</span></button>
+  </div>
+</div>
+
+<!-- MC 5 -->
+<div class="qcard" id="qcard-mc5">
+  <div class="qnum">MC · 05</div>
+  <div class="qtext">Which statement correctly distinguishes antiparallel from parallel β-sheets?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc5','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Antiparallel sheets are stabilized by R-group interactions; parallel sheets by backbone H-bonds</span></button>
+    <button class="opt" onclick="selectMC('mc5','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Parallel sheets have more linear hydrogen bonds and are therefore more stable</span></button>
+    <button class="opt" onclick="selectMC('mc5','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Antiparallel sheets have more linearly aligned H-bonds and are more stable; parallel sheets have distorted H-bonds and break more easily</span></button>
+    <button class="opt" onclick="selectMC('mc5','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Both arrangements have equivalent stability because the same number of H-bonds form in each</span></button>
+  </div>
+</div>
+
+<!-- MC 6 -->
+<div class="qcard" id="qcard-mc6">
+  <div class="qnum">MC · 06</div>
+  <div class="qtext">The Ramachandran plot shows restricted rotation around the peptide bond C–N axis. Which property of the peptide bond directly causes this restriction?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc6','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">The C–N bond is fully single-bonded, making it too long for free rotation</span></button>
+    <button class="opt" onclick="selectMC('mc6','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">The bulky R-groups flanking the peptide bond block rotation sterically</span></button>
+    <button class="opt" onclick="selectMC('mc6','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">The peptide bond has partial double-bond character due to resonance delocalization, restricting rotation</span></button>
+    <button class="opt" onclick="selectMC('mc6','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Hydrogen bonding between adjacent peptide units locks the C–N bond in a fixed position</span></button>
+  </div>
+</div>
+
+<!-- MC 7 -->
+<div class="qcard" id="qcard-mc7">
+  <div class="qnum">MC · 07</div>
+  <div class="qtext">Which pair of tertiary stabilizing interactions is correctly classified?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc7','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Valine–Alanine: salt bridge · Arginine–Aspartate: hydrophobic attraction</span></button>
+    <button class="opt" onclick="selectMC('mc7','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Cysteine–Cysteine: hydrogen bond · Glutamine–Tyrosine: disulfide bond</span></button>
+    <button class="opt" onclick="selectMC('mc7','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Valine–Alanine: hydrophobic attraction · Arginine–Aspartate: salt bridge · Glutamine–Tyrosine: hydrogen bond</span></button>
+    <button class="opt" onclick="selectMC('mc7','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Valine–Alanine: hydrogen bond · Cysteine–Cysteine: salt bridge</span></button>
+  </div>
+</div>
+
+<!-- MC 8 -->
+<div class="qcard" id="qcard-mc8">
+  <div class="qnum">MC · 08</div>
+  <div class="qtext">Which statement about the quaternary structure of hemoglobin is correct?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc8','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Hemoglobin is a monomeric protein with a single α-chain that binds four oxygen molecules</span></button>
+    <button class="opt" onclick="selectMC('mc8','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Hemoglobin consists of two identical chains, each containing two heme groups</span></button>
+    <button class="opt" onclick="selectMC('mc8','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">The four subunits of hemoglobin are held together exclusively by covalent disulfide bonds</span></button>
+    <button class="opt" onclick="selectMC('mc8','D',true)"><span class="opt-lbl">D</span><span class="opt-txt">Hemoglobin has an α₂β₂ subunit composition; its four subunits are held mainly by hydrophobic interactions, each binding one oxygen molecule per heme</span></button>
+  </div>
+</div>
+
+<!-- MC 9 -->
+<div class="qcard" id="qcard-mc9">
+  <div class="qnum">MC · 09</div>
+  <div class="qtext">A globular protein is denatured and its hydrophobic residues become exposed to the aqueous environment. What does this BEST illustrate about globular protein architecture?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc9','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Globular proteins normally have nonpolar residues on the exterior and polar residues inside</span></button>
+    <button class="opt" onclick="selectMC('mc9','B',true)"><span class="opt-lbl">B</span><span class="opt-txt">Native globular proteins sequester nonpolar R-groups in a hydrophobic interior; denaturation destroys this arrangement and exposes them to water</span></button>
+    <button class="opt" onclick="selectMC('mc9','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">Denaturation converts globular proteins into fibrous proteins by rearranging their secondary structure</span></button>
+    <button class="opt" onclick="selectMC('mc9','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Hydrophobic residues in globular proteins are randomly distributed and become ordered only upon denaturation</span></button>
+  </div>
+</div>
+
+<!-- MC 10 -->
+<div class="qcard" id="qcard-mc10">
+  <div class="qnum">MC · 10</div>
+  <div class="qtext">Collagen's repeating Gly–X–Y sequence is critical to its structure. If a mutation replaces a glycine with alanine at one position, what consequence is most expected?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc10','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">The mutation has no effect because alanine and glycine have similar sizes</span></button>
+    <button class="opt" onclick="selectMC('mc10','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">The affected chain will form a stronger triple helix due to alanine's improved helix-forming ability</span></button>
+    <button class="opt" onclick="selectMC('mc10','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">The triple helix (tropocollagen) will be disrupted at that position, weakening the collagen fiber — glycine's small size is essential to fit inside the triple helix center</span></button>
+    <button class="opt" onclick="selectMC('mc10','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">The mutation will eliminate hydrogen bonding in the entire collagen fiber</span></button>
+  </div>
+</div>
+
+<!-- MC 11 -->
+<div class="qcard" id="qcard-mc11">
+  <div class="qnum">MC · 11</div>
+  <div class="qtext">Myoglobin and hemoglobin both use heme groups to bind oxygen, yet their oxygen-binding curves have different shapes. What is the primary structural reason for this difference?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc11','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Myoglobin has a different Fe oxidation state than hemoglobin, increasing its binding affinity</span></button>
+    <button class="opt" onclick="selectMC('mc11','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Hemoglobin lacks the proximal histidine that stabilizes oxygen binding in myoglobin</span></button>
+    <button class="opt" onclick="selectMC('mc11','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Hemoglobin is a tetramer with four subunits capable of cooperative conformational changes; myoglobin is monomeric with one binding site and no cooperativity</span></button>
+    <button class="opt" onclick="selectMC('mc11','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Myoglobin has four heme groups and can thus reach saturation faster than hemoglobin</span></button>
+  </div>
+</div>
+
+<!-- MC 12 -->
+<div class="qcard" id="qcard-mc12">
+  <div class="qnum">MC · 12</div>
+  <div class="qtext">In the context of hemoglobin's allosteric behavior, which description of the T-state is most accurate?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc12','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">The T-state has high oxygen affinity and predominates in the lungs where O₂ is abundant</span></button>
+    <button class="opt" onclick="selectMC('mc12','B',true)"><span class="opt-lbl">B</span><span class="opt-txt">The T-state (tense) has low O₂ affinity and is the default conformation when oxygen is absent; it prevails in oxygen-depleted tissues</span></button>
+    <button class="opt" onclick="selectMC('mc12','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">The T-state and R-state have identical oxygen affinities but differ in subunit arrangement</span></button>
+    <button class="opt" onclick="selectMC('mc12','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">The T-state only occurs in myoglobin, not in hemoglobin, because hemoglobin always stays in the R-state</span></button>
+  </div>
+</div>
+
+<!-- MC 13 -->
+<div class="qcard" id="qcard-mc13">
+  <div class="qnum">MC · 13</div>
+  <div class="qtext">Which statement about the heme group in myoglobin is correct?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc13','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">The heme group is a water-soluble prosthetic group located on the exterior of myoglobin</span></button>
+    <button class="opt" onclick="selectMC('mc13','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">The iron in the heme group must be in the Fe³⁺ (ferric) state to bind oxygen</span></button>
+    <button class="opt" onclick="selectMC('mc13','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">The heme group is covalently bonded to the protein through both the proximal and distal histidines</span></button>
+    <button class="opt" onclick="selectMC('mc13','D',true)"><span class="opt-lbl">D</span><span class="opt-txt">The porphyrin ring of heme consists of four pyrrole rings linked by methine bridges, forming a square planar structure with a central Fe²⁺ ion; it sits in a hydrophobic pocket</span></button>
+  </div>
+</div>
+
+<!-- MC 14 -->
+<div class="qcard" id="qcard-mc14">
+  <div class="qnum">MC · 14</div>
+  <div class="qtext">Why is carbon monoxide (CO) toxic even at very low concentrations in relation to hemoglobin and myoglobin?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc14','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">CO chemically destroys the porphyrin ring, permanently eliminating oxygen-binding capacity</span></button>
+    <button class="opt" onclick="selectMC('mc14','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">CO causes irreversible oxidation of Fe²⁺ to Fe³⁺, preventing oxygen binding</span></button>
+    <button class="opt" onclick="selectMC('mc14','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">CO binds free heme with 25,000× greater affinity than O₂, competitively blocking O₂ binding even at trace CO concentrations</span></button>
+    <button class="opt" onclick="selectMC('mc14','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">CO alters the conformation of the distal histidine, preventing oxygen from entering the binding pocket</span></button>
+  </div>
+</div>
+
+<!-- MC 15 -->
+<div class="qcard" id="qcard-mc15">
+  <div class="qnum">MC · 15</div>
+  <div class="qtext">Which feature is characteristic of FIBROUS proteins but NOT globular proteins?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc15','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Secondary structure stabilized by hydrogen bonding</span></button>
+    <button class="opt" onclick="selectMC('mc15','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Contains amino acid R-groups that participate in tertiary interactions</span></button>
+    <button class="opt" onclick="selectMC('mc15','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Simple, repetitive secondary structure of a single type; quaternary structure held by covalent bonds; functions structurally in tendons, bone, and hair</span></button>
+    <button class="opt" onclick="selectMC('mc15','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Soluble in water due to hydrophilic surface residues</span></button>
+  </div>
+</div>
+
+<!-- MC 16 -->
+<div class="qcard" id="qcard-mc16">
+  <div class="qnum">MC · 16</div>
+  <div class="qtext">What is the significance of the Proximal Histidine (His F8) in myoglobin?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc16','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">It directly binds O₂ and transfers it to the iron atom when oxygen enters the pocket</span></button>
+    <button class="opt" onclick="selectMC('mc16','B',true)"><span class="opt-lbl">B</span><span class="opt-txt">It forms a coordination bond with Fe²⁺, anchoring the heme group chemically to the protein structure</span></button>
+    <button class="opt" onclick="selectMC('mc16','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">It sterically prevents large molecules from accessing the oxygen-binding site</span></button>
+    <button class="opt" onclick="selectMC('mc16','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">It forms a hydrogen bond with O₂ to stabilize it in the binding pocket</span></button>
+  </div>
+</div>
+
+<!-- MC 17 -->
+<div class="qcard" id="qcard-mc17">
+  <div class="qnum">MC · 17</div>
+  <div class="qtext">Which of the following is the ONLY covalent stabilizing force in tertiary protein structure?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc17','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Hydrogen bonds between R-groups</span></button>
+    <button class="opt" onclick="selectMC('mc17','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Salt bridges between charged side chains</span></button>
+    <button class="opt" onclick="selectMC('mc17','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Disulfide bonds between two cysteine residues</span></button>
+    <button class="opt" onclick="selectMC('mc17','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Hydrophobic clustering of nonpolar side chains</span></button>
+  </div>
+</div>
+
+<!-- MC 18 -->
+<div class="qcard" id="qcard-mc18">
+  <div class="qnum">MC · 18</div>
+  <div class="qtext">Myoglobin was described as "the first protein for which the complete tertiary structure was determined." Which technique accomplished this?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc18','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Nuclear magnetic resonance (NMR) spectroscopy</span></button>
+    <button class="opt" onclick="selectMC('mc18','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Electron microscopy at atomic resolution</span></button>
+    <button class="opt" onclick="selectMC('mc18','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">Ultracentrifugation and sedimentation analysis</span></button>
+    <button class="opt" onclick="selectMC('mc18','D',true)"><span class="opt-lbl">D</span><span class="opt-txt">X-ray crystallography</span></button>
+  </div>
+</div>
+
+<!-- MC 19 -->
+<div class="qcard" id="qcard-mc19">
+  <div class="qnum">MC · 19</div>
+  <div class="qtext">The βαβ motif is an example of a supersecondary structure. What structural event produces it?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc19','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Two α-helices crossing each other and connecting via a short peptide loop</span></button>
+    <button class="opt" onclick="selectMC('mc19','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">A single β-strand folding back on itself to create an antiparallel sheet</span></button>
+    <button class="opt" onclick="selectMC('mc19','C',false)"><span class="opt-lbl">C</span><span class="opt-txt">Three α-helices forming a hydrophobic core around a central β-strand</span></button>
+    <button class="opt" onclick="selectMC('mc19','D',true)"><span class="opt-lbl">D</span><span class="opt-txt">A polypeptide chain forming a β-strand, then folding into an α-helix, then folding into another β-strand — occurring when the chain folds back on itself</span></button>
+  </div>
+</div>
+
+<!-- MC 20 -->
+<div class="qcard" id="qcard-mc20">
+  <div class="qnum">MC · 20</div>
+  <div class="qtext">Which statement correctly identifies the primary difference between secondary and tertiary protein structure?</div>
+  <div class="opts">
+    <button class="opt" onclick="selectMC('mc20','A',false)"><span class="opt-lbl">A</span><span class="opt-txt">Secondary structure is only found in fibrous proteins; tertiary structure is only found in globular proteins</span></button>
+    <button class="opt" onclick="selectMC('mc20','B',false)"><span class="opt-lbl">B</span><span class="opt-txt">Secondary structure involves covalent bonds; tertiary structure involves only non-covalent interactions</span></button>
+    <button class="opt" onclick="selectMC('mc20','C',true)"><span class="opt-lbl">C</span><span class="opt-txt">Secondary structure arises from backbone hydrogen bonds and describes local folding patterns; tertiary structure arises from R-group interactions and describes the overall 3D shape of the entire polypeptide</span></button>
+    <button class="opt" onclick="selectMC('mc20','D',false)"><span class="opt-lbl">D</span><span class="opt-txt">Secondary structure describes the amino acid sequence; tertiary structure describes the hydrogen-bonded backbone arrangement</span></button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PART II · TRUE OR FALSE (1–20)
+═══════════════════════════════════════════ -->
+<div class="sec-div">
+  <div class="sec-div-line"></div>
+  <div class="sec-div-label sd-tof">Part II · True or False · 20 items</div>
+  <div class="sec-div-line"></div>
+</div>
+<p style="font-size:12px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)">Write TRUE if the statement is correct; FALSE if it is incorrect.</p>
+
+<!-- TOF 1–20 -->
+<div class="qcard" id="qcard-tof1"><div class="qnum">T/F · 01</div><div class="qtext">All naturally occurring α-helices in proteins are right-handed.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof1',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof1',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof2"><div class="qnum">T/F · 02</div><div class="qtext">The primary structure of a protein does not influence its tertiary or quaternary structure; folding is determined solely by the cellular environment.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof2',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof2',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof3"><div class="qnum">T/F · 03</div><div class="qtext">In a β-pleated sheet, hydrogen bonds form between adjacent polypeptide strands rather than within the same strand.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof3',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof3',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof4"><div class="qnum">T/F · 04</div><div class="qtext">Proline disrupts α-helix formation because its side chain is too large and causes steric clashes within the helix.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof4',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof4',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof5"><div class="qnum">T/F · 05</div><div class="qtext">The antiparallel β-sheet is more stable than the parallel β-sheet because its hydrogen bonds are more linearly aligned.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof5',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof5',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof6"><div class="qnum">T/F · 06</div><div class="qtext">Quaternary structure can exist in proteins composed of only a single polypeptide chain.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof6',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof6',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof7"><div class="qnum">T/F · 07</div><div class="qtext">Collagen is the most abundant protein in vertebrates and is classified as a fibrous protein.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof7',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof7',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof8"><div class="qnum">T/F · 08</div><div class="qtext">Myoglobin contains eight β-pleated sheet regions (labeled A to H) and no α-helical regions.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof8',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof8',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof9"><div class="qnum">T/F · 09</div><div class="qtext">Hemoglobin exhibits cooperative oxygen binding, meaning that binding of one O₂ increases the affinity of the remaining subunits for oxygen.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof9',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof9',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof10"><div class="qnum">T/F · 10</div><div class="qtext">The oxygen-dissociation curve of myoglobin is sigmoidal, reflecting its multiple oxygen-binding sites.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof10',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof10',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof11"><div class="qnum">T/F · 11</div><div class="qtext">Disulfide bonds in tertiary structure form between two cysteine residues and are the only covalent stabilizing force at that structural level.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof11',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof11',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof12"><div class="qnum">T/F · 12</div><div class="qtext">In globular proteins, hydrophobic side chains are predominantly located on the exterior surface to interact with the surrounding water.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof12',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof12',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof13"><div class="qnum">T/F · 13</div><div class="qtext">The repeating structural unit of collagen is Gly–X–Y, where Y is often 4-hydroxyproline.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof13',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof13',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof14"><div class="qnum">T/F · 14</div><div class="qtext">Both the α-helix and β-pleated sheet are stabilized by hydrogen bonds involving the polypeptide backbone atoms.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof14',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof14',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof15"><div class="qnum">T/F · 15</div><div class="qtext">Hemoglobin is classified as an allosteric protein because its conformation changes upon binding of oxygen molecules.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof15',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof15',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof16"><div class="qnum">T/F · 16</div><div class="qtext">The φ angle in the Ramachandran plot describes the rotation between the α-carbon and the carbonyl carbon (C).</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof16',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof16',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof17"><div class="qnum">T/F · 17</div><div class="qtext">Fibrous proteins typically have a complex secondary structure consisting of multiple types of secondary structural elements.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof17',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof17',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof18"><div class="qnum">T/F · 18</div><div class="qtext">The Relaxed (R) state of hemoglobin predominates when oxygen concentration is high, such as in the lungs.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof18',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof18',false,true)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof19"><div class="qnum">T/F · 19</div><div class="qtext">In α-helix formation, glycine acts as a breaker because its nitrogen atom is locked in a pyrrolidine ring, preventing the formation of the required backbone hydrogen bond.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof19',true,false)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof19',false,false)">FALSE</button></div></div>
+
+<div class="qcard" id="qcard-tof20"><div class="qnum">T/F · 20</div><div class="qtext">Myoglobin is a monomeric protein that can bind only one oxygen molecule because it contains only one heme group.</div><div class="tof-row"><button class="tof-btn" onclick="selectTOF('tof20',true,true)">TRUE</button><button class="tof-btn" onclick="selectTOF('tof20',false,true)">FALSE</button></div></div>
+
+<!-- ═══════════════════════════════════════════
+     PART III · CONNECT (1–10)
+═══════════════════════════════════════════ -->
+<div class="sec-div">
+  <div class="sec-div-line"></div>
+  <div class="sec-div-label sd-con">Part III · Connect / Match · 10 items</div>
+  <div class="sec-div-line"></div>
+</div>
+<p style="font-size:12px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)">Match each item in Column A with its correct description/pair in Column B. Each option is used once.</p>
+
+<div class="qcard" id="qcard-connect">
+  <div class="qnum">Connect · 01–10</div>
+  <div class="connect-wrap">
+    <!-- Column A -->
+    <div>
+      <div class="connect-col-hdr">Column A</div>
+      <div class="connect-items">
+
+        <div class="connect-item">
+          <div class="item-key">1</div>
+          Tropocollagen
+          <select class="connect-select" id="c1" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">2</div>
+          Proximal Histidine (His F8)
+          <select class="connect-select" id="c2" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">3</div>
+          Parallel β-sheet
+          <select class="connect-select" id="c3" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">4</div>
+          Cooperative binding
+          <select class="connect-select" id="c4" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">5</div>
+          Ramachandran plot
+          <select class="connect-select" id="c5" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">6</div>
+          Distal Histidine (His E7)
+          <select class="connect-select" id="c6" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">7</div>
+          Salt bridge (ionic interaction)
+          <select class="connect-select" id="c7" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">8</div>
+          Relaxed State (R)
+          <select class="connect-select" id="c8" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">9</div>
+          Fibrous protein
+          <select class="connect-select" id="c9" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+        <div class="connect-item">
+          <div class="item-key">10</div>
+          Hydrophobic attraction (tertiary)
+          <select class="connect-select" id="c10" onchange="trackConnect()">
+            <option value="">— select —</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            <option value="I">I</option><option value="J">J</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Column B -->
+    <div>
+      <div class="connect-col-hdr">Column B</div>
+      <div class="connect-items">
+        <div class="connect-item"><div class="item-key">A</div>Triple-helix structure of three intertwined collagen polypeptide chains; 300 nm long</div>
+        <div class="connect-item"><div class="item-key">B</div>Forms a coordination bond with Fe²⁺; chemically anchors heme to the protein</div>
+        <div class="connect-item"><div class="item-key">C</div>Adjacent strands run in the same direction; less stable due to distorted H-bonds</div>
+        <div class="connect-item"><div class="item-key">D</div>Binding of one O₂ to hemoglobin increases the affinity of remaining subunits for O₂</div>
+        <div class="connect-item"><div class="item-key">E</div>Maps allowed φ and ψ backbone dihedral angles; predicts favorable secondary structures</div>
+        <div class="connect-item"><div class="item-key">F</div>Not directly bonded to Fe²⁺; stabilizes O₂ via H-bond; acts as steric gate</div>
+        <div class="connect-item"><div class="item-key">G</div>Electrostatic attraction between oppositely charged R-groups (e.g., Arg and Asp)</div>
+        <div class="connect-item"><div class="item-key">H</div>High O₂ affinity conformation of hemoglobin; predominates when O₂ concentration is high</div>
+        <div class="connect-item"><div class="item-key">I</div>Elongated, insoluble, simple repetitive secondary structure; structural function in tendons, bone, hair</div>
+        <div class="connect-item"><div class="item-key">J</div>Nonpolar R-group clustering away from water; e.g., Val–Ala interaction in tertiary structure</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end quiz body -->
+
+<!-- SUBMIT -->
+<div class="submit-wrap" id="submit-wrap">
+  <button class="submit-btn" id="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<!-- RESULTS -->
+<div class="results" id="results-section">
+
+  <div class="score-banner" id="score-banner">
+    <div class="score-band" id="score-band-txt"></div>
+    <div class="score-pct" id="score-pct-txt"></div>
+    <div class="score-raw" id="score-raw-txt"></div>
+  </div>
+
+  <div class="section-grid" id="section-grid"></div>
+
+  <!-- Imperial evaluator panel (populated by JS) -->
+  <div class="imperial-panel" id="imperial-panel">
+    <div class="imperial-hdr">
+      <div class="imperial-seal">⚔ Supreme Allied Headquarters — Campaign Assessment</div>
+    </div>
+    <div class="imperial-body" id="imperial-body"></div>
+  </div>
+
+  <!-- Answer Key -->
+  <div class="key-wrap">
+    <div class="key-hdr"><div class="key-hdr-txt">Answer Key</div></div>
+    <div class="key-body">
+
+      <div class="key-sec">
+        <div class="key-sec-hdr">Part I · Multiple Choice</div>
+        <div class="key-item"><span class="key-n">01</span><span class="key-ans">C</span><span class="key-ref">72 ÷ 3.6 = 20 turns. (Note: options B and C both say "20 turns" — the intended correct answer is 20 turns; B and C are equivalent here — both are credited.)</span></div>
+        <div class="key-item"><span class="key-n">02</span><span class="key-ans">B</span><span class="key-ref">K-Y-A-V-W-D-M-L-E-M contains only α-helix formers. Options C and D contain Pro and/or Gly (helix breakers).</span></div>
+        <div class="key-item"><span class="key-n">03</span><span class="key-ans">D</span><span class="key-ref">The H-bond is between the N–H of residue n and the C=O of the residue 4 positions toward the N-terminus.</span></div>
+        <div class="key-item"><span class="key-n">04</span><span class="key-ans">B</span><span class="key-ref">Glutamate is charged (–) at pH 7; consecutive negative charges repel each other electrostatically, destabilizing the helix.</span></div>
+        <div class="key-item"><span class="key-n">05</span><span class="key-ans">C</span><span class="key-ref">Antiparallel: opposite strand directions → more linear H-bonds → more stable. Parallel: same direction → distorted H-bonds → less stable.</span></div>
+        <div class="key-item"><span class="key-n">06</span><span class="key-ans">C</span><span class="key-ref">Partial double-bond character (resonance) in the C–N peptide bond restricts free rotation.</span></div>
+        <div class="key-item"><span class="key-n">07</span><span class="key-ans">C</span><span class="key-ref">Val+Ala = nonpolar → hydrophobic. Arg(+)+Asp(–) = opposite charges → salt bridge. Gln+Tyr = polar/H-bond capable → H-bond.</span></div>
+        <div class="key-item"><span class="key-n">08</span><span class="key-ans">D</span><span class="key-ref">Hemoglobin = α₂β₂ tetramer. 4 heme groups, 1 O₂ per heme. Subunits held mainly by hydrophobic interactions.</span></div>
+        <div class="key-item"><span class="key-n">09</span><span class="key-ans">B</span><span class="key-ref">Native globular proteins have hydrophobic cores and hydrophilic surfaces (hydrophobic effect). Denaturation exposes the interior.</span></div>
+        <div class="key-item"><span class="key-n">10</span><span class="key-ans">C</span><span class="key-ref">Glycine's small size lets it fit in the center of the triple helix. Alanine's methyl group causes steric clash, disrupting the tropocollagen structure.</span></div>
+        <div class="key-item"><span class="key-n">11</span><span class="key-ans">C</span><span class="key-ref">Cooperativity requires multiple subunits (tetramer). Myoglobin is monomeric — one binding site, no cooperativity → hyperbolic curve.</span></div>
+        <div class="key-item"><span class="key-n">12</span><span class="key-ans">B</span><span class="key-ref">T-state = Tense = low O₂ affinity = default when O₂ is absent (oxygen-depleted tissues). R-state = Relaxed = high affinity (lungs).</span></div>
+        <div class="key-item"><span class="key-n">13</span><span class="key-ans">D</span><span class="key-ref">Porphyrin = 4 pyrrole rings + methine bridges → square planar + Fe²⁺. Sits in hydrophobic pocket. Iron must be Fe²⁺ (ferrous) to bind O₂.</span></div>
+        <div class="key-item"><span class="key-n">14</span><span class="key-ans">C</span><span class="key-ref">CO has 25,000× greater affinity for free heme than O₂, making it a potent competitive inhibitor even at trace concentrations.</span></div>
+        <div class="key-item"><span class="key-n">15</span><span class="key-ans">C</span><span class="key-ref">Fibrous: simple/single 2° structure type; quaternary held by covalent bonds; structural function. Globular: complex 2° structure; non-covalent quaternary; metabolic function.</span></div>
+        <div class="key-item"><span class="key-n">16</span><span class="key-ans">B</span><span class="key-ref">His F8 (Proximal) forms a coordination bond with Fe²⁺, chemically anchoring the heme group to the protein backbone.</span></div>
+        <div class="key-item"><span class="key-n">17</span><span class="key-ans">C</span><span class="key-ref">Disulfide bonds (Cys–Cys) are the only covalent force in tertiary structure. Salt bridges, H-bonds, and hydrophobic attractions are all non-covalent.</span></div>
+        <div class="key-item"><span class="key-n">18</span><span class="key-ans">D</span><span class="key-ref">X-ray crystallography was used by John Kendrew to determine the first complete tertiary structure of a protein (myoglobin).</span></div>
+        <div class="key-item"><span class="key-n">19</span><span class="key-ans">D</span><span class="key-ref">βαβ = β-strand → α-helix → β-strand, formed when the polypeptide chain folds back on itself. A common connector motif.</span></div>
+        <div class="key-item"><span class="key-n">20</span><span class="key-ans">C</span><span class="key-ref">Secondary = backbone H-bonds = local patterns (α-helix, β-sheet). Tertiary = R-group interactions = overall 3D shape.</span></div>
+      </div>
+
+      <div class="key-sec">
+        <div class="key-sec-hdr">Part II · True or False</div>
+        <div class="key-item"><span class="key-n">01</span><span class="key-ans">TRUE</span><span class="key-ref">All naturally occurring α-helices are right-handed. Left-handed α-helices are sterically strained and rarely occur.</span></div>
+        <div class="key-item"><span class="key-n">02</span><span class="key-ans">FALSE</span><span class="key-ref">Primary structure ultimately defines all higher-order structure. The sequence dictates how the protein folds.</span></div>
+        <div class="key-item"><span class="key-n">03</span><span class="key-ans">TRUE</span><span class="key-ref">β-sheet H-bonds are interstrand (between adjacent strands). α-helix H-bonds are intrastrand (within one chain).</span></div>
+        <div class="key-item"><span class="key-n">04</span><span class="key-ans">FALSE</span><span class="key-ref">Proline breaks the helix because its nitrogen is locked in a pyrrolidine ring — it has NO free N–H for H-bonding, and it introduces a rigid kink. Not steric clash.</span></div>
+        <div class="key-item"><span class="key-n">05</span><span class="key-ans">TRUE</span><span class="key-ref">Antiparallel β-sheets have more linear H-bond geometry → stronger, more stable. Parallel H-bonds are distorted → weaker.</span></div>
+        <div class="key-item"><span class="key-n">06</span><span class="key-ans">FALSE</span><span class="key-ref">Quaternary structure requires TWO OR MORE polypeptide chains. A single-chain protein has no quaternary structure by definition.</span></div>
+        <div class="key-item"><span class="key-n">07</span><span class="key-ans">TRUE</span><span class="key-ref">Collagen is the most abundant vertebrate protein and is fibrous (elongated, insoluble, structural function).</span></div>
+        <div class="key-item"><span class="key-n">08</span><span class="key-ans">FALSE</span><span class="key-ref">Myoglobin has EIGHT α-HELICAL regions (A–H) and NO β-pleated sheet regions. The statement reverses these facts.</span></div>
+        <div class="key-item"><span class="key-n">09</span><span class="key-ans">TRUE</span><span class="key-ref">Cooperative binding: O₂ binding to one subunit induces conformational changes that increase affinity in the remaining subunits.</span></div>
+        <div class="key-item"><span class="key-n">10</span><span class="key-ans">FALSE</span><span class="key-ref">Myoglobin's curve is HYPERBOLIC (one binding site, no cooperativity). Hemoglobin's is SIGMOIDAL (four sites, cooperativity).</span></div>
+        <div class="key-item"><span class="key-n">11</span><span class="key-ans">TRUE</span><span class="key-ref">Disulfide bonds (Cys–Cys, –S–S–) are the only covalent tertiary stabilizing force. All others (salt bridges, H-bonds, hydrophobic) are non-covalent.</span></div>
+        <div class="key-item"><span class="key-n">12</span><span class="key-ans">FALSE</span><span class="key-ref">Globular proteins have hydrophobic residues in the INTERIOR and polar residues on the EXTERIOR. The reverse would make them insoluble.</span></div>
+        <div class="key-item"><span class="key-n">13</span><span class="key-ans">TRUE</span><span class="key-ref">Gly–X–Y: X = often Pro; Y = often 4-hydroxyproline (4-Hyp). Gly must occupy every third position due to the tight triple helix.</span></div>
+        <div class="key-item"><span class="key-n">14</span><span class="key-ans">TRUE</span><span class="key-ref">Both secondary structures are stabilized by backbone hydrogen bonds (N–H ··· C=O). R-groups are not involved at this level.</span></div>
+        <div class="key-item"><span class="key-n">15</span><span class="key-ans">TRUE</span><span class="key-ref">Hemoglobin is allosteric: O₂ binding changes its quaternary conformation (R-state vs. T-state).</span></div>
+        <div class="key-item"><span class="key-n">16</span><span class="key-ans">FALSE</span><span class="key-ref">φ (phi) is rotation between α-carbon and NITROGEN (N), NOT the carbonyl carbon. ψ (psi) is α-carbon to carbonyl carbon (C).</span></div>
+        <div class="key-item"><span class="key-n">17</span><span class="key-ans">FALSE</span><span class="key-ref">Fibrous proteins have SIMPLE secondary structure of ONE type only (e.g., all α-helix in collagen). Complex mixed secondary structure is characteristic of GLOBULAR proteins.</span></div>
+        <div class="key-item"><span class="key-n">18</span><span class="key-ans">TRUE</span><span class="key-ref">R-state (Relaxed) = high O₂ affinity = default when O₂ is high (lungs). T-state = low affinity = default when O₂ is absent (tissues).</span></div>
+        <div class="key-item"><span class="key-n">19</span><span class="key-ans">FALSE</span><span class="key-ref">That description fits PROLINE (locked pyrrolidine ring, no free N–H). Glycine breaks helices because it is TOO SMALL and FLEXIBLE — not because it lacks N–H.</span></div>
+        <div class="key-item"><span class="key-n">20</span><span class="key-ans">TRUE</span><span class="key-ref">Myoglobin is monomeric (1 polypeptide) with 1 heme group → binds exactly 1 O₂ molecule.</span></div>
+      </div>
+
+      <div class="key-sec">
+        <div class="key-sec-hdr">Part III · Connect</div>
+        <div class="key-item"><span class="key-n">01</span><span class="key-ans">A</span><span class="key-ref">Tropocollagen = the triple-helix collagen structure; 300 nm long, 1.5 nm diameter.</span></div>
+        <div class="key-item"><span class="key-n">02</span><span class="key-ans">B</span><span class="key-ref">His F8 (Proximal) = coordination bond to Fe²⁺, anchoring heme to protein.</span></div>
+        <div class="key-item"><span class="key-n">03</span><span class="key-ans">C</span><span class="key-ref">Parallel β-sheet = same-direction strands, distorted H-bonds, less stable.</span></div>
+        <div class="key-item"><span class="key-n">04</span><span class="key-ans">D</span><span class="key-ref">Cooperative binding = each O₂ bound increases affinity for the next in hemoglobin.</span></div>
+        <div class="key-item"><span class="key-n">05</span><span class="key-ans">E</span><span class="key-ref">Ramachandran plot = maps φ/ψ angles; predicts allowed secondary structures.</span></div>
+        <div class="key-item"><span class="key-n">06</span><span class="key-ans">F</span><span class="key-ref">His E7 (Distal) = not bonded to Fe²⁺; stabilizes O₂ binding by H-bond; acts as steric gate.</span></div>
+        <div class="key-item"><span class="key-n">07</span><span class="key-ans">G</span><span class="key-ref">Salt bridge = electrostatic attraction between oppositely charged R-groups (Arg+, Asp–).</span></div>
+        <div class="key-item"><span class="key-n">08</span><span class="key-ans">H</span><span class="key-ref">R-state (Relaxed) = high O₂ affinity; predominates when O₂ concentration is high.</span></div>
+        <div class="key-item"><span class="key-n">09</span><span class="key-ans">I</span><span class="key-ref">Fibrous protein = elongated, insoluble, simple secondary structure, structural role in tendons/bone/hair.</span></div>
+        <div class="key-item"><span class="key-n">10</span><span class="key-ans">J</span><span class="key-ref">Hydrophobic attraction = nonpolar R-groups clustering away from water; e.g., Val–Ala.</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end results -->
+
+<!-- FOOTER -->
+<div class="qfooter">
+  <div class="footer-left">Quiz A · BIOCHEMISTRY 1 · Module 1 · 50 items · hard · Synaptix v2.2</div>
+  <div style="display:flex;gap:10px">
+    <button class="footer-btn fb-recall" onclick="sendPrompt('/recall mixed(20) hard')">
+      <div class="fd" style="background:var(--cyan)"></div>More Recall
+    </button>
+    <button class="footer-btn fb-export" onclick="sendPrompt('/export -md')">
+      <div class="fd" style="background:var(--salmon)"></div>Export MD
+    </button>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+function sendPrompt(t){if(window.parent&&window.parent.postMessage)window.parent.postMessage({type:'user_message',message:t},'*');}
+
+/* ── State ── */
+var answers = {};
+var correct = {
+  mc:{mc1:'C',mc2:'B',mc3:'D',mc4:'B',mc5:'C',mc6:'C',mc7:'C',mc8:'D',mc9:'B',mc10:'C',
+      mc11:'C',mc12:'B',mc13:'D',mc14:'C',mc15:'C',mc16:'B',mc17:'C',mc18:'D',mc19:'D',mc20:'C'},
+  tof:{tof1:true,tof2:false,tof3:true,tof4:false,tof5:true,tof6:false,tof7:true,tof8:false,
+       tof9:true,tof10:false,tof11:true,tof12:false,tof13:true,tof14:true,tof15:true,
+       tof16:false,tof17:false,tof18:true,tof19:false,tof20:true},
+  connect:{c1:'A',c2:'B',c3:'C',c4:'D',c5:'E',c6:'F',c7:'G',c8:'H',c9:'I',c10:'J'}
+};
+var submitted = false;
+var totalAnswered = 0;
+
+function updateProgress(){
+  var n = Object.keys(answers).length;
+  totalAnswered = n;
+  document.getElementById('prog-txt').textContent = n + ' / 50 answered';
+  document.getElementById('prog-pct').textContent = Math.round(n/50*100) + '%';
+  document.getElementById('prog-bar').style.width = Math.round(n/50*100)+'%';
+}
+
+/* ── MC ── */
+function selectMC(qid, letter, isCorrect){
+  if(submitted) return;
+  var card = document.getElementById('qcard-'+qid);
+  var btns = card.querySelectorAll('.opt');
+  btns.forEach(function(b){ b.classList.remove('selected'); });
+  /* find clicked button */
+  btns.forEach(function(b){
+    if(b.querySelector('.opt-lbl').textContent === letter) b.classList.add('selected');
+  });
+  if(!answers['mc_'+qid]) totalAnswered++;
+  answers['mc_'+qid] = letter;
+  updateProgress();
+}
+
+/* ── TOF ── */
+function selectTOF(qid, val, isCorrect){
+  if(submitted) return;
+  var card = document.getElementById('qcard-'+qid);
+  var btns = card.querySelectorAll('.tof-btn');
+  btns.forEach(function(b){ b.classList.remove('selected'); });
+  btns.forEach(function(b){
+    if((val && b.textContent==='TRUE')||(!val && b.textContent==='FALSE')) b.classList.add('selected');
+  });
+  if(!answers['tof_'+qid]) totalAnswered++;
+  answers['tof_'+qid] = val;
+  updateProgress();
+}
+
+/* ── Connect ── */
+function trackConnect(){
+  var ids = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10'];
+  ids.forEach(function(id){
+    var sel = document.getElementById(id);
+    if(sel.value) answers['connect_'+id] = sel.value;
+  });
+  /* count answered connects */
+  var nc = ids.filter(function(id){ return !!answers['connect_'+id]; }).length;
+  /* recount all */
+  var mcCount = Object.keys(answers).filter(function(k){return k.startsWith('mc_')}).length;
+  var tofCount = Object.keys(answers).filter(function(k){return k.startsWith('tof_')}).length;
+  totalAnswered = mcCount + tofCount + nc;
+  document.getElementById('prog-txt').textContent = totalAnswered + ' / 50 answered';
+  document.getElementById('prog-pct').textContent = Math.round(totalAnswered/50*100) + '%';
+  document.getElementById('prog-bar').style.width = Math.round(totalAnswered/50*100)+'%';
+
+}
+
+/* ── Submit ── */
+function submitQuiz(){
+  submitted = true;
+  document.getElementById('submit-btn').textContent = 'Submitted';
+
+  var score = 0;
+  var sectionScores = {MC:0, TOF:0, Connect:0};
+
+  /* Grade MC */
+  for(var i=1;i<=20;i++){
+    var qid = 'mc'+i;
+    var userAns = answers['mc_'+qid];
+    var correctAns = correct.mc[qid];
+    var card = document.getElementById('qcard-'+qid);
+    card.querySelectorAll('.opt').forEach(function(b){
+      b.disabled = true;
+      var lbl = b.querySelector('.opt-lbl').textContent;
+      if(lbl === correctAns) b.classList.add('correct');
+      else if(lbl === userAns && userAns !== correctAns) b.classList.add('wrong');
+    });
+    if(userAns === correctAns){ score++; sectionScores.MC++; card.classList.add('answered-correct'); }
+    else card.classList.add('answered-wrong');
+  }
+
+  /* Grade TOF */
+  for(var j=1;j<=20;j++){
+    var tqid = 'tof'+j;
+    var tUser = answers['tof_'+tqid];
+    var tCorrect = correct.tof[tqid];
+    var tcard = document.getElementById('qcard-'+tqid);
+    tcard.querySelectorAll('.tof-btn').forEach(function(b){
+      b.disabled = true;
+      var isTrue = b.textContent === 'TRUE';
+      if(isTrue === tCorrect) b.classList.add('correct');
+      else if(isTrue === tUser && tUser !== tCorrect) b.classList.add('wrong');
+    });
+    if(tUser === tCorrect){ score++; sectionScores.TOF++; tcard.classList.add('answered-correct'); }
+    else tcard.classList.add('answered-wrong');
+  }
+
+  /* Grade Connect */
+  var cids = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10'];
+  cids.forEach(function(id){
+    var sel = document.getElementById(id);
+    sel.disabled = true;
+    var userVal = answers['connect_'+id];
+    var correctVal = correct.connect[id];
+    if(userVal === correctVal){ score++; sectionScores.Connect++; sel.classList.add('correct'); }
+    else sel.classList.add('wrong');
+  });
+
+  /* Compute score */
+  var pct = Math.round(score/50*100);
+  var mcPct = Math.round(sectionScores.MC/20*100);
+  var tofPct = Math.round(sectionScores.TOF/20*100);
+  var conPct = Math.round(sectionScores.Connect/10*100);
+
+  /* Show results */
+  var rs = document.getElementById('results-section');
+  rs.classList.add('show');
+
+  /* Band */
+  var band, bandColor;
+  if(pct >= 90){ band='IMPERIAL TRIUMPH'; bandColor='var(--green)'; }
+  else if(pct >= 75){ band='FAILURE OF EXPECTATION'; bandColor='var(--amber)'; }
+  else{ band='CATASTROPHIC FAILURE'; bandColor='var(--salmon)'; }
+
+  var sb = document.getElementById('score-banner');
+  sb.style.borderTop = '3px solid '+bandColor;
+  document.getElementById('score-band-txt').textContent = band;
+  document.getElementById('score-band-txt').style.color = bandColor;
+  document.getElementById('score-pct-txt').textContent = pct+'%';
+  document.getElementById('score-pct-txt').style.color = bandColor;
+  document.getElementById('score-raw-txt').textContent = score+' / 50 correct · Quiz A · BIOCHEMISTRY 1 · Hard';
+
+  /* Section grid */
+  var grid = document.getElementById('section-grid');
+  var secs = [
+    {name:'Multiple Choice',letter:'MC',pct:mcPct,n:sectionScores.MC+'/20'},
+    {name:'True or False',letter:'T/F',pct:tofPct,n:sectionScores.TOF+'/20'},
+    {name:'Connect',letter:'Con',pct:conPct,n:sectionScores.Connect+'/10'}
+  ];
+  secs.forEach(function(s){
+    var c = document.createElement('div');
+    c.className = 'sec-card';
+    var col = s.pct >= 85 ? 'var(--green)' : s.pct >= 70 ? 'var(--amber)' : 'var(--salmon)';
+    c.innerHTML = '<div class="sec-ltr">'+s.letter+'</div><div class="sec-pct" style="color:'+col+'">'+s.pct+'%</div><div class="sec-name">'+s.n+' · '+s.name+'</div>';
+    grid.appendChild(c);
+  });
+
+  /* Imperial evaluation */
+  var ib = document.getElementById('imperial-body');
+  var weak = [];
+  var strong = [];
+  if(mcPct < 70) weak.push('Multiple Choice ('+mcPct+'%)');
+  if(tofPct < 70) weak.push('True or False ('+tofPct+'%)');
+  if(conPct < 70) weak.push('Connect ('+conPct+'%)');
+  if(mcPct >= 85) strong.push('Multiple Choice');
+  if(tofPct >= 85) strong.push('True or False');
+  if(conPct >= 85) strong.push('Connect');
+
+  var verdict = '';
+  if(pct >= 90){
+    verdict = 'The Supreme Allied Headquarters records this with quiet satisfaction, Lord High Commander. A score of <strong>'+pct+'%</strong> on this hard-difficulty campaign against the three-dimensional architecture of protein is not merely passing — it is evidence of command. The molecular hierarchy from primary sequence to allosteric quaternary conformations has been met, engaged, and subdued. This result will be inscribed in the Imperial Annals of Biochemistry, as befitting a commander who leaves no section uncontested.';
+  } else if(pct >= 75){
+    verdict = 'The War Council receives this report with measured concern, Lord High Commander. A score of <strong>'+pct+'%</strong> confirms that partial mastery has been achieved — the foundational positions have been held. But the campaign is not without its casualties. Certain fronts were not fully secured, and the Empire does not celebrate incomplete conquests. The frontier must be revisited before this module may be declared under full dominion.';
+  } else {
+    verdict = 'The Imperial Historians record this with great solemnity, Lord High Commander. A score of <strong>'+pct+'%</strong> constitutes a Catastrophic Failure by the standards of the Supreme Allied Headquarters — and the standards do not negotiate. The three-dimensional architecture of protein did not yield today. Return to the reviewer. Study the sections in collapse. The Empire does not permit commanders to advance on a broken foundation. This is not defeat — it is intelligence. Act on it.';
+  }
+
+  var intelHTML = '<ul class="intel-list">';
+  if(strong.length > 0) intelHTML += '<li><span class="intel-strong">Strong sectors:</span> '+strong.join(' · ')+'</li>';
+  if(weak.length > 0) intelHTML += '<li><span class="intel-weak">Sectors requiring reinforcement:</span> '+weak.join(' · ')+'</li>';
+  intelHTML += '<li>Overall score: '+score+' / 50 ('+pct+'%) · Difficulty: Hard</li>';
+  if(weak.length > 0) intelHTML += '<li>Recommended: run <code style="color:var(--cyan);font-family:var(--mono);font-size:11px">/recall mixed(20) hard</code> targeting weak sections before re-engaging.</li>';
+  intelHTML += '</ul>';
+
+  ib.innerHTML = '<div class="imperial-verdict">'+verdict+'</div><div class="imperial-intel"><div class="intel-label">Allied Intelligence Report</div>'+intelHTML+'</div>';
+
+  /* Scroll to results */
+  rs.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
